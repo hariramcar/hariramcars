@@ -110,9 +110,9 @@ export default function Footer() {
               </h4>
               <ul className="flex flex-col gap-3 text-sm">
                 <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/catalog" className="hover:text-white transition-colors inline-block">Buy Car</Link></motion.div></li>
-                <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/sell-your-car" className="hover:text-white transition-colors inline-block">Sell Car</Link></motion.div></li>
+                <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/finance" className="hover:text-white transition-colors inline-block">Finance</Link></motion.div></li>
                 <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/sell-your-car?mode=exchange" className="hover:text-white transition-colors inline-block">Exchange Car</Link></motion.div></li>
-                <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/contact" className="hover:text-white transition-colors inline-block">Test Drive Booking</Link></motion.div></li>
+                <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/catalog" className="hover:text-white transition-colors inline-block">Book a Test Drive</Link></motion.div></li>
               </ul>
             </div>
           </div>
@@ -136,7 +136,7 @@ export default function Footer() {
                 <div className="w-8 h-8 rounded-full bg-purple-500/10 flex items-center justify-center flex-shrink-0 group-hover:bg-purple-500/20 transition-colors">
                   <IconPhone size={16} className="text-purple-400" />
                 </div>
-                <span className="group-hover:text-white transition-colors">+91 98985 58222</span>
+                <a href="tel:+919898558222" className="group-hover:text-white transition-colors">+91 98985 58222</a>
               </li>
               <li className="flex items-start gap-3 group">
                 <div className="w-8 h-8 rounded-full bg-purple-500/10 flex items-center justify-center flex-shrink-0 group-hover:bg-purple-500/20 transition-colors">
@@ -144,7 +144,7 @@ export default function Footer() {
                 </div>
                 <div className="leading-relaxed mt-1 group-hover:text-white transition-colors">
                   <span className="block text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-0.5">Working Hours</span>
-                  <span>9:30 AM – 8:00 PM</span>
+                  <span>Open Daily: 9:30 AM – 8:00 PM</span>
                   <span className="block text-xs text-gray-500 group-hover:text-gray-300 transition-colors">2nd &amp; 4th Saturday Closed</span>
                 </div>
               </li>

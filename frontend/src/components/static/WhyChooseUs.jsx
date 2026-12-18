@@ -17,7 +17,7 @@ export default function WhyChooseUs() {
               Why Thousands <br /> Trust Us
             </h2>
             <p className="text-gray-300 mb-8 leading-relaxed transition-colors">
-              We've been serving Surat for over 10 years with honest pricing, genuine cars, and a no-pressure buying experience. Our commitment is to quality and customer satisfaction.
+              We've been serving Surat since 2020 with honest pricing, genuine cars, and a no-pressure buying experience. Our commitment is to quality and customer satisfaction.
             </p>
             <Link href="/about" className="inline-flex items-center gap-2 border border-purple-500 text-purple-400 hover:bg-purple-600 hover:text-white rounded-full px-6 py-3 transition-colors font-medium">
               Meet Our Team <IconArrowRight size={18} />
@@ -51,7 +51,7 @@ export default function WhyChooseUs() {
             </motion.div>
 
             {/* CARD 4 (04) - Bottom Left */}
-            <motion.div variants={scaleIn} whileHover={{ scale: 1.02 }} className="w-[85vw] sm:w-auto shrink-0 snap-center sm:snap-none bg-white dark:bg-[#1a0e2e] border border-gray-200 dark:border-white/10 dark:hover:border-purple-500/40 dark:hover:bg-purple-500/10 rounded-[2rem] p-6 sm:p-8 relative shadow-lg dark:shadow-[0_0_30px_rgba(0,0,0,0.5)] transition-all duration-300 group order-4 sm:order-3">
+            <motion.div variants={scaleIn} whileHover={{ scale: 1.02 }} className="w-[85vw] sm:w-auto shrink-0 snap-center sm:snap-none bg-white dark:bg-[#1a0e2e] border border-gray-200 dark:border-white/10 dark:hover:border-purple-500/40 dark:hover:bg-purple-500/10 rounded-[2rem] p-6 sm:p-8 relative shadow-lg dark:shadow-[0_0_30px_rgba(0,0,0,0.5)] transition-all duration-300 group order-3">
               {/* Inward Right Cutout */}
               <div className="hidden sm:block absolute top-1/2 -right-[17px] w-[34px] h-[34px] bg-[#0f0f1e] rotate-45 transform -translate-y-1/2 z-20 border-b border-l border-gray-200 dark:border-white/10 rounded-[4px] transition-colors"></div>
 
@@ -62,7 +62,7 @@ export default function WhyChooseUs() {
             </motion.div>
 
             {/* CARD 3 (03) - Bottom Right */}
-            <motion.div variants={scaleIn} whileHover={{ scale: 1.02 }} className="w-[85vw] sm:w-auto shrink-0 snap-center sm:snap-none bg-white dark:bg-[#1a0e2e] border border-gray-200 dark:border-white/10 dark:hover:border-purple-500/40 dark:hover:bg-purple-500/10 rounded-[2rem] p-6 sm:p-8 relative shadow-lg dark:shadow-[0_0_30px_rgba(0,0,0,0.5)] transition-all duration-300 group order-3 sm:order-4">
+            <motion.div variants={scaleIn} whileHover={{ scale: 1.02 }} className="w-[85vw] sm:w-auto shrink-0 snap-center sm:snap-none bg-white dark:bg-[#1a0e2e] border border-gray-200 dark:border-white/10 dark:hover:border-purple-500/40 dark:hover:bg-purple-500/10 rounded-[2rem] p-6 sm:p-8 relative shadow-lg dark:shadow-[0_0_30px_rgba(0,0,0,0.5)] transition-all duration-300 group order-4">
               {/* Inward Top Cutout */}
               <div className="hidden sm:block absolute -top-[17px] left-1/2 w-[34px] h-[34px] bg-[#0f0f1e] rotate-45 transform -translate-x-1/2 z-20 border-r border-b border-gray-200 dark:border-white/10 rounded-[4px] transition-colors"></div>
               {/* Outward Left Arrow */}

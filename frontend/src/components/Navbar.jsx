@@ -82,7 +82,7 @@ export default function Navbar() {
                 <Link
                   key={link.path}
                   href={link.path}
-                  className={`font-['Outfit'] text-[15px] px-4 py-2 rounded-full transition-all duration-300 relative group overflow-hidden ${isActive
+                  className={`font-['Outfit'] text-[15px] px-3 py-2 whitespace-nowrap rounded-full transition-all duration-300 relative group overflow-hidden ${isActive
                     ? "text-white font-semibold"
                     : "text-gray-300 hover:text-white"
                     }`}
