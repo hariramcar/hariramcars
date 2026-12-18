@@ -483,7 +483,7 @@ export default function AddCar() {
       router.push('/admin/inventory');
     } catch (error) {
       console.error('Failed to publish car:', error);
-      toast.error(error.response?.data?.error || error.response?.data?.message || 'Failed to publish vehicle');
+      toast.error(error.response?.status === 401 ? 'Session expired. Please login again, then publish.' : (error.response?.data?.error || error.response?.data?.message || 'Failed to publish vehicle'));
     }
   };
 
