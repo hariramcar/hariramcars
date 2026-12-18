@@ -33,7 +33,7 @@ function lakh(n) {
 // Fetch an image and re-encode as JPEG (max 1280px) so every photo format
 // (webp/heic-converted/etc.) embeds cleanly at HD quality.
 async function fetchJpeg(url) {
-  const res = await fetch(url);
+  const res = await fetch(`/api/image-proxy?url=${encodeURIComponent(url)}`);
   if (!res.ok) throw new Error(`image ${res.status}`);
   const blob = await res.blob();
   const bitmap = await createImageBitmap(blob);
