@@ -16,7 +16,6 @@ import GoogleReviewsSkeleton from '@/components/skeletons/GoogleReviewsSkeleton'
 import DynamicGoogleReviews from '@/components/client/DynamicGoogleReviews';
 import CustomerReviewReels from '@/components/CustomerReviewReels';
 import ShowroomVideo from '@/components/ShowroomVideo';
-import LiveTicker from '@/components/LiveTicker';
 
 export const metadata = {
   title: 'Hariram Cars | Top Car Dealer for Second-Hand Cars in Surat',
