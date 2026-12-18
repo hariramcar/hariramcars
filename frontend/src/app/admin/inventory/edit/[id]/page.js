@@ -368,8 +368,14 @@ export default function EditCarPage() {
   }, []);
 
   const selectedMake = watch('make');
+  const selectedModel = watch('model');
   const selectedBrandObj = brands.find(b => b.name === selectedMake);
-  const modelsForSelectedMake = selectedBrandObj ? selectedBrandObj.models : [];
+  // Always include the car's current make/model in the options, even before
+  // the brands list loads, so the select never falls back to the first
+  // option (previously showed "Audi" for non-Audi cars).
+  const makeOptions = [...new Set([selectedMake, ...brands.map(b => b.name)].filter(Boolean))];
+  const baseModels = selectedBrandObj ? selectedBrandObj.models : [];
+  const modelsForSelectedMake = [...new Set([selectedModel, ...baseModels].filter(Boolean))];
 
   useEffect(() => {
     if (!id) return;
@@ -622,7 +628,7 @@ export default function EditCarPage() {
               register={register('make', { required: 'Make is required' })}
               error={errors.make}
               placeholder="Select Make"
-              options={brands.map(b => b.name)}
+              options={makeOptions}
             />
             {modelsForSelectedMake.length > 0 ? (
               <FormSelect
