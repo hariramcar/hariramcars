@@ -154,7 +154,7 @@ function CatalogContent() {
                   year: c.year, price: c.price, kms: c.km, fuelType: cap(c.fuel),
                   transmission: cap(c.transmission), variant: c.version, colour: cap(c.colour),
                   ownership: c.owner ? `${c.owner}${c.owner === '1' ? 'st' : c.owner === '2' ? 'nd' : 'rd'} Owner` : undefined,
-                  images: c.image ? [c.image] : [], badges: [], isInstagram: true,
+                  images: c.images?.length ? c.images : (c.image ? [c.image] : []), badges: [], isInstagram: true,
                 }));
               igCount = igCars.length;
               merged = [...igCars, ...merged];

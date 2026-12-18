@@ -30,7 +30,15 @@ export default function InstagramCarDetail({ id }) {
       <Link href="/catalog" className="text-yellow-400">← Back to catalogue</Link>
       <div className="grid md:grid-cols-2 gap-8 mt-6">
         <div>
-          {car.image && /* eslint-disable-next-line @next/next/no-img-element */ <img src={car.image} alt={car.title} className="w-full rounded-2xl aspect-[4/3] object-cover" />}
+          {car.image && /* eslint-disable-next-line @next/next/no-img-element */ <img src={car.image} alt={car.title} className="w-full rounded-2xl aspect-[3/4] object-cover" />}
+          {car.images?.length > 1 && (
+            <div className="grid grid-cols-3 gap-2 mt-2">
+              {car.images.slice(1).map((src, i) => (
+                /* eslint-disable-next-line @next/next/no-img-element */
+                <img key={src} src={src} alt={`${car.title} photo ${i + 2}`} loading="lazy" className="w-full rounded-xl aspect-[3/4] object-cover" />
+              ))}
+            </div>
+          )}
           <a href={car.permalink} target="_blank" rel="noopener noreferrer" className="block mt-4 text-center py-3 rounded-xl border border-yellow-400/60 text-yellow-400 font-semibold">View all photos on Instagram</a>
         </div>
         <div>
