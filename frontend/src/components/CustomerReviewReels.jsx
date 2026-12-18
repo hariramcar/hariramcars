@@ -8,18 +8,18 @@ import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import ReelVideo from '@/components/ReelVideo';
 
 const videos = [
-  { src: 'https://www.instagram.com/reel/DgmF4biNGBY/', poster: '/review-reels/DgmF4biNGBY.jpg', name: 'Shaileshbhai Khunt', car: 'Hyundai Creta' },
-  { src: 'https://www.instagram.com/reel/DgUj4tuhTLK/', poster: '/review-reels/DgUj4tuhTLK.jpg', name: 'Gaurang Patel, Vadodara', car: 'Mahindra XUV300' },
-  { src: 'https://www.instagram.com/reel/DfRb_58hV32/', poster: '/review-reels/DfRb_58hV32.jpg', name: 'Happy Customer', car: 'Kia Sonet' },
-  { src: 'https://www.instagram.com/reel/DfMUFJINBpj/', poster: '/review-reels/DfMUFJINBpj.jpg', name: 'Happy Customer, Ahmedabad', car: 'Hyundai Creta' },
-  { src: 'https://www.instagram.com/reel/DfMTwjLNcDK/', poster: '/review-reels/DfMTwjLNcDK.jpg', name: 'Happy Customer', car: 'Hyundai Creta' },
-  { src: 'https://www.instagram.com/reel/DfJmdzFh0Ov/', poster: '/review-reels/DfJmdzFh0Ov.jpg', name: 'Happy Customer, Ahmedabad', car: 'Tata Harrier' },
-  { src: 'https://www.instagram.com/reel/DfJh3xntKxv/', poster: '/review-reels/DfJh3xntKxv.jpg', name: 'Happy Customer', car: 'MG Windsor EV' },
-  { src: 'https://www.instagram.com/reel/De6bxMCN3OL/', poster: '/review-reels/De6bxMCN3OL.jpg', name: 'Happy Customer', car: 'Hyundai i20' },
-  { src: 'https://www.instagram.com/reel/De6TVw9t0MH/', poster: '/review-reels/De6TVw9t0MH.jpg', name: 'Happy Customer', car: 'Tata Tigor' },
-  { src: 'https://www.instagram.com/reel/De6KFZ0BV5Q/', poster: '/review-reels/De6KFZ0BV5Q.jpg', name: 'Happy Customer', car: 'Mahindra XUV700' },
-  { src: 'https://www.instagram.com/reel/DeyenCItHOD/', poster: '/review-reels/DeyenCItHOD.jpg', name: 'Happy Customer, Kutch', car: 'Tata Tigor' },
-  { src: 'https://www.instagram.com/reel/DeWRmTdteU6/', poster: '/review-reels/DeWRmTdteU6.jpg', name: 'Gopalbhai, Talaja', car: 'Hyundai i20' }
+  { src: '/review-reels/DgmF4biNGBY.mp4', poster: '/review-reels/DgmF4biNGBY.jpg', name: 'Shaileshbhai Khunt', car: 'Hyundai Creta' },
+  { src: '/review-reels/DgUj4tuhTLK.mp4', poster: '/review-reels/DgUj4tuhTLK.jpg', name: 'Gaurang Patel, Vadodara', car: 'Mahindra XUV300' },
+  { src: '/review-reels/DfRb_58hV32.mp4', poster: '/review-reels/DfRb_58hV32.jpg', name: 'Happy Customer', car: 'Kia Sonet' },
+  { src: '/review-reels/DfMUFJINBpj.mp4', poster: '/review-reels/DfMUFJINBpj.jpg', name: 'Happy Customer, Ahmedabad', car: 'Hyundai Creta' },
+  { src: '/review-reels/DfMTwjLNcDK.mp4', poster: '/review-reels/DfMTwjLNcDK.jpg', name: 'Happy Customer', car: 'Hyundai Creta' },
+  { src: '/review-reels/DfJmdzFh0Ov.mp4', poster: '/review-reels/DfJmdzFh0Ov.jpg', name: 'Happy Customer, Ahmedabad', car: 'Tata Harrier' },
+  { src: '/review-reels/DfJh3xntKxv.mp4', poster: '/review-reels/DfJh3xntKxv.jpg', name: 'Happy Customer', car: 'MG Windsor EV' },
+  { src: '/review-reels/De6bxMCN3OL.mp4', poster: '/review-reels/De6bxMCN3OL.jpg', name: 'Happy Customer', car: 'Hyundai i20' },
+  { src: '/review-reels/De6TVw9t0MH.mp4', poster: '/review-reels/De6TVw9t0MH.jpg', name: 'Happy Customer', car: 'Tata Tigor' },
+  { src: '/review-reels/De6KFZ0BV5Q.mp4', poster: '/review-reels/De6KFZ0BV5Q.jpg', name: 'Happy Customer', car: 'Mahindra XUV700' },
+  { src: '/review-reels/DeyenCItHOD.mp4', poster: '/review-reels/DeyenCItHOD.jpg', name: 'Happy Customer, Kutch', car: 'Tata Tigor' },
+  { src: '/review-reels/DeWRmTdteU6.mp4', poster: '/review-reels/DeWRmTdteU6.jpg', name: 'Gopalbhai, Talaja', car: 'Hyundai i20' }
 ];
 
 export default function CustomerReviewReels() {

@@ -187,7 +187,7 @@ export default function ReelVideo({ src, customerName, carModel, poster, classNa
           <video
             ref={videoRef}
             src={src.includes('cloudinary.com') ? src.replace('f_auto', 'f_mp4') + '?sw_ignore=true' : src}
-            className="w-full h-full object-contain transition-opacity duration-700"
+            className="w-full h-full object-cover transition-opacity duration-700"
             muted={isMuted}
             autoPlay
             loop
