@@ -71,31 +71,27 @@ export default function HeroSection() {
               priority
               className="w-full h-auto object-cover"
             />
-            <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#07070f]/85 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/85 via-black/40 to-transparent pointer-events-none" />
+            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 pointer-events-none">
+              <h1 className="font-['Outfit'] font-bold text-[30px] leading-[1.15] sm:text-4xl text-white drop-shadow-lg">
+                Surat&apos;s{' '}
+                <span className="bg-gradient-to-r from-purple-300 via-pink-300 to-amber-300 bg-clip-text text-transparent">
+                  Trusted Car
+                </span>{' '}
+                Destination
+              </h1>
+            </div>
           </motion.div>
 
           {/* Text */}
           <div className="order-2">
-            <motion.h1
-              variants={fadeUp}
-              initial="hidden"
-              animate="visible"
-              custom={1}
-              className="font-['Outfit'] font-bold text-[38px] leading-[1.12] sm:text-5xl lg:text-[56px]"
-            >
-              Surat&apos;s{' '}
-              <span className="bg-gradient-to-r from-purple-400 via-pink-300 to-amber-300 bg-clip-text text-transparent">
-                Trusted Car
-              </span>{' '}
-              Destination
-            </motion.h1>
 
             <motion.p
               variants={fadeUp}
               initial="hidden"
               animate="visible"
               custom={2}
-              className="mt-4 text-[16px] sm:text-lg text-gray-300"
+              className="text-[16px] sm:text-lg text-gray-300"
             >
               Certified pre-owned cars in Surat.
             </motion.p>
