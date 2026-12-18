@@ -386,7 +386,7 @@ export default function EditCarPage() {
           manufacturingYear: data.year || data.manufacturingYear || '',
           registerYear: data.registerYear || '', price: data.price || '',
           kmDriven: data.kms || '', fuelType: data.fuelType || '',
-          transmission: data.transmission || '', ownership: data.owner || '', insurance: data.insurance || '',
+          transmission: data.transmission || '', ownership: data.ownership || (data.owners ? ['1st Owner','2nd Owner','3rd Owner','4th Owner+'][Math.min(data.owners,4)-1] : ''), insurance: data.insurance || '',
           bodyType: data.bodyType || '', variant: data.variant || '',
           color: data.color || '', registration: data.registration || '',
           description: data.description || '',
@@ -430,7 +430,7 @@ export default function EditCarPage() {
       if (data.kmDriven) formData.append('kms', String(data.kmDriven).replace(/,/g, ''));
       if (data.fuelType) formData.append('fuelType', data.fuelType);
       if (data.transmission) formData.append('transmission', data.transmission);
-      if (data.ownership) formData.append('owner', data.ownership);
+      if (data.ownership) { formData.append('ownership', data.ownership); formData.append('owners', String(parseInt(data.ownership, 10) || 1)); }
       if (data.insurance) formData.append('insurance', data.insurance);
       formData.append('bodyType', data.bodyType);
       if (data.variant) formData.append('variant', data.variant);
@@ -487,7 +487,8 @@ export default function EditCarPage() {
         kms: data.kmDriven ? String(data.kmDriven).replace(/,/g, '') : undefined,
         fuelType: data.fuelType || undefined,
         transmission: data.transmission || undefined,
-        owner: data.ownership || undefined,
+        ownership: data.ownership || undefined,
+        owners: data.ownership ? (parseInt(data.ownership, 10) || 1) : undefined,
         insurance: data.insurance || undefined,
         bodyType: data.bodyType || undefined,
         variant: data.variant || undefined,

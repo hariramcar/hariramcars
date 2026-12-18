@@ -141,7 +141,7 @@ async function buildCarPdf(car) {
     ['KM DRIVEN', `${inr(car.kms)} km`],
     ['FUEL', car.fuelType || '-'],
     ['TRANSMISSION', car.transmission || '-'],
-    ['OWNER', car.owners === 1 ? '1st' : `${car.owners || '-'}nd`],
+    ['OWNER', car.ownership ? car.ownership.replace(' Owner','') : (['1st','2nd','3rd','4th+'][Math.min(car.owners||1,4)-1])],
   ];
   const cardY = y - 44;
   const cardW = (W - 2 * M - 24) / 4;
@@ -187,7 +187,7 @@ async function buildCarPdf(car) {
     ['Fuel', car.fuelType || '-'],
     ['Transmission', car.transmission || '-'],
     ['KM Driven', `${inr(car.kms)} km`],
-    ['Ownership', `${car.owners || '-'} Owner`],
+    ['Ownership', car.ownership || (['1st Owner','2nd Owner','3rd Owner','4th Owner+'][Math.min(car.owners||1,4)-1])],
     ['Insurance', car.insurance || '-'],
     ['Body Type', car.bodyType || '-'],
     ['Price', `₹${inr(car.price)} (${lakh(car.price)})`],

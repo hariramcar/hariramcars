@@ -577,7 +577,7 @@ export default function CarDetailPageClient({ initialCar, initialSimilarCars }) 
                     </div>
                     <div>
                       <p className="text-[10px] text-gray-500 dark:text-gray-400 font-medium mb-0.5 uppercase tracking-wider">Owners</p>
-                      <p className="text-sm text-gray-900 dark:text-white font-semibold">{car.owners || '1st Owner'}</p>
+                      <p className="text-sm text-gray-900 dark:text-white font-semibold">{car.ownership || (car.owners ? ['1st Owner','2nd Owner','3rd Owner','4th Owner+'][Math.min(car.owners,4)-1] : '1st Owner')}</p>
                     </div>
                   </div>
 
