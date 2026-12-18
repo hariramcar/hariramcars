@@ -139,11 +139,15 @@ export default function Footer() {
                 </div>
                 <span className="group-hover:text-white transition-colors">+91 98985 58222</span>
               </li>
-              <li className="flex items-center gap-3 group">
+              <li className="flex items-start gap-3 group">
                 <div className="w-8 h-8 rounded-full bg-purple-500/10 flex items-center justify-center flex-shrink-0 group-hover:bg-purple-500/20 transition-colors">
                   <IconClock size={16} className="text-purple-400" />
                 </div>
-                <span className="group-hover:text-white transition-colors">Mon - Sat: 9:00 AM - 8:00 PM</span>
+                <div className="leading-relaxed mt-1 group-hover:text-white transition-colors">
+                  <span className="block text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-0.5">Working Hours</span>
+                  <span>Mon – Sun: 9:30 AM – 8:00 PM</span>
+                  <span className="block text-xs text-gray-500 group-hover:text-gray-300 transition-colors">2nd &amp; 4th Saturday Closed</span>
+                </div>
               </li>
             </ul>
           </div>
