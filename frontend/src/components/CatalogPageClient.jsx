@@ -784,7 +784,7 @@ function CatalogContent() {
 
           {/* Grid */}
           {loading ? (
-            <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4 md:gap-6">
+            <div className="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4 md:gap-6">
               {[...Array(pageSize)].map((_, i) => (
                 <div key={i} className="bg-white dark:bg-[#12121f] border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden animate-pulse h-[360px] transition-colors">
                   <div className="aspect-[4/3] bg-gray-100 dark:bg-white/5 transition-colors" />
@@ -797,7 +797,7 @@ function CatalogContent() {
             </div>
           ) : cars.length > 0 ? (
             <div className="flex flex-col space-y-8">
-              <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4 md:gap-6">
+              <div className="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4 md:gap-6">
                 {cars.map((car, i) => (
                   <CarCard key={car._id} car={car} index={i} />
                 ))}

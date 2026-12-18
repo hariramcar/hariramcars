@@ -668,7 +668,7 @@ export default function CarDetailPageClient({ initialCar, initialSimilarCars }) 
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
+            <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
               {similarCars.map((similarCar, i) => (
                 <CarCard key={similarCar._id} car={similarCar} index={i} />
               ))}
