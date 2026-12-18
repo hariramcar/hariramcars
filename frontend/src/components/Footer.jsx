@@ -32,16 +32,15 @@ export default function Footer() {
           {/* Brand Column (Wider) */}
           <div className="lg:col-span-4">
             <Link className="hover:opacity-90 transition-opacity flex flex-col group mb-6" href="/">
-              <div className="relative w-56 h-14 overflow-hidden flex items-center">
+              <div className="relative w-56 h-[96px] flex items-center">
                 <Image 
                   src="/without_background_logo.png" 
                   alt="Hariram Motors Logo" 
                   fill 
-                  className="object-contain object-left mix-blend-lighten"
+                  className="object-contain object-left"
                   sizes="224px"
                 />
               </div>
-              <span className="text-[8px] uppercase tracking-wide text-gray-500 mt-0.5 font-medium ml-6">Drive Your Own Dreams</span>
             </Link>
             <p className="text-sm leading-relaxed mb-8 text-gray-400 pr-4">
               Surat&apos;s premier destination for curated luxury and certified pre-owned vehicles. Built on trust, driven by absolute quality.
