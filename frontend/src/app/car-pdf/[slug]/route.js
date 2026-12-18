@@ -279,6 +279,15 @@ async function buildCarPdf(car) {
 }
 
 export async function GET(request, { params }) {
+  try {
+    return await handleGet(params);
+  } catch (err) {
+    console.error('car-pdf failed', err);
+    return new Response(`PDF error: ${err?.message || err}`, { status: 500 });
+  }
+}
+
+async function handleGet(params) {
   const { slug } = await params;
   const envUrl = process.env.NEXT_PUBLIC_API_URL;
   const baseUrl = envUrl && !envUrl.includes('localhost')
