@@ -14,7 +14,7 @@ export default function LeadForm({ type, title, subtitle, fields = [], context =
   const [done, setDone] = useState(false);
 
   const inputClass =
-    'w-full bg-gray-50 dark:bg-white/[0.03] border border-gray-200 dark:border-white/10 rounded-2xl px-4 py-3.5 text-sm text-black dark:text-white outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-600/20 transition-all placeholder-gray-400';
+    'w-full min-w-0 box-border bg-gray-50 dark:bg-white/[0.03] border border-gray-200 dark:border-white/10 rounded-2xl px-4 py-3.5 text-sm text-black dark:text-white outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-600/20 transition-all placeholder-gray-400';
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -83,8 +83,10 @@ export default function LeadForm({ type, title, subtitle, fields = [], context =
           onChange={(e) => setForm({ ...form, phone: e.target.value })}
           required
         />
-        {fields.map((f) =>
-          f.options ? (
+        {fields.map((f) => (
+          <label key={f.name} className="block min-w-0">
+            <span className="block text-xs font-semibold text-gray-500 dark:text-gray-400 mb-1.5">{f.label}</span>
+            {f.options ? (
             <select
               key={f.name}
               className={inputClass}
@@ -96,17 +98,17 @@ export default function LeadForm({ type, title, subtitle, fields = [], context =
                 <option key={o} value={o}>{o}</option>
               ))}
             </select>
-          ) : (
+            ) : (
             <input
-              key={f.name}
               className={inputClass}
               type={f.type || 'text'}
               placeholder={f.label}
               value={extra[f.name] || ''}
               onChange={(e) => setExtra({ ...extra, [f.name]: e.target.value })}
             />
-          )
-        )}
+            )}
+          </label>
+        ))}
       </div>
       <button
         type="submit"
