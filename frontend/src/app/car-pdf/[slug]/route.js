@@ -1,8 +1,6 @@
 // Server-side generation of the approved Hariram Motors car PDF.
 // Save button downloads /car-pdf/<slug>. Response is CDN-cached, so
 // repeat downloads are near-instant; cache refreshes in background.
-import fs from 'fs';
-import path from 'path';
 import sharp from 'sharp';
 import { PDFDocument, rgb } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
@@ -54,9 +52,12 @@ async function fetchJpeg(url) {
 async function buildCarPdf(car) {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
-  const fontDir = path.join(process.cwd(), 'public', 'fonts');
-  const font = await doc.embedFont(fs.readFileSync(path.join(fontDir, 'NotoSans-Regular.ttf')), { subset: true });
-  const bold = await doc.embedFont(fs.readFileSync(path.join(fontDir, 'NotoSans-Bold.ttf')), { subset: true });
+  const [regularBytes, boldBytes] = await Promise.all([
+    fetch('https://www.hariramcars.com/fonts/NotoSans-Regular.ttf').then((r) => r.arrayBuffer()),
+    fetch('https://www.hariramcars.com/fonts/NotoSans-Bold.ttf').then((r) => r.arrayBuffer()),
+  ]);
+  const font = await doc.embedFont(regularBytes, { subset: true });
+  const bold = await doc.embedFont(boldBytes, { subset: true });
 
   const W = 595.28; // A4
   const H = 841.89;
