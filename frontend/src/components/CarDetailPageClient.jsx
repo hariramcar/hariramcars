@@ -158,34 +158,15 @@ export default function CarDetailPageClient({ initialCar, initialSimilarCars }) 
       return;
     }
 
-    toast.success('Downloading images... Please allow multiple downloads if prompted.', { duration: 5000 });
-
-    images.forEach((img, i) => {
-      setTimeout(async () => {
-        try {
-          const url = extractImageUrl(img);
-          const response = await fetch(getOptimizedImage(url, 1200));
-          const blob = await response.blob();
-          const blobUrl = URL.createObjectURL(blob);
-          const link = document.createElement('a');
-          link.href = blobUrl;
-          link.download = `${car.make}-${car.model}-${i + 1}.jpg`;
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-          URL.revokeObjectURL(blobUrl);
-        } catch (err) {
-          const url = extractImageUrl(img);
-          const link = document.createElement('a');
-          link.href = getOptimizedImage(url, 1200);
-          link.download = `${car.make}-${car.model}-${i + 1}.jpg`;
-          link.target = '_blank';
-          document.body.appendChild(link);
-          link.click();
-          document.body.removeChild(link);
-        }
-      }, i * 600);
-    });
+    const toastId = toast.loading('Preparing your PDF...');
+    try {
+      const { generateCarPdf } = await import('@/lib/carPdf');
+      await generateCarPdf(car);
+      toast.success('PDF downloaded!', { id: toastId });
+    } catch (err) {
+      console.error('PDF generation failed', err);
+      toast.error('Could not prepare the PDF. Please try again.', { id: toastId });
+    }
   };
 
   if (loading) {
