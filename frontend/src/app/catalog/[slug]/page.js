@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import CarDetailPageClient from '@/components/CarDetailPageClient';
+import InstagramCarDetail from '@/components/InstagramCarDetail';
 import { extractImageUrl } from '@/lib/utils';
 
 
@@ -100,6 +101,7 @@ async function getCarData(slug) {
 export default async function CarDetailPageServer({ params }) {
   const resolvedParams = await params;
   const { slug } = resolvedParams;
+  if (slug.startsWith('ig-')) return <InstagramCarDetail id={slug.slice(3)} />;
   const { car, similarCars } = await getCarData(slug);
   
   if (!car) {
