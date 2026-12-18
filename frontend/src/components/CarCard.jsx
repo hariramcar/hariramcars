@@ -119,8 +119,17 @@ export default function CarCard({ car, index = 0, priority = false }) {
 
     const toastId = toast.loading('Preparing your PDF...');
     try {
-      const { generateCarPdf } = await import('@/lib/carPdf');
-      await generateCarPdf(car);
+      const res = await fetch(`/car-pdf/${car.slug}`);
+      if (!res.ok) throw new Error(`PDF ${res.status}`);
+      const blob = await res.blob();
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `Hariram-Motors-${car.year}-${car.make}-${car.model}.pdf`.replace(/\s+/g, '-');
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
       toast.success('PDF downloaded!', { id: toastId });
     } catch (err) {
       console.error('PDF generation failed', err);
