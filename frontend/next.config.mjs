@@ -182,3 +182,5 @@ const withBundleAnalyzer = bundleAnalyzer({
 });
 
 export default withBundleAnalyzer(withPWA(nextConfig));
+
+// Instagram review reels embed allowed in CSP frame-src
