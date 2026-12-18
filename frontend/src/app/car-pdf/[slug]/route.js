@@ -62,7 +62,7 @@ async function buildCarPdf(car) {
   doc.setAuthor('Hariram Motors');
 
   const imageUrls = (car.images || []).map(extractImageUrl).filter(Boolean);
-  // Fetch and embed photos in parallel (8 at a time) for fast generation,
+  // Fetch and embed photos in parallel (all at once) for fast generation,
   // keeping the original photo order.
   const photos = new Array(imageUrls.length).fill(null);
   let nextIdx = 0;
@@ -78,7 +78,7 @@ async function buildCarPdf(car) {
       }
     }
   }
-  await Promise.all(Array.from({ length: Math.min(8, imageUrls.length) }, worker));
+  await Promise.all(Array.from({ length: imageUrls.length }, worker));
   const readyPhotos = photos.filter(Boolean);
   photos.length = 0;
   photos.push(...readyPhotos);
