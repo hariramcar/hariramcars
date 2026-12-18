@@ -1,7 +1,6 @@
 // Server-side generation of the approved Hariram Motors car PDF.
 // Save button downloads /car-pdf/<slug>. Response is CDN-cached, so
 // repeat downloads are near-instant; cache refreshes in background.
-import sharp from 'sharp';
 import { PDFDocument, rgb } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
 import QRCode from 'qrcode';
@@ -36,17 +35,13 @@ function lakh(n) {
   return n >= 100000 ? `₹${(n / 100000).toFixed(2)} Lakh` : `₹${inr(n)}`;
 }
 
-// Fetch an image server-side and re-encode as JPEG (max 1280px, HD).
+// Fetch an image as HD JPEG (max ~1280px) via image CDN conversion.
 async function fetchJpeg(url) {
-  const res = await fetch(url);
+  const bare = url.replace(/^https?:\/\//, '');
+  const converted = `https://images.weserv.nl/?url=${encodeURIComponent(bare)}&w=960&h=1280&fit=inside&q=87&output=jpg`;
+  const res = await fetch(converted);
   if (!res.ok) throw new Error(`image ${res.status}`);
-  const input = Buffer.from(await res.arrayBuffer());
-  const { data, info } = await sharp(input)
-    .rotate()
-    .resize({ width: 1280, height: 1280, fit: 'inside', withoutEnlargement: true })
-    .jpeg({ quality: 87 })
-    .toBuffer({ resolveWithObject: true });
-  return { bytes: data, width: info.width, height: info.height };
+  return { bytes: await res.arrayBuffer() };
 }
 
 async function buildCarPdf(car) {
@@ -76,7 +71,8 @@ async function buildCarPdf(car) {
       const i = nextIdx++;
       try {
         const jpeg = await fetchJpeg(imageUrls[i]);
-        photos[i] = { img: await doc.embedJpg(jpeg.bytes), w: jpeg.width, h: jpeg.height };
+        const img = await doc.embedJpg(jpeg.bytes);
+        photos[i] = { img, w: img.width, h: img.height };
       } catch {
         // Skip a photo that fails to load; the rest still generate.
       }
