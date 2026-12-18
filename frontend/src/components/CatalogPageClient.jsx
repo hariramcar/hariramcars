@@ -142,8 +142,9 @@ function CatalogContent() {
               const cap = (v) => v ? v.charAt(0) + v.slice(1).toLowerCase() : v;
               const key = (make, model, year, price) => `${(make||'').toLowerCase()}|${(model||'').toLowerCase()}|${year}|${price}`;
               const existing = new Set(merged.map(c => key(c.make, c.model, c.year, c.price)));
+              const existingPriceKm = new Set(merged.map(c => `${c.price}|${c.kms}`));
               const igCars = (igData.cars || [])
-                .filter(c => !existing.has(key(cap(c.make), cap(c.model), c.year, c.price)))
+                .filter(c => !existing.has(key(cap(c.make), cap(c.model), c.year, c.price)) && !existingPriceKm.has(`${c.price}|${c.km}`))
                 .filter(c => !selectedMakes.length || selectedMakes.some(m => m.toLowerCase().includes((c.make||'').toLowerCase()) || (c.make||'').toLowerCase().includes(m.toLowerCase().replace('maruti ',''))))
                 .filter(c => !selectedFuels.length || selectedFuels.some(f => f.toLowerCase() === (c.fuel||'').toLowerCase()))
                 .filter(c => !selectedTransmissions.length || selectedTransmissions.some(t => t.toLowerCase() === (c.transmission||'').toLowerCase()))
