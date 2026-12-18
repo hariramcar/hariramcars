@@ -322,7 +322,7 @@ export default function SellYourCarPage() {
           <div className="lg:col-span-7 pb-32 lg:pb-16">
 
             {/* Progress Bar (Mobile) */}
-            <div className="lg:hidden sticky top-20 z-40 bg-white/90 dark:bg-[#0a0a12]/80 backdrop-blur-xl py-4 mb-5 -mx-6 px-6 shadow-md dark:shadow-[0_10px_30px_rgba(0,0,0,0.5)] border-b border-gray-200 dark:border-none transition-colors duration-500">
+            <div className="lg:hidden sticky top-20 z-40 bg-white dark:bg-[#0a0a12] py-4 mb-5 -mx-6 px-6 shadow-md dark:shadow-[0_10px_30px_rgba(0,0,0,0.5)] border-b border-gray-200 dark:border-none transition-colors duration-500">
               <div className="flex justify-between text-[10px] text-gray-600 dark:text-gray-400 font-bold uppercase tracking-wider mb-2 transition-colors">
                 <span>Progress</span>
                 <span className="text-purple-600 dark:text-purple-400">{Math.round(progressPercent)}%</span>
@@ -527,7 +527,7 @@ export default function SellYourCarPage() {
               </motion.div>
 
               {/* SUBMIT BUTTON */}
-              <div className="fixed bottom-0 left-0 right-0 p-4 bg-white/90 dark:bg-[#0a0a12]/90 backdrop-blur-2xl border-t border-gray-200 dark:border-white/10 md:relative md:bg-transparent md:border-0 md:p-0 md:mt-4 z-50 transition-colors duration-500">
+              <div className="fixed bottom-0 left-0 right-0 p-4 bg-white dark:bg-[#0a0a12] border-t border-gray-200 dark:border-white/10 md:relative md:bg-transparent md:border-0 md:p-0 md:mt-4 z-50 transition-colors duration-500">
                 <button
                   type="submit"
                   disabled={isSubmitting || status === 'loading'}

@@ -53,10 +53,10 @@ export default function FinancePage() {
             <label className="block text-sm font-semibold text-gray-700 dark:text-gray-300 mt-6 mb-2">
               Loan period
             </label>
-            <div className="flex gap-2">
+            <div className="flex flex-wrap gap-2">
               {[1, 2, 3, 4, 5, 6, 7].map((y) => (
                 <button key={y} onClick={() => setYears(y)}
-                  className={`px-4 py-2 rounded-full font-bold text-sm transition-all ${
+                  className={`px-4 py-2 rounded-full font-bold text-sm whitespace-nowrap transition-all ${
                     years === y
                       ? 'bg-blue-600 text-white'
                       : 'bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300'

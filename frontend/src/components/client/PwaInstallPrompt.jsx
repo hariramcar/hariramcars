@@ -61,7 +61,7 @@ export default function PwaInstallPrompt() {
           setShowPrompt(true);
         }
       }
-    }, 45000);
+    }, 90000);
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);

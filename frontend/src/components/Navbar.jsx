@@ -54,7 +54,7 @@ export default function Navbar() {
     <>
       <nav
         className={`sticky top-0 w-full z-40 transition-all duration-500 border-b ${scrolled
-          ? 'bg-[#0a0a12]/90 backdrop-blur-2xl border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.4)] py-2 md:py-3'
+          ? 'bg-[#0a0a12] border-white/10 shadow-[0_4px_30px_rgba(0,0,0,0.4)] py-2 md:py-3'
           : 'bg-[#0a0a12] backdrop-blur-md border-transparent shadow-none py-4 md:py-5'
           }`}
       >
@@ -177,7 +177,7 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="absolute right-0 top-0 bottom-0 w-[85%] max-w-[400px] bg-[#0a0a12]/95 backdrop-blur-2xl border-l border-white/10 shadow-2xl flex flex-col pt-24 px-6 pb-8"
+              className="absolute right-0 top-0 bottom-0 w-[85%] max-w-[400px] bg-[#0a0a12] border-l border-white/10 shadow-2xl flex flex-col pt-24 px-6 pb-8"
             >
               {/* Close Button */}
               <button

@@ -658,7 +658,7 @@ function CatalogContent() {
                 animate={{ y: 0 }}
                 exit={{ y: "100%" }}
                 transition={{ type: "spring", damping: 25, stiffness: 200 }}
-                className="md:hidden fixed inset-x-0 bottom-0 z-50 bg-white/95 dark:bg-[#0f0f1e]/95 backdrop-blur-xl rounded-t-3xl border-t border-gray-200 dark:border-white/20 shadow-2xl transition-colors duration-500"
+                className="md:hidden fixed inset-x-0 bottom-0 z-50 bg-white dark:bg-[#0f0f1e] rounded-t-3xl border-t border-gray-200 dark:border-white/20 shadow-2xl transition-colors duration-500"
               >
                 <MobileFiltersWrapper
                   onClose={() => setIsMobileFilterOpen(false)}
@@ -693,7 +693,7 @@ function CatalogContent() {
           <div className="md:hidden sticky top-[72px] z-40 w-full">
             <button
               onClick={() => setIsMobileFilterOpen(true)}
-              className="w-full flex items-center justify-center gap-2 bg-white/95 dark:bg-[#12121f]/95 backdrop-blur-md text-purple-700 dark:text-purple-400 border border-purple-100 dark:border-purple-500/30 py-3.5 rounded-2xl font-bold shadow-xl shadow-purple-900/5 dark:shadow-black/50 active:scale-[0.98] transition-all"
+              className="w-full flex items-center justify-center gap-2 bg-white dark:bg-[#12121f] text-purple-700 dark:text-purple-400 border border-purple-100 dark:border-purple-500/30 py-3.5 rounded-2xl font-bold shadow-xl shadow-purple-900/5 dark:shadow-black/50 active:scale-[0.98] transition-all"
             >
               <IconFilter size={20} />
               Advanced Filters
@@ -747,7 +747,7 @@ function CatalogContent() {
 
           {/* Grid */}
           {loading ? (
-            <div className="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-2 sm:gap-4 md:gap-6">
+            <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4 md:gap-6">
               {[...Array(pageSize)].map((_, i) => (
                 <div key={i} className="bg-white dark:bg-[#12121f] border border-gray-200 dark:border-white/10 rounded-2xl overflow-hidden animate-pulse h-[360px] transition-colors">
                   <div className="aspect-[4/3] bg-gray-100 dark:bg-white/5 transition-colors" />
@@ -760,7 +760,7 @@ function CatalogContent() {
             </div>
           ) : cars.length > 0 ? (
             <div className="flex flex-col space-y-8">
-              <div className="grid grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-2 sm:gap-4 md:gap-6">
+              <div className="grid grid-cols-1 min-[480px]:grid-cols-2 md:grid-cols-2 xl:grid-cols-3 gap-3 sm:gap-4 md:gap-6">
                 {cars.map((car, i) => (
                   <CarCard key={car._id} car={car} index={i} />
                 ))}
