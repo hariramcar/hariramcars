@@ -45,7 +45,8 @@ export default function Navbar() {
     { name: 'About Us', path: '/about' },
     { name: 'Contact', path: '/contact' },
     { name: 'Sell Your Car', path: '/sell-your-car' },
-    { name: 'Insurance', path: '/insurance' }
+    { name: 'Insurance', path: '/insurance' },
+    { name: 'Finance', path: '/finance' }
     // { name: 'Warranty', path: '/warranty' }
   ];
 

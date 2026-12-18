@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import LeadForm from '@/components/LeadForm';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import Image from 'next/image';
@@ -609,6 +610,15 @@ export default function CarDetailPageClient({ initialCar, initialSimilarCars }) 
                   {isSold ? 'Vehicle Sold' : 'Chat on WhatsApp'}
                 </a>
 
+                {!isSold && (
+                  <a
+                    href="#test-drive"
+                    className="w-full text-sm md:text-base bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 md:py-3.5 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 transform active:scale-[0.98] shadow-[0_0_20px_rgba(37,99,235,0.25)]"
+                  >
+                    🚗 Book a Test Drive
+                  </a>
+                )}
+
                 <a
                   href="tel:+9198985 58222"
                   className="w-full text-sm md:text-base bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white font-bold py-3 md:py-3.5 rounded-xl flex items-center justify-center gap-2 hover:bg-gray-50 dark:hover:bg-white/10 hover:border-gray-300 dark:hover:border-white/20 transition-all duration-300 backdrop-blur-md transform active:scale-[0.98] shadow-sm dark:shadow-none"
@@ -630,6 +640,23 @@ export default function CarDetailPageClient({ initialCar, initialSimilarCars }) 
             </div>
           </div>
         </div>
+
+        {!isSold && (
+          <section id="test-drive" className="mt-12 scroll-mt-24">
+            <div className="max-w-3xl mx-auto">
+              <LeadForm
+                type="Test Drive"
+                title={`Book a Test Drive — ${car.year} ${car.make} ${car.model}`}
+                subtitle="Choose your preferred date and time. We will call to confirm your slot."
+                context={`Car: ${car.year} ${car.make} ${car.model} ${car.variant || ''} — ₹${Number(car.price || 0).toLocaleString('en-IN')} — https://www.hariramcars.com/catalog/${car.slug}`}
+                fields={[
+                  { name: 'date', label: 'Preferred date', type: 'date' },
+                  { name: 'time', label: 'Preferred time', options: ['10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM', '7:00 PM'] },
+                ]}
+              />
+            </div>
+          </section>
+        )}
 
         {/* ════ Similar Cars Section ════ */}
         {similarCars.length > 0 && (

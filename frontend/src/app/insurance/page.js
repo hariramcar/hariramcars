@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { staggerContainer, fadeInUp, fadeInLeft, fadeInRight } from '@/lib/animations';
 import { IconShieldCheck, IconCarCrash, IconFileText, IconCash, IconPhoneCall, IconBrandWhatsapp, IconCheck, IconChevronDown, IconStarFilled, IconCircleCheckFilled } from '@tabler/icons-react';
 import Image from 'next/image';
+import LeadForm from '@/components/LeadForm';
 
 const FAQS = [
   {
@@ -83,7 +84,7 @@ export default function InsurancePage() {
               </motion.p>
 
               <motion.div variants={fadeInLeft} className="flex flex-col sm:flex-row gap-4">
-                <a href="tel:+919898558222" className="group flex items-center justify-center gap-3 bg-blue-600 text-white px-8 py-4 rounded-full font-['Outfit'] font-bold text-lg transition-all shadow-[0_10px_40px_rgba(37,99,235,0.4)] hover:shadow-[0_15px_50px_rgba(37,99,235,0.6)] hover:-translate-y-1">
+                <a href="#insurance-quote" className="group flex items-center justify-center gap-3 bg-blue-600 text-white px-8 py-4 rounded-full font-['Outfit'] font-bold text-lg transition-all shadow-[0_10px_40px_rgba(37,99,235,0.4)] hover:shadow-[0_15px_50px_rgba(37,99,235,0.6)] hover:-translate-y-1">
                   <IconPhoneCall size={22} className="group-hover:rotate-12 transition-transform" />
                   Get Instant Quote
                 </a>
@@ -333,6 +334,22 @@ export default function InsurancePage() {
               </div>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="insurance-quote" className="relative py-16 px-4 sm:px-6 scroll-mt-24">
+        <div className="max-w-3xl mx-auto">
+          <LeadForm
+            type="Insurance"
+            title="Get Your Insurance Quote"
+            subtitle="Share your car details and we will call you with the best premium options."
+            fields={[
+              { name: 'car', label: 'Car make & model (e.g. Maruti Swift 2021)' },
+              { name: 'regNumber', label: 'Registration number (optional)' },
+              { name: 'cover', label: 'Cover type', options: ['Comprehensive', 'Third Party', 'Zero Depreciation', 'Not sure — suggest best'] },
+              { name: 'expiry', label: 'Current policy expiry (if renewal)' },
+            ]}
+          />
         </div>
       </section>
     </div>
