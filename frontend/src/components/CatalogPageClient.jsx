@@ -123,7 +123,14 @@ function CatalogContent() {
         updateURL();
       }
 
-      const res = await api.get(`/cars?${params.toString()}`, { signal });
+      let res;
+      try {
+        res = await api.get(`/cars?${params.toString()}`, { signal });
+      } catch (e) {
+        if (e.name === 'CanceledError' || e.code === 'ERR_CANCELED') throw e;
+        await new Promise(r => setTimeout(r, 2500));
+        res = await api.get(`/cars?${params.toString()}`, { signal });
+      }
       if (res.data) {
         if (isLoadMore) {
           setCars(prev => {
