@@ -8,11 +8,18 @@ import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
 import ReelVideo from '@/components/ReelVideo';
 
 const videos = [
-  { src: 'https://youtube.com/shorts/_gY_36dpHhE', name: 'Raithatha Sagarbhai', car: 'Polo 2016' },
-  { src: 'https://youtube.com/shorts/x14OP1BmQFA', name: 'Jogani Sandipbhai', car: '2021 Venue' },
-  { src: 'https://youtube.com/shorts/N4PWzk6RW9g', name: 'Happy Customer', car: '' },
-  { src: 'https://youtube.com/shorts/oXHjAwILggY', name: 'Happy Customer', car: '' },
-  { src: 'https://youtube.com/shorts/MljU7CehX8o', name: 'Happy Customer', car: '' }
+  { src: 'https://www.instagram.com/reel/DgmF4biNGBY/', poster: '/review-reels/DgmF4biNGBY.jpg', name: 'Shaileshbhai Khunt', car: 'Hyundai Creta' },
+  { src: 'https://www.instagram.com/reel/DgUj4tuhTLK/', poster: '/review-reels/DgUj4tuhTLK.jpg', name: 'Gaurang Patel, Vadodara', car: 'Mahindra XUV300' },
+  { src: 'https://www.instagram.com/reel/DfRb_58hV32/', poster: '/review-reels/DfRb_58hV32.jpg', name: 'Happy Customer', car: 'Kia Sonet' },
+  { src: 'https://www.instagram.com/reel/DfMUFJINBpj/', poster: '/review-reels/DfMUFJINBpj.jpg', name: 'Happy Customer, Ahmedabad', car: 'Hyundai Creta' },
+  { src: 'https://www.instagram.com/reel/DfMTwjLNcDK/', poster: '/review-reels/DfMTwjLNcDK.jpg', name: 'Happy Customer', car: 'Hyundai Creta' },
+  { src: 'https://www.instagram.com/reel/DfJmdzFh0Ov/', poster: '/review-reels/DfJmdzFh0Ov.jpg', name: 'Happy Customer, Ahmedabad', car: 'Tata Harrier' },
+  { src: 'https://www.instagram.com/reel/DfJh3xntKxv/', poster: '/review-reels/DfJh3xntKxv.jpg', name: 'Happy Customer', car: 'MG Windsor EV' },
+  { src: 'https://www.instagram.com/reel/De6bxMCN3OL/', poster: '/review-reels/De6bxMCN3OL.jpg', name: 'Happy Customer', car: 'Hyundai i20' },
+  { src: 'https://www.instagram.com/reel/De6TVw9t0MH/', poster: '/review-reels/De6TVw9t0MH.jpg', name: 'Happy Customer', car: 'Tata Tigor' },
+  { src: 'https://www.instagram.com/reel/De6KFZ0BV5Q/', poster: '/review-reels/De6KFZ0BV5Q.jpg', name: 'Happy Customer', car: 'Mahindra XUV700' },
+  { src: 'https://www.instagram.com/reel/DeyenCItHOD/', poster: '/review-reels/DeyenCItHOD.jpg', name: 'Happy Customer, Kutch', car: 'Tata Tigor' },
+  { src: 'https://www.instagram.com/reel/DeWRmTdteU6/', poster: '/review-reels/DeWRmTdteU6.jpg', name: 'Gopalbhai, Talaja', car: 'Hyundai i20' }
 ];
 
 export default function CustomerReviewReels() {
@@ -90,12 +97,17 @@ export default function CustomerReviewReels() {
                 >
                   <div className="relative rounded-2xl overflow-hidden shadow-xl border border-gray-200 dark:border-white/10 group bg-black">
                     <div className="aspect-[9/16] relative">
-                      <ReelVideo 
-                        src={video.src} 
+                      <ReelVideo
+                        src={video.src}
+                        poster={video.poster}
                         customerName={video.name}
                         carModel={video.car}
                       />
                     </div>
+                  </div>
+                  <div className="pt-3 px-1 text-center">
+                    <p className="font-bold text-sm text-black dark:text-white">{video.name}</p>
+                    {video.car && <p className="text-xs text-purple-500 font-medium">{video.car}</p>}
                   </div>
                 </motion.div>
               ))}

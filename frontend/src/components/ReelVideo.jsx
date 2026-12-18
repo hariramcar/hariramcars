@@ -4,7 +4,7 @@ import React, { useRef, useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { Volume2, VolumeX, Play } from 'lucide-react';
 
-export default function ReelVideo({ src, customerName, carModel, className = '' }) {
+export default function ReelVideo({ src, customerName, carModel, poster, className = '' }) {
   const containerRef = useRef(null);
   const videoRef = useRef(null);
   const iframeRef = useRef(null);
@@ -146,7 +146,8 @@ export default function ReelVideo({ src, customerName, carModel, className = '' 
     }
   };
 
-  const posterUrl = isYouTube && youtubeId
+  const isInstagram = src && src.includes('instagram.com');
+  const posterUrl = poster ? poster : isYouTube && youtubeId
     ? `https://img.youtube.com/vi/${youtubeId}/hqdefault.jpg`
     : (src && src.includes('cloudinary.com') ? src.replace('f_auto', 'f_auto,so_1').replace(/\.(mp4|MOV|mov)$/i, '.jpg') : undefined);
 
@@ -158,7 +159,17 @@ export default function ReelVideo({ src, customerName, carModel, className = '' 
     >
       {/* Video Content */}
       {hasStarted ? (
-        isYouTube ? (
+        isInstagram ? (
+          <iframe
+            className="w-full h-full absolute inset-0"
+            src={`${src.replace(/\/$/, '')}/embed/`}
+            title={customerName || 'Customer Reel'}
+            frameBorder="0"
+            scrolling="no"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowFullScreen
+          />
+        ) : isYouTube ? (
           <iframe
             ref={iframeRef}
             className="w-full h-full object-contain absolute inset-0 pointer-events-none"
