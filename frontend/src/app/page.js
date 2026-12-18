@@ -17,6 +17,7 @@ import DynamicGoogleReviews from '@/components/client/DynamicGoogleReviews';
 import CustomerReviewReels from '@/components/CustomerReviewReels';
 import ShowroomVideo from '@/components/ShowroomVideo';
 import LiveTicker from '@/components/LiveTicker';
+import InstagramCars from '@/components/InstagramCars';
 
 export const metadata = {
   title: 'Hariram Cars | Top Car Dealer for Second-Hand Cars in Surat',
@@ -92,6 +93,8 @@ export default function HomePage() {
           </div>
         </section>
       </div>
+
+      <InstagramCars />
 
       <WhyChooseUs />
 
