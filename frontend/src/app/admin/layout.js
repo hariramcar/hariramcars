@@ -44,6 +44,13 @@ export default function AdminLayout({ children }) {
     try {
       await api.post('/auth/logout');
     } catch { }
+    try {
+      await fetch('/api/admin-session', {
+        method: 'DELETE',
+        credentials: 'same-origin',
+        keepalive: true,
+      });
+    } catch { }
     if (typeof window !== 'undefined') {
       localStorage.removeItem('admin_token');
     }

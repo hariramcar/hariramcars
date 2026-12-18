@@ -62,6 +62,11 @@ api.interceptors.response.use(
     if (error.response?.status === 401) {
       if (typeof window !== 'undefined') {
         localStorage.removeItem('admin_token');
+        fetch('/api/admin-session', {
+          method: 'DELETE',
+          credentials: 'same-origin',
+          keepalive: true,
+        }).catch(() => {});
         if (
           window.location.pathname.startsWith('/admin') &&
           window.location.pathname !== '/admin/login'

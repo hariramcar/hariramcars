@@ -23,6 +23,15 @@ export default function AdminLoginPage() {
       const res = await api.post('/auth/login', { email, password });
       if (res.data?.token) {
         localStorage.setItem('admin_token', res.data.token);
+        const sessionRes = await fetch('/api/admin-session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify({ token: res.data.token }),
+        });
+        if (!sessionRes.ok) {
+          throw new Error('Failed to establish admin session');
+        }
       }
       toast.success('Login successful!');
       window.location.href = '/admin/dashboard';
