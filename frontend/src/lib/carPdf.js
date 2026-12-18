@@ -37,14 +37,14 @@ async function fetchJpeg(url) {
   if (!res.ok) throw new Error(`image ${res.status}`);
   const blob = await res.blob();
   const bitmap = await createImageBitmap(blob);
-  const scale = Math.min(1, 1280 / Math.max(bitmap.width, bitmap.height));
+  const scale = Math.min(1, 1024 / Math.max(bitmap.width, bitmap.height));
   const w = Math.round(bitmap.width * scale);
   const h = Math.round(bitmap.height * scale);
   const canvas = document.createElement('canvas');
   canvas.width = w;
   canvas.height = h;
   canvas.getContext('2d').drawImage(bitmap, 0, 0, w, h);
-  const jpegBlob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.87));
+  const jpegBlob = await new Promise((r) => canvas.toBlob(r, 'image/jpeg', 0.82));
   return { bytes: await jpegBlob.arrayBuffer(), width: w, height: h };
 }
 
@@ -72,15 +72,25 @@ export async function generateCarPdf(car) {
   doc.setAuthor('Hariram Motors');
 
   const imageUrls = (car.images || []).map(extractImageUrl).filter(Boolean);
-  const photos = [];
-  for (const url of imageUrls) {
-    try {
-      const jpeg = await fetchJpeg(url);
-      photos.push({ img: await doc.embedJpg(jpeg.bytes), w: jpeg.width, h: jpeg.height });
-    } catch {
-      // Skip a photo that fails to load; the rest still generate.
+  // Fetch and embed photos in parallel (8 at a time) for fast generation,
+  // keeping the original photo order.
+  const photos = new Array(imageUrls.length).fill(null);
+  let nextIdx = 0;
+  async function worker() {
+    while (nextIdx < imageUrls.length) {
+      const i = nextIdx++;
+      try {
+        const jpeg = await fetchJpeg(imageUrls[i]);
+        photos[i] = { img: await doc.embedJpg(jpeg.bytes), w: jpeg.width, h: jpeg.height };
+      } catch {
+        // Skip a photo that fails to load; the rest still generate.
+      }
     }
   }
+  await Promise.all(Array.from({ length: Math.min(8, imageUrls.length) }, worker));
+  const readyPhotos = photos.filter(Boolean);
+  photos.length = 0;
+  photos.push(...readyPhotos);
 
   let pageNo = 0;
   const newPage = () => {
