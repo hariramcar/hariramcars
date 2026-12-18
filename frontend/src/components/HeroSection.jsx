@@ -67,7 +67,7 @@ export default function HeroSection() {
               src="/hero-family.jpg"
               alt="Happy customer receiving car keys at Hariram Motors"
               width={1000}
-              height={795}
+              height={665}
               priority
               className="w-full h-auto object-cover"
             />
