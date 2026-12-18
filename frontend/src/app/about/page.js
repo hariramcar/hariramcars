@@ -130,7 +130,7 @@ export default function AboutPage() {
                   Through sheer trust and word of mouth, we&apos;ve grown exponentially. We&apos;ve proudly served over <strong className="text-black dark:text-white transition-colors">3,600+ families</strong>, ensuring each one drives away with a smile and total peace of mind.
                 </p>
                 <p className="font-['Inter'] text-[16px] text-gray-600 dark:text-[#a0a0b8] leading-8 transition-colors">
-                  Today, with a constantly refreshed inventory of over 150 meticulously inspected cars, full documentation support, and a commitment to transparency, we are Surat&apos;s go-to automotive destination.
+                  Today, with a constantly refreshed inventory of meticulously inspected cars, full documentation support, and a commitment to transparency, we are Surat&apos;s go-to automotive destination.
                 </p>
               </div>
 
@@ -765,7 +765,7 @@ export default function AboutPage() {
             {[
               {
                 question: "Why should I buy a used car from Hariram Motors?",
-                answer: "Hariram Motors offers a verified buying experience with our \"Hariram Certified\" guarantee. Every vehicle undergoes a strict 150-point mechanical and structural inspection to ensure the highest quality standards before it reaches our showroom. We provide a 100% non-accidental history guarantee, verify genuine odometer readings, and ensure clear legal titles without any pending challans or hypothecation issues. Our comprehensive service includes handling all RTO transfers on your behalf and providing on-the-spot finance options through leading banking partners. By prioritizing transparency, competitive pricing, and total customer satisfaction, we make the process of buying a pre-owned car in Surat seamless and completely trustworthy."
+                answer: "Hariram Motors offers a verified buying experience with our \"Hariram Certified\" guarantee. Every vehicle undergoes a strict 100-point mechanical and structural inspection to ensure the highest quality standards before it reaches our showroom. We provide a 100% non-accidental history guarantee, verify genuine odometer readings, and ensure clear legal titles without any pending challans or hypothecation issues. Our comprehensive service includes handling all RTO transfers on your behalf and providing on-the-spot finance options through leading banking partners. By prioritizing transparency, competitive pricing, and total customer satisfaction, we make the process of buying a pre-owned car in Surat seamless and completely trustworthy."
               },
               {
                 question: "Does Hariram Motors provide loans on used cars?",

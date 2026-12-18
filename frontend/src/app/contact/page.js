@@ -297,7 +297,7 @@ export default function ContactPage() {
               <div>
                 <div className="text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-1">Working Hours</div>
                 <div className="font-['Outfit'] font-bold text-base text-black dark:text-white transition-colors">
-                  Mon – Sun: 9:30 AM – 8:00 PM<br/>
+                  9:30 AM – 8:00 PM<br/>
                   <span className="text-sm font-medium text-gray-500 dark:text-gray-400">2nd & 4th Saturday Closed</span>
                 </div>
               </div>

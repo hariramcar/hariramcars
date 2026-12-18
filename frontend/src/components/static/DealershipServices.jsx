@@ -31,7 +31,7 @@ export default function DealershipServices() {
             </div>
             <h3 className="text-2xl font-bold text-black dark:text-white mb-4 transition-colors" style={{ fontFamily: 'var(--font-outfit)' }}>Buy Certified Cars</h3>
             <p className="text-gray-600 dark:text-gray-400 leading-relaxed mb-8 flex-grow transition-colors">
-              150+ verified certified cars you can trust. Every car undergoes rigorous inspection for your complete security and peace of mind.
+              Verified certified cars you can trust. Every car undergoes rigorous inspection for your complete security and peace of mind.
             </p>
             <Link href="/catalog" className="inline-flex items-center gap-2 text-purple-600 dark:text-purple-400 font-bold hover:text-purple-700 dark:hover:text-purple-300 transition-colors">
               Let's do It <IconArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />

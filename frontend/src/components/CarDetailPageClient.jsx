@@ -623,7 +623,7 @@ export default function CarDetailPageClient({ initialCar, initialSimilarCars }) 
                 <IconShieldCheck size={28} className="text-purple-600 dark:text-purple-400 shrink-0" />
                 <div>
                   <p className="text-sm font-bold text-gray-900 dark:text-white">Hariram Certified Pre-Owned</p>
-                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">150-Point Inspection Completed</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">100-Point Inspection Completed</p>
                 </div>
               </div>
 

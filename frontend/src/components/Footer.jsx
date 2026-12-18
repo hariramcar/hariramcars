@@ -145,7 +145,7 @@ export default function Footer() {
                 </div>
                 <div className="leading-relaxed mt-1 group-hover:text-white transition-colors">
                   <span className="block text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-0.5">Working Hours</span>
-                  <span>Mon – Sun: 9:30 AM – 8:00 PM</span>
+                  <span>9:30 AM – 8:00 PM</span>
                   <span className="block text-xs text-gray-500 group-hover:text-gray-300 transition-colors">2nd &amp; 4th Saturday Closed</span>
                 </div>
               </li>

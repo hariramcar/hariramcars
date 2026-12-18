@@ -158,7 +158,7 @@ export default function GoogleReviews() {
             </motion.div>
 
             <p className="font-medium text-gray-600 dark:text-gray-400 text-lg mb-8 transition-colors">
-              Based on <strong className="text-black dark:text-white">60 reviews</strong> from our satisfied customers.
+              Based on <strong className="text-black dark:text-white">65 reviews</strong> from our satisfied customers.
             </p>
 
             <a

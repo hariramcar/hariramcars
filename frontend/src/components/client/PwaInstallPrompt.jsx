@@ -31,9 +31,6 @@ export default function PwaInstallPrompt() {
       e.preventDefault();
       setDeferredPrompt(e);
       window.globalDeferredPrompt = e;
-      if (!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) && window.navigator.standalone !== true) {
-        setShowPrompt(true);
-      }
     };
 
     if (window.globalDeferredPrompt) {
@@ -55,19 +52,21 @@ export default function PwaInstallPrompt() {
 
     window.addEventListener('appinstalled', handleAppInstalled);
 
-    // Automatically show the prompt shortly after page load/refresh if iOS or if we already have the prompt
-    const initialTimer = setTimeout(() => {
+    // Show once after 45 seconds, and not again for 7 days after dismissal.
+    const dismissedAt = Number(localStorage.getItem('pwaPromptDismissedAt') || 0);
+    const recentlyDismissed = Date.now() - dismissedAt < 7 * 24 * 60 * 60 * 1000;
+    const initialTimer = recentlyDismissed ? null : setTimeout(() => {
       if (!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) && window.navigator.standalone !== true) {
         if (isIosDevice || window.globalDeferredPrompt) {
           setShowPrompt(true);
         }
       }
-    }, 1500);
+    }, 45000);
 
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
       window.removeEventListener('appinstalled', handleAppInstalled);
-      clearTimeout(initialTimer);
+      if (initialTimer) clearTimeout(initialTimer);
     };
   }, []);
 
@@ -104,15 +103,7 @@ export default function PwaInstallPrompt() {
 
   const handleDismiss = () => {
     setShowPrompt(false);
-    
-    // As requested: wait exactly 2 minutes (120,000ms) and pop it back up!
-    setTimeout(() => {
-      if (!(window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) && window.navigator.standalone !== true) {
-        if (isIOS || window.globalDeferredPrompt) {
-          setShowPrompt(true);
-        }
-      }
-    }, 120000);
+    localStorage.setItem('pwaPromptDismissedAt', String(Date.now()));
   };
 
   // Don't render popup on admin or login routes
