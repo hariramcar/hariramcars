@@ -62,7 +62,7 @@ export default function Navbar() {
 
           {/* Real Logo & Tagline */}
           <Link className="flex flex-col justify-center group shrink-0 relative" href="/">
-            <div className={`relative w-40 h-10 md:w-52 md:h-11 overflow-hidden flex items-center transition-transform duration-300 ${scrolled ? 'scale-95' : 'scale-100'} group-hover:scale-105`}>
+            <div className={`relative w-40 h-12 md:w-52 md:h-14 overflow-hidden flex items-center transition-transform duration-300 ${scrolled ? 'scale-95' : 'scale-100'} group-hover:scale-105`}>
               <Image
                 src="/without_background_logo.png"
                 alt="Hariram Motors Logo"
