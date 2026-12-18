@@ -348,7 +348,7 @@ function CatalogContent() {
             <span>{formatINR(localMax)}</span>
           </div>
 
-          <div className="relative w-full h-8 flex items-center group mt-2">
+          <div className="relative w-[calc(100%-24px)] mx-auto h-8 flex items-center group mt-2">
             {/* Track Background */}
             <div className="absolute w-full h-1.5 bg-gray-200 dark:bg-gray-700 rounded-full"></div>
 
@@ -556,7 +556,7 @@ function CatalogContent() {
           </div>
         </div>
 
-        <div className="flex-1 overflow-y-auto px-6 py-6">
+        <div className="flex-1 overflow-y-auto px-6 py-6 pb-10">
           <FiltersContent
             {...props}
             selectedMakes={tempMakes}
@@ -595,8 +595,8 @@ function CatalogContent() {
         <div className="absolute inset-0 opacity-[0.03] blueprint-grid"></div>
 
         {/* Sweeping Showroom Lights */}
-        <div className="absolute top-[10%] -left-[20%] w-[140%] h-[400px] bg-gradient-to-r from-transparent via-white/80 to-transparent rotate-[35deg] transform-gpu opacity-90"></div>
-        <div className="absolute top-[60%] -right-[30%] w-[160%] h-[300px] bg-gradient-to-r from-transparent via-white/60 to-transparent -rotate-[15deg] transform-gpu opacity-70"></div>
+        <div className="hidden md:block absolute top-[10%] -left-[20%] w-[140%] h-[400px] bg-gradient-to-r from-transparent via-white/80 to-transparent rotate-[35deg] transform-gpu opacity-90"></div>
+        <div className="hidden md:block absolute top-[60%] -right-[30%] w-[160%] h-[300px] bg-gradient-to-r from-transparent via-white/60 to-transparent -rotate-[15deg] transform-gpu opacity-70"></div>
 
         {/* Majestic Glow Orbs - Optimized with radial gradients instead of expensive blurs */}
         <div className="absolute top-[5%] right-[10%] w-[600px] h-[600px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(233,213,255,0.4) 0%, transparent 70%)' }}></div>
@@ -609,8 +609,8 @@ function CatalogContent() {
         <div className="absolute inset-0 opacity-[0.05] blueprint-grid"></div>
 
         {/* Sweeping Showroom Lights (Dark) */}
-        <div className="absolute top-[10%] -left-[20%] w-[140%] h-[400px] bg-gradient-to-r from-transparent via-purple-900/10 to-transparent rotate-[35deg] transform-gpu z-0"></div>
-        <div className="absolute top-[60%] -right-[30%] w-[160%] h-[300px] bg-gradient-to-r from-transparent via-blue-900/10 to-transparent -rotate-[15deg] transform-gpu z-0"></div>
+        <div className="hidden md:block absolute top-[10%] -left-[20%] w-[140%] h-[400px] bg-gradient-to-r from-transparent via-purple-900/10 to-transparent rotate-[35deg] transform-gpu z-0"></div>
+        <div className="hidden md:block absolute top-[60%] -right-[30%] w-[160%] h-[300px] bg-gradient-to-r from-transparent via-blue-900/10 to-transparent -rotate-[15deg] transform-gpu z-0"></div>
 
         {/* Majestic Glow Orbs - Optimized */}
         <div className="absolute top-[5%] right-[10%] w-[600px] h-[600px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(147,51,234,0.15) 0%, transparent 70%)' }}></div>
