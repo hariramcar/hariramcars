@@ -33,7 +33,7 @@ export default function InstagramCars() {
                className="block rounded-2xl overflow-hidden bg-white/5 border border-white/10 hover:border-yellow-400/60 transition">
               {car.image && (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={car.image} alt={car.title} loading="lazy" className="w-full aspect-[4/3] object-cover" />
+                <img src={car.image} alt={car.title} loading="lazy" className="w-full aspect-[3/4] object-cover" />
               )}
               <div className="p-4">
                 <h3 className="font-bold text-lg leading-snug">{car.title}</h3>
