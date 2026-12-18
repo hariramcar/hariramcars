@@ -62,7 +62,7 @@ export default function Navbar() {
 
           {/* Real Logo & Tagline */}
           <Link className="flex flex-col justify-center group shrink-0 relative" href="/">
-            <div className={`relative w-40 h-12 md:w-52 md:h-14 overflow-hidden flex items-center transition-transform duration-300 ${scrolled ? 'scale-95' : 'scale-100'} group-hover:scale-105`}>
+            <div className={`relative w-44 h-16 md:w-56 md:h-[72px] overflow-hidden flex items-center transition-transform duration-300 ${scrolled ? 'scale-95' : 'scale-100'} group-hover:scale-105`}>
               <Image
                 src="/without_background_logo.png"
                 alt="Hariram Motors Logo"
@@ -72,9 +72,6 @@ export default function Navbar() {
                 priority
               />
             </div>
-            <span className={`text-[7px] md:text-[8px] uppercase tracking-wide text-gray-500 dark:text-gray-400 mt-0.5 ml-5 transition-opacity duration-300 font-medium ${scrolled ? 'opacity-80' : 'opacity-100'}`}>
-              Drive Your Own Dreams
-            </span>
           </Link>
 
           {/* Navigation Links (Desktop Only) */}
