@@ -34,18 +34,10 @@ export default function HomePage() {
     <>
       <HeroSection />
 
-      {/* MOBILE LIVE TICKER - ABOVE VIDEO */}
-      <div className="block md:hidden">
-        <LiveTicker />
-      </div>
 
       {/* SHOWROOM VIDEO SECTION */}
       <ShowroomVideo />
 
-      {/* DESKTOP LIVE TICKER - BELOW VIDEO, ABOVE INVENTORY */}
-      <div className="hidden md:block">
-        <LiveTicker />
-      </div>
 
       {/* ════ UNIFIED SHOWROOM BACKGROUND (SECTIONS 3 & 4) ════ */}
       <div className="relative w-full overflow-hidden bg-[#f4f4f8] dark:bg-transparent transition-colors duration-500">
