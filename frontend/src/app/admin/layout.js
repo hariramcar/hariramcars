@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { LayoutDashboard, Car, MessageSquare, HandCoins, Image, Users, Settings, LogOut, Menu, X, ChevronRight, Tags } from 'lucide-react';
+import { LayoutDashboard, Car, MessageSquare, HandCoins, Image, Users, Settings, LogOut, Menu, X, ChevronRight, Tags, ShieldCheck } from 'lucide-react';
 import api from '@/lib/api';
 
 const adminNav = [
@@ -12,6 +12,7 @@ const adminNav = [
   { href: '/admin/brands', label: 'Brands & Models', icon: Tags },
   { href: '/admin/sell-requests', label: 'Sell Requests', icon: HandCoins },
   { href: '/admin/messages', label: 'Messages', icon: MessageSquare },
+  { href: '/admin/insurance', label: 'Insurance', icon: ShieldCheck },
   { href: '/admin/happy-customers', label: 'Testimonials', icon: Users },
   { href: '/admin/banners', label: 'Banners', icon: Image },
   { href: '/admin/settings', label: 'Settings', icon: Settings },

@@ -1,0 +1,148 @@
+'use client';
+
+import { useEffect, useMemo, useState } from 'react';
+
+const DAY = 86400000;
+
+function bucketOf(expiry, now) {
+  if (!expiry) return 'nodate';
+  const days = Math.ceil((new Date(expiry) - now) / DAY);
+  if (days < 0) return 'expired';
+  if (days <= 30) return 'd30';
+  if (days <= 60) return 'd60';
+  if (days <= 90) return 'd90';
+  return 'later';
+}
+
+const BUCKETS = [
+  { key: 'expired', label: 'Expired — Call First', color: '#ef4444', bg: 'bg-red-500/10 border-red-500/30 text-red-400' },
+  { key: 'd30', label: 'Expiring in 30 Days', color: '#f59e0b', bg: 'bg-amber-500/10 border-amber-500/30 text-amber-400' },
+  { key: 'd60', label: 'Expiring in 60 Days', color: '#a855f7', bg: 'bg-purple-500/10 border-purple-500/30 text-purple-400' },
+  { key: 'd90', label: 'Expiring in 90 Days', color: '#6366f1', bg: 'bg-indigo-500/10 border-indigo-500/30 text-indigo-400' },
+  { key: 'later', label: 'Later', color: '#22c55e', bg: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' },
+  { key: 'nodate', label: 'No Date / Expired (no date)', color: '#9ca3af', bg: 'bg-gray-500/10 border-gray-500/30 text-gray-400' },
+];
+
+export default function AdminInsurancePage() {
+  const [cars, setCars] = useState([]);
+  const [filter, setFilter] = useState('all');
+  const [search, setSearch] = useState('');
+  const [called, setCalled] = useState({});
+
+  useEffect(() => {
+    fetch('/insurance-data.json')
+      .then((r) => r.json())
+      .then((data) => setCars(Array.isArray(data) ? data : []))
+      .catch(() => setCars([]));
+    try { setCalled(JSON.parse(localStorage.getItem('insuranceCalled') || '{}')); } catch {}
+  }, []);
+
+  const now = useMemo(() => new Date(new Date().toDateString()), []);
+  const withBucket = useMemo(
+    () => cars.map((c) => ({ ...c, bucket: bucketOf(c.insuranceExpiry, now) })),
+    [cars, now]
+  );
+  const counts = useMemo(() => {
+    const m = {};
+    withBucket.forEach((c) => { m[c.bucket] = (m[c.bucket] || 0) + 1; });
+    return m;
+  }, [withBucket]);
+  const maxCount = Math.max(1, ...Object.values(counts));
+
+  const visible = withBucket
+    .filter((c) => filter === 'all' || c.bucket === filter)
+    .filter((c) => `${c.make} ${c.model} ${c.registration || ''}`.toLowerCase().includes(search.toLowerCase()))
+    .sort((a, b) => (a.insuranceExpiry || '9999').localeCompare(b.insuranceExpiry || '9999'));
+
+  const toggleCalled = (key) => {
+    const next = { ...called, [key]: !called[key] };
+    setCalled(next);
+    localStorage.setItem('insuranceCalled', JSON.stringify(next));
+  };
+
+  const fmt = (d) => (d ? new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '—');
+  const daysLeft = (d) => (d ? Math.ceil((new Date(d) - now) / DAY) : null);
+
+  return (
+    <div className="p-4 sm:p-8 max-w-[1400px] mx-auto">
+      <h1 className="text-3xl font-black text-white">🛡️ Insurance Reminders</h1>
+      <p className="text-gray-400 mt-1 mb-8">
+        Daily calling list from Instagram car insurance expiry dates. Call expired &amp; expiring-soon customers first for new policy chances.
+      </p>
+
+      {/* Graph */}
+      <div className="bg-white/[0.03] border border-purple-500/20 rounded-3xl p-6 mb-8">
+        <h2 className="font-bold text-white mb-5">Insurance Expiry Overview — {cars.length} cars</h2>
+        <div className="space-y-3">
+          {BUCKETS.map((b) => (
+            <button key={b.key} onClick={() => setFilter(filter === b.key ? 'all' : b.key)} className="w-full flex items-center gap-3 text-left group">
+              <span className="w-44 shrink-0 text-sm text-gray-300 group-hover:text-white">{b.label}</span>
+              <span className="flex-1 h-7 bg-white/5 rounded-full overflow-hidden">
+                <span className="block h-full rounded-full transition-all duration-700" style={{ width: `${((counts[b.key] || 0) / maxCount) * 100}%`, background: `linear-gradient(90deg, ${b.color}, #7c3aed)` }} />
+              </span>
+              <span className="w-10 text-right font-black text-white">{counts[b.key] || 0}</span>
+            </button>
+          ))}
+        </div>
+        <p className="text-xs text-gray-500 mt-4">Tap a bar to filter the calling list. Tap again to show all.</p>
+      </div>
+
+      {/* Filters */}
+      <div className="flex flex-wrap gap-2 mb-4">
+        <button onClick={() => setFilter('all')} className={`px-4 py-2 rounded-full text-sm font-bold border ${filter === 'all' ? 'bg-purple-600 text-white border-purple-600' : 'border-white/15 text-gray-300'}`}>All ({cars.length})</button>
+        {BUCKETS.map((b) => (
+          <button key={b.key} onClick={() => setFilter(b.key)} className={`px-4 py-2 rounded-full text-sm font-bold border ${filter === b.key ? 'bg-purple-600 text-white border-purple-600' : 'border-white/15 text-gray-300'}`}>
+            {b.label} ({counts[b.key] || 0})
+          </button>
+        ))}
+        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search car / number…" className="ml-auto bg-white/5 border border-white/15 rounded-full px-4 py-2 text-sm text-white placeholder-gray-500 outline-none focus:border-purple-500" />
+      </div>
+
+      {/* Calling list */}
+      <div className="bg-white/[0.03] border border-white/10 rounded-3xl overflow-hidden">
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm min-w-[820px]">
+            <thead>
+              <tr className="text-left text-gray-400 border-b border-white/10">
+                <th className="p-4">Car</th><th className="p-4">Reg. No.</th><th className="p-4">Insurance</th>
+                <th className="p-4">Expiry Date</th><th className="p-4">Status</th><th className="p-4">Called</th>
+              </tr>
+            </thead>
+            <tbody>
+              {visible.map((c, i) => {
+                const b = BUCKETS.find((x) => x.key === c.bucket);
+                const key = `${c.make}-${c.model}-${c.year}-${c.price}-${i}`;
+                const d = daysLeft(c.insuranceExpiry);
+                return (
+                  <tr key={key} className={`border-b border-white/5 hover:bg-purple-500/5 ${called[key] ? 'opacity-40' : ''}`}>
+                    <td className="p-4">
+                      <p className="font-bold text-white">{c.year} {c.make} {c.model} {c.variant || ''}</p>
+                      <p className="text-gray-500 text-xs">{[c.fuel, c.transmission, c.colour, c.km ? `${Number(c.km).toLocaleString('en-IN')} km` : null].filter(Boolean).join(' • ')}</p>
+                    </td>
+                    <td className="p-4 text-gray-300">{c.registration || '—'}</td>
+                    <td className="p-4 text-gray-300">{c.insuranceRaw || '—'}</td>
+                    <td className="p-4 text-white font-semibold">{fmt(c.insuranceExpiry)}</td>
+                    <td className="p-4">
+                      <span className={`px-3 py-1 rounded-full border text-xs font-bold ${b.bg}`}>
+                        {c.bucket === 'expired' ? `Expired ${Math.abs(d)}d ago` : d !== null ? `${d} days left` : b.label}
+                      </span>
+                    </td>
+                    <td className="p-4">
+                      <button onClick={() => toggleCalled(key)} className={`px-3 py-1.5 rounded-full text-xs font-bold ${called[key] ? 'bg-emerald-600 text-white' : 'bg-white/10 text-gray-300 hover:bg-purple-600 hover:text-white'}`}>
+                        {called[key] ? '✓ Called' : 'Mark Called'}
+                      </button>
+                    </td>
+                  </tr>
+                );
+              })}
+              {visible.length === 0 && (
+                <tr><td colSpan={6} className="p-8 text-center text-gray-500">No cars in this list.</td></tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <p className="text-xs text-gray-500 mt-4">Data collected from @hariram_motors Instagram car carousel captions. New Instagram cars will be added as automation lists them — ask Muse to refresh this data anytime.</p>
+    </div>
+  );
+}
