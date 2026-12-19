@@ -91,6 +91,14 @@ export default function FinancePage() {
           />
         </div>
 
+        <div className="mt-10 bg-gradient-to-r from-purple-700 to-violet-600 rounded-3xl p-6 sm:p-8 text-white flex flex-col sm:flex-row items-start sm:items-center justify-between gap-5">
+          <div>
+            <h3 className="font-black text-2xl mb-1">Check Your CIBIL Score — Free</h3>
+            <p className="text-purple-100 text-sm max-w-xl">Know your credit score before applying for a car loan. Check free on the official TransUnion CIBIL website with your registered mobile number and OTP. A good score means better loan approval and lower interest.</p>
+          </div>
+          <a href="https://www.cibil.com/freecibilscore" target="_blank" rel="noopener noreferrer" className="shrink-0 bg-white text-purple-700 font-bold px-7 py-3.5 rounded-full hover:bg-purple-50 transition-all active:scale-95">Check Free CIBIL Score →</a>
+        </div>
+
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10">
           {[
             ['🏦', 'Leading Banks & NBFCs', 'Options from multiple finance partners for best approval chances.'],
