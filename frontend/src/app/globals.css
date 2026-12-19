@@ -334,3 +334,9 @@ html, body {
     transition-duration: 0.01ms !important;
   }
 }
+/* Smooth performance — same animations/quality, less jank */
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+img, video { transform: translateZ(0); backface-visibility: hidden; }
+section { content-visibility: auto; contain-intrinsic-size: auto 600px; }
+* { -webkit-overflow-scrolling: touch; }
