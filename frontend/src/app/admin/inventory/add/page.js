@@ -404,6 +404,7 @@ export default function AddCar() {
       let uploadedImages = [];
       if (photos.length > 0) {
         toast.loading(`Uploading ${photos.length} photos...`, { id: 'upload-toast' });
+        try { await api.get('/auth/verify', { timeout: 120000 }); } catch(e) { if (e.response?.status===401) throw e; }
         
         // We now upload directly to the backend which handles sharp compression + Cloudflare R2
         for (let i = 0; i < photos.length; i++) {
@@ -413,9 +414,7 @@ export default function AddCar() {
           const uploadData = new FormData();
           uploadData.append('image', photo);
           
-          const uploadRes = await api.post('/upload/r2', uploadData, {
-            headers: { 'Content-Type': 'multipart/form-data' }
-          });
+          let uploadRes; for (let attempt=1; attempt<=3; attempt++) { try { uploadRes = await api.post('/upload/r2', uploadData, { headers: { 'Content-Type': 'multipart/form-data' }, timeout: 180000 }); break; } catch(e) { if (attempt===3) throw e; await new Promise(r=>setTimeout(r, attempt*3000)); } }
 
           if (!uploadRes.data.success) {
             throw new Error(uploadRes.data.message || 'Upload failed');

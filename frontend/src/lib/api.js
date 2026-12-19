@@ -11,7 +11,7 @@ if (!API_URL) {
 const api = axios.create({
   baseURL: API_URL,
   withCredentials: true,
-  timeout: 15000,        // 15s timeout
+  timeout: 120000,
   headers: {
     'Content-Type': 'application/json',
     'X-Requested-With': 'XMLHttpRequest',
@@ -59,7 +59,7 @@ api.interceptors.response.use(
   (response) => response,
   (error) => {
     // Handle specific error codes
-    if (error.response?.status === 401) {
+    if (error.response?.status === 401 && !String(error.config?.url||'').includes('/upload/')) {
       if (typeof window !== 'undefined') {
         localStorage.removeItem('admin_token');
         fetch('/api/admin-session', {
