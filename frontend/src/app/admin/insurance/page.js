@@ -105,7 +105,7 @@ export default function AdminInsurancePage() {
             <thead>
               <tr className="text-left text-gray-400 border-b border-white/10">
                 <th className="p-4">Car</th><th className="p-4">Reg. No.</th><th className="p-4">Insurance</th>
-                <th className="p-4">Expiry Date</th><th className="p-4">Status</th><th className="p-4">Called</th>
+                <th className="p-4">Expiry Date</th><th className="p-4">Status</th><th className="p-4">Share</th><th className="p-4">Called</th>
               </tr>
             </thead>
             <tbody>
@@ -128,6 +128,15 @@ export default function AdminInsurancePage() {
                       </span>
                     </td>
                     <td className="p-4">
+                      <a
+                        href={`https://wa.me/?text=${encodeURIComponent(`🛡️ Insurance Renewal Lead — Hariram Motors\n\nCar: ${c.year} ${c.make} ${c.model} ${c.variant || ''}\nReg. No.: ${c.registration || '-'}\nInsurance: ${c.insuranceRaw || '-'}\nExpiry: ${fmt(c.insuranceExpiry)}${d !== null ? (d < 0 ? ` (Expired ${Math.abs(d)} days ago)` : ` (${d} days left)`) : ''}\n\nPlease call the customer for new insurance policy inquiry.`)}`}
+                        target="_blank" rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#25D366] text-white hover:bg-[#1eb856] transition-all active:scale-95 whitespace-nowrap"
+                      >
+                        WhatsApp Share
+                      </a>
+                    </td>
+                    <td className="p-4">
                       <button onClick={() => toggleCalled(key)} className={`px-3 py-1.5 rounded-full text-xs font-bold ${called[key] ? 'bg-emerald-600 text-white' : 'bg-white/10 text-gray-300 hover:bg-purple-600 hover:text-white'}`}>
                         {called[key] ? '✓ Called' : 'Mark Called'}
                       </button>
@@ -136,7 +145,7 @@ export default function AdminInsurancePage() {
                 );
               })}
               {visible.length === 0 && (
-                <tr><td colSpan={6} className="p-8 text-center text-gray-500">No cars in this list.</td></tr>
+                <tr><td colSpan={7} className="p-8 text-center text-gray-500">No cars in this list.</td></tr>
               )}
             </tbody>
           </table>
