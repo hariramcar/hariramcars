@@ -104,7 +104,7 @@ export default function AdminInsurancePage() {
           <table className="w-full text-sm min-w-[820px]">
             <thead>
               <tr className="text-left text-gray-400 border-b border-white/10">
-                <th className="p-4">Car</th><th className="p-4">Reg. No.</th><th className="p-4">Insurance</th>
+                <th className="p-4">Car</th><th className="p-4">Customer</th><th className="p-4">Reg. No.</th><th className="p-4">Insurance</th>
                 <th className="p-4">Expiry Date</th><th className="p-4">Status</th><th className="p-4">Share</th><th className="p-4">Called</th>
               </tr>
             </thead>
@@ -119,6 +119,7 @@ export default function AdminInsurancePage() {
                       <p className="font-bold text-white">{c.year} {c.make} {c.model} {c.variant || ''}</p>
                       <p className="text-gray-500 text-xs">{[c.fuel, c.transmission, c.colour, c.km ? `${Number(c.km).toLocaleString('en-IN')} km` : null].filter(Boolean).join(' • ')}</p>
                     </td>
+                    <td className="p-4">{c.customerName ? (<div><div className="font-bold text-sm">{c.customerName}</div><div className="text-xs text-gray-500">{c.customerMobile || ''}</div>{c.customerMobile && (<div className="flex gap-1.5 mt-1.5"><a href={`tel:+91${c.customerMobile}`} className="px-3 py-1 rounded-full text-xs font-bold bg-purple-600 text-white whitespace-nowrap">📞 Call</a><a href={`https://wa.me/91${c.customerMobile}`} target="_blank" rel="noopener noreferrer" className="px-3 py-1 rounded-full text-xs font-bold bg-[#25D366] text-white whitespace-nowrap">WhatsApp</a></div>)}</div>) : (<span className="text-xs text-gray-400">Not in accounting yet</span>)}</td>
                     <td className="p-4 text-gray-300">{c.registration || '—'}</td>
                     <td className="p-4 text-gray-300">{c.insuranceRaw || '—'}</td>
                     <td className="p-4 text-white font-semibold">{fmt(c.insuranceExpiry)}</td>
@@ -129,7 +130,7 @@ export default function AdminInsurancePage() {
                     </td>
                     <td className="p-4">
                       <a
-                        href={`https://wa.me/?text=${encodeURIComponent(`🛡️ Insurance Renewal Lead — Hariram Motors\n\nCar: ${c.year} ${c.make} ${c.model} ${c.variant || ''}\nReg. No.: ${c.registration || '-'}\nInsurance: ${c.insuranceRaw || '-'}\nExpiry: ${fmt(c.insuranceExpiry)}${d !== null ? (d < 0 ? ` (Expired ${Math.abs(d)} days ago)` : ` (${d} days left)`) : ''}\n\nPlease call the customer for new insurance policy inquiry.`)}`}
+                        href={`https://wa.me/?text=${encodeURIComponent(`🛡️ Insurance Renewal Lead — Hariram Motors\n\nCustomer: ${c.customerName || '-'} ${c.customerMobile || ''}\nCar: ${c.year} ${c.make} ${c.model} ${c.variant || ''}\nReg. No.: ${c.registration || '-'}\nInsurance: ${c.insuranceRaw || '-'}\nExpiry: ${fmt(c.insuranceExpiry)}${d !== null ? (d < 0 ? ` (Expired ${Math.abs(d)} days ago)` : ` (${d} days left)`) : ''}\n\nPlease call the customer for new insurance policy inquiry.`)}`}
                         target="_blank" rel="noopener noreferrer"
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-[#25D366] text-white hover:bg-[#1eb856] transition-all active:scale-95 whitespace-nowrap"
                       >
@@ -145,7 +146,7 @@ export default function AdminInsurancePage() {
                 );
               })}
               {visible.length === 0 && (
-                <tr><td colSpan={7} className="p-8 text-center text-gray-500">No cars in this list.</td></tr>
+                <tr><td colSpan={8} className="p-8 text-center text-gray-500">No cars in this list.</td></tr>
               )}
             </tbody>
           </table>
