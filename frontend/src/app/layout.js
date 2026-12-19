@@ -223,16 +223,23 @@ export default function RootLayout({ children }) {
                     "@type": "OpeningHoursSpecification",
                     "dayOfWeek": [
                       "Monday", "Tuesday", "Wednesday",
-                      "Thursday", "Friday", "Saturday", "Sunday"
+                      "Thursday", "Friday", "Sunday"
                     ],
                     "opens": "09:30",
                     "closes": "20:00"
+                  },
+                  {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": ["Saturday"],
+                    "opens": "09:30",
+                    "closes": "20:00",
+                    "description": "Closed on 2nd and 4th Saturday"
                   }
                 ],
                 "aggregateRating": {
                   "@type": "AggregateRating",
-                  "ratingValue": "4.9",
-                  "reviewCount": "500"
+                  "ratingValue": "4.3",
+                  "reviewCount": "65"
                 }
               }
             ])
