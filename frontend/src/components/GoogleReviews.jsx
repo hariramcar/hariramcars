@@ -107,7 +107,7 @@ const SORTED = [...REVIEWS].sort((a, b) => b.rating - a.rating);
 export default function GoogleReviews() {
   return (
     <section className="py-6 md:py-8 px-4 relative overflow-hidden bg-transparent transition-colors duration-500">
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-[1600px] mx-auto">
         <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-2.5">
             <svg className="w-7 h-7" viewBox="0 0 24 24">

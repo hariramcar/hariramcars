@@ -8,7 +8,7 @@ import { IconArrowRight } from '@tabler/icons-react';
 export default function WhyChooseUs() {
   return (
     <section className="py-10 md:py-14 lg:py-20 bg-[#0f0f1e]">
-      <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
           <motion.div variants={fadeInLeft} initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-80px' }} className="lg:col-span-5">

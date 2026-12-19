@@ -22,7 +22,7 @@ export default function FinancePage() {
 
   return (
     <div className="bg-[#f4f4f8] dark:bg-[#05050A] min-h-screen pt-24 pb-16 transition-colors">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6">
+      <div className="max-w-[1600px] mx-auto px-4 sm:px-6">
         <p className="text-blue-600 dark:text-blue-400 text-xs uppercase tracking-widest font-bold mb-3">
           Hariram Motors Finance
         </p>

@@ -58,7 +58,7 @@ export default function Navbar() {
           : 'bg-[#0a0a12] backdrop-blur-md border-transparent shadow-none py-4 md:py-5'
           }`}
       >
-        <div className="flex justify-between items-center max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between items-center max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Real Logo & Tagline */}
           <Link className="flex flex-col justify-center group shrink-0 relative" href="/">

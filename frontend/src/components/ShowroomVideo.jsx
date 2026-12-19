@@ -57,7 +57,7 @@ export default function ShowroomVideo() {
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[550px] h-[550px] bg-purple-600/10 dark:bg-purple-600/15 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute top-1/2 right-1/4 -translate-y-1/2 w-[550px] h-[550px] bg-indigo-600/10 dark:bg-indigo-600/15 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div className="container max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-8 md:mb-12">
           <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-4 bg-purple-50 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-500/30 shadow-sm transition-colors">
             <span className="relative flex h-2 w-2">
@@ -77,7 +77,7 @@ export default function ShowroomVideo() {
           </p>
         </div>
 
-        <div className="relative group max-w-6xl mx-auto">
+        <div className="relative group max-w-[1600px] mx-auto">
           <div className="absolute -inset-1.5 bg-gradient-to-r from-purple-600/30 via-pink-500/20 to-indigo-600/30 rounded-[34px] blur-2xl opacity-60 dark:opacity-75 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
           <motion.div

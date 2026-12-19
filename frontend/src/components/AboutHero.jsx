@@ -150,7 +150,7 @@ export default function AboutHero() {
         className="relative flex items-center"
         style={{ zIndex: 10, minHeight: '100vh', paddingTop: '60px', paddingBottom: '140px' }}
       >
-        <div className="max-w-6xl mx-auto px-6 w-full">
+        <div className="max-w-[1600px] mx-auto px-6 w-full">
           <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-8">
 
             {/* ━━━━━━━━━━━ LEFT COLUMN (55%) — TEXT ━━━━━━━━━━━ */}

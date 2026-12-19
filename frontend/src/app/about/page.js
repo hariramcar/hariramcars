@@ -105,7 +105,7 @@ export default function AboutPage() {
           <div className="absolute bottom-20 left-0 w-[400px] h-[400px] bg-purple-600/[0.02] dark:bg-purple-600/[0.03] rounded-full blur-[100px]" />
         </div>
 
-        <div className="max-w-6xl mx-auto px-6 relative z-10">
+        <div className="max-w-[1600px] mx-auto px-6 relative z-10">
           <div className="flex flex-col lg:flex-row gap-16 lg:gap-20">
 
             {/* ── LEFT: Text Content (50%) ── */}
@@ -227,7 +227,7 @@ export default function AboutPage() {
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-600/[0.04] dark:bg-purple-600/[0.06] rounded-full blur-[120px]" />
         </div>
 
-        <div className="max-w-6xl mx-auto px-6 relative z-10">
+        <div className="max-w-[1600px] mx-auto px-6 relative z-10">
           {/* Header */}
           <div className="text-center mb-16">
             <div className="inline-flex items-center gap-2 rounded-full px-4 py-1.5 mb-6 bg-purple-50 dark:bg-purple-600/10 border border-purple-200 dark:border-purple-500/20 transition-colors">
@@ -338,7 +338,7 @@ export default function AboutPage() {
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-3/4 h-px bg-gradient-to-r from-transparent via-blue-500 to-transparent opacity-50 shadow-[0_0_20px_rgba(59,130,246,0.8)]"></div>
         <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1/2 h-20 bg-blue-600/20 blur-[80px]"></div>
 
-        <div className="max-w-6xl mx-auto px-6 relative z-10">
+        <div className="max-w-[1600px] mx-auto px-6 relative z-10">
           <div className="text-center mb-16">
             <h2 className="font-['Outfit'] font-bold text-[32px] md:text-[42px] text-text-primary tracking-wide">
               Every Automotive Service in <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">One Place</span>
@@ -545,7 +545,7 @@ export default function AboutPage() {
           <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-400/20 dark:via-purple-500/15 to-transparent" />
         </div>
 
-        <div className="max-w-6xl mx-auto px-6 relative z-10">
+        <div className="max-w-[1600px] mx-auto px-6 relative z-10">
           {/* Header — left aligned for editorial feel */}
           <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-16">
             <div className="max-w-xl">
@@ -675,7 +675,7 @@ export default function AboutPage() {
       {/* ═══ HAPPY CUSTOMERS (Delivery Photos) ═══ */}
       {testimonials.length > 0 && (
         <section className="py-10 md:py-14 lg:py-20 overflow-hidden transition-colors duration-500 z-10 dark:bg-[#0a0a12]">
-          <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="container max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex justify-between items-end mb-8 md:mb-12">
               <div>
                 <p className="text-purple-600 dark:text-purple-400 text-xs font-bold tracking-widest uppercase mb-3 transition-colors">OUR FAMILY</p>

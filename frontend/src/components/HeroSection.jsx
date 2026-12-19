@@ -53,7 +53,7 @@ export default function HeroSection() {
       <div className="absolute -top-32 right-0 w-[420px] h-[420px] bg-purple-600/20 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 -left-24 w-[360px] h-[360px] bg-indigo-600/15 rounded-full blur-[110px] pointer-events-none" />
 
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-10 md:pt-10 md:pb-16">
+      <div className="relative max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pt-5 pb-10 md:pt-10 md:pb-16">
         <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-center">
           {/* Photo */}
           <motion.div

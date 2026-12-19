@@ -57,7 +57,7 @@ export default function InsurancePage() {
 
       {/* HERO SECTION - Verified Split Layout */}
       <section className="relative pt-32 lg:pt-48 pb-20 lg:pb-32 overflow-hidden z-10 border-b border-black/5 dark:border-white/5">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="flex flex-col lg:flex-row items-center gap-16">
 
             {/* Hero Content */}
@@ -168,7 +168,7 @@ export default function InsurancePage() {
 
       {/* PARTNERS SECTION */}
       <section className="py-12 border-b border-black/5 dark:border-white/5 relative z-10 bg-white/30 dark:bg-[#0a0a12]/30 backdrop-blur-md">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
           <p className="text-center text-sm font-bold text-gray-500 dark:text-gray-400 uppercase tracking-[0.2em] mb-8">Trusted by Verified Insurance Partners</p>
           <div className="flex flex-wrap justify-center gap-8 md:gap-16 opacity-60 dark:opacity-40 grayscale hover:grayscale-0 transition-all duration-500">
             {PARTNERS.map((partner, idx) => (
@@ -189,7 +189,7 @@ export default function InsurancePage() {
 
       {/* CORE FEATURES SECTION */}
       <section className="relative py-32 z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-20 max-w-3xl mx-auto">
             <h2 className="font-['Outfit'] font-black text-3xl sm:text-4xl md:text-5xl text-black dark:text-white mb-6">
               Why Compromise on <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-500">Coverage?</span>
@@ -232,7 +232,7 @@ export default function InsurancePage() {
 
       {/* HOW IT WORKS SECTION */}
       <section className="py-24 bg-white/50 dark:bg-[#080810]/80 backdrop-blur-md border-y border-black/5 dark:border-white/5 relative z-10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col lg:flex-row items-center gap-16">
             <div className="lg:w-1/3">
               <h2 className="font-['Outfit'] font-black text-3xl sm:text-4xl text-black dark:text-white mb-6">
@@ -307,7 +307,7 @@ export default function InsurancePage() {
 
       {/* CTA SECTION */}
       <section className="relative py-24 z-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="rounded-[2rem] sm:rounded-[3rem] overflow-hidden relative p-8 sm:p-12 md:p-20 bg-gradient-to-br from-gray-900 to-black text-white shadow-2xl border border-white/10">
             <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 to-transparent mix-blend-overlay"></div>
             <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-blue-500/20 rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3"></div>
