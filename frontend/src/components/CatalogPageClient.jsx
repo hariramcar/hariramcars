@@ -142,32 +142,6 @@ function CatalogContent() {
         } else {
           let merged = res.data.cars || [];
           let igCount = 0;
-          try {
-            const igRes = await fetch('/instagram-cars.json');
-            if (igRes.ok) {
-              const igData = await igRes.json();
-              const cap = (v) => v ? v.charAt(0) + v.slice(1).toLowerCase() : v;
-              const key = (make, model, year, price) => `${(make||'').toLowerCase()}|${(model||'').toLowerCase()}|${year}|${price}`;
-              const existing = new Set(merged.map(c => key(c.make, c.model, c.year, c.price)));
-              const existingPriceKm = new Set(merged.map(c => `${c.price}|${c.kms}`));
-              const igCars = (igData.cars || [])
-                .filter(c => !existing.has(key(cap(c.make), cap(c.model), c.year, c.price)) && !existingPriceKm.has(`${c.price}|${c.km}`))
-                .filter(c => !selectedMakes.length || selectedMakes.some(m => m.toLowerCase().includes((c.make||'').toLowerCase()) || (c.make||'').toLowerCase().includes(m.toLowerCase().replace('maruti ',''))))
-                .filter(c => !selectedFuels.length || selectedFuels.some(f => f.toLowerCase() === (c.fuel||'').toLowerCase()))
-                .filter(c => !selectedTransmissions.length || selectedTransmissions.some(t => t.toLowerCase() === (c.transmission||'').toLowerCase()))
-                .filter(c => (minPrice === '' || minPrice === null || c.price >= Number(minPrice)) && (maxPrice === '' || maxPrice === null || c.price <= Number(maxPrice)))
-                .filter(c => !searchQuery || c.title.toLowerCase().includes(searchQuery.toLowerCase()))
-                .map(c => ({
-                  _id: `ig-${c.id}`, slug: `ig-${c.id}`, make: cap(c.make), model: cap(c.model),
-                  year: c.year, price: c.price, kms: c.km, fuelType: cap(c.fuel),
-                  transmission: cap(c.transmission), variant: c.version, colour: cap(c.colour),
-                  ownership: c.owner ? `${c.owner}${c.owner === '1' ? 'st' : c.owner === '2' ? 'nd' : 'rd'} Owner` : undefined,
-                  images: c.images?.length ? c.images : (c.image ? [c.image] : []), badges: [], isInstagram: true,
-                }));
-              igCount = igCars.length;
-              merged = [...igCars, ...merged];
-            }
-          } catch (e) { /* Instagram sync is optional */ }
           setCars(merged);
           setPage(1);
           setTotal((res.data.total || 0) + igCount);
