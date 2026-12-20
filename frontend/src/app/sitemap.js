@@ -39,6 +39,8 @@ export default async function sitemap() {
     { url: `${baseUrl}/car-insurance-surat`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/car-loan-surat`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
     { url: `${baseUrl}/sell-your-car-surat`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
+    { url: `${baseUrl}/privacy`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.4 },
+    { url: `${baseUrl}/terms`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.4 },
     { url: `${baseUrl}/used-cars-surat`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.95 },
   ];
 

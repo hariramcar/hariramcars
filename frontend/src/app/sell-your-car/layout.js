@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Sell your car in just 29 Minutes in Surat | Hariram Motors',
+  title: {absolute:'Sell your car in just 29 Minutes in Surat | Hariram Motors'},
   description: 'Sell your car in just 29 minutes! Hariram Motors offers the best market price for second-hand motors in Surat with instant payment and zero paperwork.',
   keywords: 'sell car surat, second hand car buyers, used car valuation, instant payment car sale, sell car in 29 minutes, hariram motors',
   alternates: { canonical: 'https://www.hariramcars.com/sell-your-car' },

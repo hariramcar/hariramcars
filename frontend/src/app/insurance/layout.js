@@ -1,5 +1,5 @@
 export const metadata = {
-  title: 'Best Car Insurance in Surat | Hariram Motors',
+  title: {absolute:'Best Car Insurance in Surat | Hariram Motors'},
   description: 'Get the best comprehensive and third-party car insurance quotes in Surat. Zero depreciation cover, cashless repairs at 5000+ garages. Instant policy issuance!',
   keywords: 'car insurance surat, best car insurance policy, zero depreciation car insurance, cashless garage repair surat, third party car insurance, comprehensive car insurance',
   alternates: { canonical: 'https://www.hariramcars.com/insurance' },

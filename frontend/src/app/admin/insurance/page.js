@@ -30,7 +30,7 @@ export default function AdminInsurancePage() {
   const [called, setCalled] = useState({});
 
   useEffect(() => {
-    fetch('/insurance-data.json')
+    fetch('/api/admin-insurance',{headers:{Authorization:`Bearer ${localStorage.getItem('admin_token')||''}`}})
       .then((r) => r.json())
       .then((data) => setCars(Array.isArray(data) ? data : []))
       .catch(() => setCars([]));

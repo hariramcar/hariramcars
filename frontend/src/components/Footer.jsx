@@ -99,6 +99,8 @@ export default function Footer() {
                 <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/about" className="hover:text-white transition-colors inline-block">About Us</Link></motion.div></li>
                 <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/sell-your-car-surat" className="hover:text-white transition-colors inline-block">Sell Your Car in Surat</Link></motion.div></li>
                 <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/contact" className="hover:text-white transition-colors inline-block">Contact</Link></motion.div></li>
+                <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/privacy" className="hover:text-white transition-colors inline-block">Privacy Policy</Link></motion.div></li>
+                <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/terms" className="hover:text-white transition-colors inline-block">Terms of Use</Link></motion.div></li>
                 <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/car-insurance-surat" className="hover:text-white transition-colors inline-block">Car Insurance in Surat</Link></motion.div></li>
               </ul>
             </div>
