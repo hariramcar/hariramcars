@@ -97,9 +97,9 @@ export default function Footer() {
                 <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/" className="hover:text-white transition-colors inline-block">Home</Link></motion.div></li>
                 <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/catalog" className="hover:text-white transition-colors inline-block">Our Inventory</Link></motion.div></li>
                 <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/about" className="hover:text-white transition-colors inline-block">About Us</Link></motion.div></li>
-                <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/sell-your-car" className="hover:text-white transition-colors inline-block">Sell Your Car</Link></motion.div></li>
+                <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/sell-your-car-surat" className="hover:text-white transition-colors inline-block">Sell Your Car in Surat</Link></motion.div></li>
                 <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/contact" className="hover:text-white transition-colors inline-block">Contact</Link></motion.div></li>
-                <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/insurance" className="hover:text-white transition-colors inline-block">Insurance</Link></motion.div></li>
+                <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/car-insurance-surat" className="hover:text-white transition-colors inline-block">Car Insurance in Surat</Link></motion.div></li>
               </ul>
             </div>
 
@@ -109,8 +109,8 @@ export default function Footer() {
                 <span className="absolute -bottom-2 left-0 w-1/2 h-0.5 bg-purple-500 rounded-full"></span>
               </h4>
               <ul className="flex flex-col gap-3 text-sm">
-                <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/catalog" className="hover:text-white transition-colors inline-block">Buy Car</Link></motion.div></li>
-                <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/finance" className="hover:text-white transition-colors inline-block">Finance</Link></motion.div></li>
+                <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/used-cars-surat" className="hover:text-white transition-colors inline-block">Used Cars in Surat</Link></motion.div></li>
+                <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/car-loan-surat" className="hover:text-white transition-colors inline-block">Car Loan in Surat</Link></motion.div></li>
                 <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/sell-your-car?mode=exchange" className="hover:text-white transition-colors inline-block">Exchange Car</Link></motion.div></li>
                 <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/catalog" className="hover:text-white transition-colors inline-block">Book a Test Drive</Link></motion.div></li>
               </ul>
