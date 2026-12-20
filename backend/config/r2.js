@@ -1,6 +1,8 @@
 import multer from 'multer';
 import { S3Client, PutObjectCommand, DeleteObjectCommand } from '@aws-sdk/client-s3';
 import sharp from 'sharp';
+sharp.cache(false);
+sharp.concurrency(1);
 import crypto from 'crypto';
 
 // Setup Multer memory storage
