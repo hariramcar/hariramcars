@@ -27,6 +27,7 @@ export const viewport = {
 };
 
 export const metadata = {
+  other: {'facebook-domain-verification':'p7mwfqgp1h17e6gsi2x8njruyll9au'},
   manifest: '/manifest.json',
   appleWebApp: {
     capable: true,
