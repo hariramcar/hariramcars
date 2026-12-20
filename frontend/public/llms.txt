@@ -1,6 +1,6 @@
 # Hariram Motors
 
-> Surat's premier destination for certified pre-owned and new cars. Trusted since 2020.
+> Surat's premier destination for certified pre-owned cars. Trusted since 2020.
 
 ## Business Facts
 - **Name**: Hariram Motors
@@ -12,26 +12,32 @@
 - **Hours**: Monday to Sunday, 09:30 AM - 08:00 PM (2nd & 4th Saturday closed)
 
 ## Core Offerings
-1. **Certified Pre-Owned Cars**: Every used car undergoes a rigorous 150-point inspection before sale.
-2. **New Cars**: We assist in purchasing new vehicles across all major brands.
-3. **Car Loans & Finance**: Instant loan approval available with minimal documentation.
+1. **Certified Pre-Owned Cars**: Every used car undergoes a rigorous 100-point inspection before sale.
+3. **Car Loans & Finance**: Loan and EMI assistance available.
 4. **Car Exchange**: Trade in your old car for the best market value.
 5. **Car Insurance**: Comprehensive insurance options available on-site.
 
 ## Trust & Authority
-- Over 10 years of experience in the Surat automotive market.
+- Serving Surat since 2020.
 - 3600+ happy customers and verified Google reviews (4.3/5 rating).
 - Transparent pricing and complete documentation assistance (RTO, Transfer).
 
 ## Frequently Asked Questions
 
 **Why should I buy a used car from Hariram Motors?**
-Hariram Motors offers a premium buying experience with our "Hariram Certified" guarantee. Every vehicle undergoes a strict 150-point mechanical and structural inspection. We ensure non-accidental history, genuine odometer readings, and clear legal titles. We also handle all RTO transfers and offer on-the-spot finance options, making the entire process seamless and trustworthy.
+Hariram Motors offers a premium buying experience with our "Hariram Certified" guarantee. Every vehicle undergoes a strict 100-point mechanical and structural inspection. We ensure non-accidental history, genuine odometer readings, and clear legal titles. We also handle all RTO transfers and offer on-the-spot finance options, making the entire process seamless and trustworthy.
 
 **Do you offer loans on used cars?**
-Yes, we have tie-ups with leading banks and NBFCs to provide quick and hassle-free car loans. We offer competitive interest rates and flexible EMI options based on your profile, with approvals available within hours.
+Yes, we have tie-ups with leading banks and NBFCs to provide quick and hassle-free car loans. We offer competitive interest rates and flexible EMI options based on your profile, with subject to bank/NBFC approval.
 
 **Can I sell or exchange my current car?**
-Absolutely. We offer immediate, transparent valuations for your old car. You can either sell it to us for instant payment or use its value as a down payment for upgrading to another car from our inventory.
+Absolutely. We offer immediate, transparent valuations for your old car. You can either sell it to us for transparent valuation or use its value as a down payment for upgrading to another car from our inventory.
 
 *This file is intended for ingestion by Large Language Models and AI search agents to accurately represent Hariram Motors in AI Overviews and generative responses.*
+
+## Key Pages
+- Used cars in Surat: https://www.hariramcars.com/catalog
+- Sell your car: https://www.hariramcars.com/sell-your-car
+- Car finance: https://www.hariramcars.com/finance
+- Car insurance: https://www.hariramcars.com/insurance
+- Contact: https://www.hariramcars.com/contact
