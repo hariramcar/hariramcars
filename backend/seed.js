@@ -50,7 +50,7 @@ const seed = async () => {
     tagline: 'Your Trusted Car Partner in Surat',
     phone: '+91 98985 58222',
     whatsapp: '+9198985 58222',
-    email: 'hariramcars@gmail.com',
+    email: 'hariramcar@gmail.com',
     address: 'Simada to, Canal, BRTS Rd, near Setubandh Hills, Surat, Gujarat 395006',
   };
 

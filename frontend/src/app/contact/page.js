@@ -281,8 +281,8 @@ export default function ContactPage() {
               </motion.div>
               <div className="overflow-hidden">
                 <div className="text-[10px] text-gray-500 uppercase tracking-widest font-bold mb-1">Email Us</div>
-                <a href="mailto:hariramcars@gmail.com" className="font-['Outfit'] font-bold text-base text-black dark:text-white hover:text-purple-600 dark:hover:text-purple-400 transition-colors truncate block">
-                  hariramcars@gmail.com
+                <a href="mailto:hariramcar@gmail.com" className="font-['Outfit'] font-bold text-base text-black dark:text-white hover:text-purple-600 dark:hover:text-purple-400 transition-colors truncate block">
+                  hariramcar@gmail.com
                 </a>
               </div>
             </div>

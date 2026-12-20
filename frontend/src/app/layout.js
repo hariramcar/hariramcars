@@ -203,7 +203,7 @@ export default function RootLayout({ children }) {
                 "description": "Top car dealer for second-hand motors and certified pre-owned cars in Surat, Gujarat.",
                 "url": "https://www.hariramcars.com/",
                 "telephone": "+919898558222",
-                "email": "hariramcars@gmail.com",
+                "email": "hariramcar@gmail.com",
                 "foundingDate": "2020",
                 "priceRange": "₹₹",
                 "address": {
