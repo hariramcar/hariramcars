@@ -8,20 +8,20 @@ import Image from 'next/image';
 
 const FAQS = [
   {
-    question: "What exactly does the extended warranty cover?",
-    answer: "Our extended warranty provides comprehensive coverage for major mechanical and electrical components including the Engine, Transmission, AC systems, and complex electrical sensors. It ensures you are protected from unexpected heavy repair bills."
+    question: "Does Hariram Motors provide a warranty?",
+    answer: "No. No warranty is provided by Hariram Motors."
   },
   {
-    question: "Why should I buy a warranty for a pre-owned car?",
-    answer: "Most dealers sell cars 'as-is' with no guarantee. We offer this exclusive extended warranty to give you new-car-like peace of mind. If a covered part fails, we fix it at no cost to you."
+    question: "What guarantee is provided?",
+    answer: "We provide only a non-major accidental car guarantee."
   },
   {
-    question: "Is the extended warranty cashless?",
-    answer: "Yes! Repairs under the extended warranty are 100% cashless when performed at our authorized service network using genuine spare parts."
+    question: "Are repairs covered?",
+    answer: "No warranty is provided by Hariram Motors, so repair coverage is not included. Please confirm the guarantee details for your car with our team before purchase."
   },
   {
-    question: "Is the warranty transferable if I sell the car?",
-    answer: "Absolutely. The extended warranty stays with the car, which significantly increases the resale value of your vehicle when you decide to sell it."
+    question: "How do I confirm the guarantee for a car?",
+    answer: "Call or WhatsApp Hariram Motors on +91 98985 58222 and our team will confirm the non-major accidental car guarantee details for the car you are considering."
   }
 ];
 
@@ -60,28 +60,28 @@ export default function WarrantyPage() {
             >
               <motion.div variants={fadeInLeft} className="inline-flex items-center gap-2 rounded-full px-4 py-2 mb-8 bg-white/60 dark:bg-white/5 backdrop-blur-md border border-amber-200/50 dark:border-amber-500/20 shadow-sm">
                 <div className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
-                <span className="text-amber-700 dark:text-amber-400 text-xs uppercase tracking-widest font-bold">Hariram Exclusive Feature</span>
+                <span className="text-amber-700 dark:text-amber-400 text-xs uppercase tracking-widest font-bold">Hariram Motors Guarantee</span>
               </motion.div>
               
               <motion.h1 variants={fadeInLeft} className="font-['Outfit'] font-black text-5xl sm:text-6xl lg:text-7xl text-black dark:text-white leading-[1.1] mb-6">
-                We Provide <br />
+                Non-Major <br />
                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-yellow-400 to-amber-500 dark:from-amber-400 dark:via-yellow-300 dark:to-amber-400 bg-300% animate-gradient">
-                  Extended Warranty.
+                  Accidental Car Guarantee.
                 </span>
               </motion.h1>
               
               <motion.p variants={fadeInLeft} className="font-['Inter'] text-lg text-gray-600 dark:text-gray-400 mb-6 max-w-xl leading-relaxed">
-                Most dealers sell you a car and disappear. We stand by our vehicles. Enjoy new-car-like peace of mind with our comprehensive extended warranty on pre-owned cars.
+                We provide only a non-major accidental car guarantee. No warranty is provided by Hariram Motors.
               </motion.p>
 
               <motion.div variants={fadeInLeft} className="inline-block bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 px-4 py-2 rounded-xl text-sm font-bold mb-10 border border-amber-200 dark:border-amber-700/50">
-                ⭐ An exclusive service other dealers don't provide.
+                Non-major accidental car guarantee only.
               </motion.div>
               
               <motion.div variants={fadeInLeft} className="flex flex-col sm:flex-row gap-4">
                 <a href="tel:+919898558222" className="group flex items-center justify-center gap-3 bg-amber-500 text-white px-8 py-4 rounded-full font-['Outfit'] font-bold text-lg transition-all shadow-[0_10px_40px_rgba(245,158,11,0.4)] hover:shadow-[0_15px_50px_rgba(245,158,11,0.6)] hover:-translate-y-1">
                   <IconPhoneCall size={22} className="group-hover:rotate-12 transition-transform" />
-                  Claim Your Warranty
+                  Ask About the Guarantee
                 </a>
               </motion.div>
             </motion.div>
@@ -102,32 +102,32 @@ export default function WarrantyPage() {
                   </div>
                   <div className="px-4 py-1.5 rounded-full bg-amber-500/20 text-amber-400 text-xs font-bold tracking-wider uppercase border border-amber-500/30 flex items-center gap-1.5">
                     <div className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
-                    Verified Protection
+                    Guarantee Only
                   </div>
                 </div>
 
                 <div className="z-10 mb-auto">
-                  <div className="text-sm text-gray-400 uppercase tracking-widest font-bold mb-1">Hariram Gold Cover</div>
-                  <div className="font-['Outfit'] font-black text-4xl text-white mb-6">Up to 2 Years</div>
+                  <div className="text-sm text-gray-400 uppercase tracking-widest font-bold mb-1">Hariram Motors</div>
+                  <div className="font-['Outfit'] font-black text-4xl text-white mb-6">Non-Major Accidental</div>
                   
                   <div className="space-y-4">
                     <div className="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/5">
                       <div className="flex items-center gap-3 text-gray-300 font-medium">
-                        <IconSettings size={20} className="text-amber-500" /> Engine & Gearbox
+                        <IconSettings size={20} className="text-amber-500" /> Guarantee
                       </div>
-                      <div className="text-sm font-bold text-white">Covered</div>
+                      <div className="text-sm font-bold text-white">Only</div>
                     </div>
                     <div className="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/5">
                       <div className="flex items-center gap-3 text-gray-300 font-medium">
-                        <IconTool size={20} className="text-amber-500" /> Free Labor Cost
+                        <IconTool size={20} className="text-amber-500" /> Warranty
                       </div>
-                      <div className="text-sm font-bold text-white">100%</div>
+                      <div className="text-sm font-bold text-white">Not Provided</div>
                     </div>
                     <div className="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/5">
                       <div className="flex items-center gap-3 text-gray-300 font-medium">
-                        <IconShieldCheck size={20} className="text-amber-500" /> Genuine Parts
+                        <IconShieldCheck size={20} className="text-amber-500" /> 100-Point Inspection
                       </div>
-                      <div className="text-sm font-bold text-white">Assured</div>
+                      <div className="text-sm font-bold text-white">Before Sale</div>
                     </div>
                   </div>
                 </div>
@@ -149,7 +149,7 @@ export default function WarrantyPage() {
               The <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-500 to-yellow-500">Hariram Promise.</span>
             </h2>
             <p className="font-['Inter'] text-gray-600 dark:text-gray-400 text-lg">
-              We don't just inspect our cars; we guarantee their performance. This is why we are Surat's most trusted pre-owned car dealer.
+              Every car is checked with our 100-point inspection. We provide only a non-major accidental car guarantee, and no warranty is provided by Hariram Motors.
             </p>
           </div>
 
@@ -161,10 +161,10 @@ export default function WarrantyPage() {
             className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
           >
             {[
-              { icon: IconSettings, title: "Major Components", desc: "Covers engine, manual/automatic transmission, and critical drivetrain parts." },
-              { icon: IconTool, title: "Zero Labor Charges", desc: "No labor fees for replacing or repairing any of the covered components." },
-              { icon: IconShieldCheck, title: "Genuine Spares", desc: "We only use 100% genuine OEM spare parts for any required replacements." },
-              { icon: IconCertificate, title: "Higher Resale Value", desc: "The warranty is fully transferable, drastically improving your car's future resale value." }
+              { icon: IconSettings, title: "100-Point Inspection", desc: "Every car is checked before sale with our 100-point inspection." },
+              { icon: IconTool, title: "Guarantee Only", desc: "We provide only a non-major accidental car guarantee." },
+              { icon: IconShieldCheck, title: "No Warranty", desc: "No warranty is provided by Hariram Motors." },
+              { icon: IconCertificate, title: "Clear Before Purchase", desc: "Please confirm the guarantee details for your car with our team before purchase." }
             ].map((feature, idx) => (
               <motion.div key={idx} variants={fadeInUp} className="group relative p-8 rounded-[2rem] bg-white dark:bg-[#12100e] border border-amber-100 dark:border-amber-900/30 shadow-[0_10px_30px_rgba(245,158,11,0.05)] dark:shadow-none hover:shadow-[0_20px_60px_rgba(245,158,11,0.15)] transition-all duration-500 hover:-translate-y-2 overflow-hidden">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-amber-500/10 to-transparent rounded-full blur-2xl -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-700" />
@@ -200,7 +200,7 @@ export default function WarrantyPage() {
             </div>
             
             {[
-              "Engine Coverage", "Transmission Coverage", "Electrical Sensors", "Free Labor on Repairs", "Transferable Warranty"
+              "100-Point Inspection", "Non-Major Accidental Car Guarantee", "Transparent Documentation", "Finance Assistance", "Insurance Assistance"
             ].map((feature, idx) => (
               <div key={idx} className="grid grid-cols-3 p-6 border-b border-gray-100 dark:border-white/5 last:border-0 font-['Inter'] text-gray-700 dark:text-gray-300 items-center">
                 <div className="font-medium">{feature}</div>
@@ -262,10 +262,10 @@ export default function WarrantyPage() {
                 <IconCertificate size={40} className="text-amber-400" />
               </div>
               <h2 className="font-['Outfit'] font-black text-4xl md:text-5xl mb-6 leading-tight max-w-2xl">
-                Upgrade to Hariram Gold Coverage Today.
+                Ask About Our Guarantee.
               </h2>
               <p className="font-['Inter'] text-gray-300 text-lg mb-10 max-w-xl">
-                Don't leave your car's health to chance. Secure your vehicle with Surat's best pre-owned extended warranty.
+                Non-major accidental car guarantee only. No warranty is provided by Hariram Motors.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
                 <a href="tel:+919898558222" className="flex items-center justify-center gap-2 bg-amber-500 text-white px-10 py-4 rounded-full font-['Outfit'] font-bold text-lg hover:bg-amber-600 transition-colors shadow-[0_10px_30px_rgba(245,158,11,0.4)] hover:-translate-y-1">

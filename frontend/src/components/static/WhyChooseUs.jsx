@@ -56,9 +56,9 @@ export default function WhyChooseUs() {
               <div className="hidden sm:block absolute top-1/2 -right-[17px] w-[34px] h-[34px] bg-[#0f0f1e] rotate-45 transform -translate-y-1/2 z-20 border-b border-l border-gray-200 dark:border-white/10 rounded-[4px] transition-colors"></div>
 
               <h3 className="font-['Outfit'] font-bold text-4xl text-purple-600 dark:text-white mb-3 transition-colors">04</h3>
-              <h4 className="font-['Outfit'] font-bold text-xl text-black dark:text-white mb-4 transition-colors">Extended Warranty</h4>
+              <h4 className="font-['Outfit'] font-bold text-xl text-black dark:text-white mb-4 transition-colors">Non-Major Accidental Guarantee</h4>
               <div className="w-12 border-b-2 border-dashed border-gray-300 dark:border-white/20 mb-5 transition-colors"></div>
-              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed font-['Inter'] transition-colors">Exclusive 1-2 years extended warranty available on our certified pre-owned cars.</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400 leading-relaxed font-['Inter'] transition-colors">Non-major accidental car guarantee only. No warranty is provided by Hariram Motors.</p>
             </motion.div>
 
             {/* CARD 3 (03) - Bottom Right */}

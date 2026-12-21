@@ -11,7 +11,8 @@ Redeploy both. Until both are set, forms/login work exactly as before (honeypot 
 Create Google Cloud Places API (New) key restricted to Places API, find Hariram Motors Place ID, set in Vercel env: GOOGLE_PLACES_API_KEY, GOOGLE_PLACE_ID. Site then fetches rating/review count server-side, cached 6 hours, fallback 4.3/65. Update layout JSON-LD manually if rating changes materially until server layout fetch is added.
 ## Push test (parent/browser)
 Chrome/Android: open hariramcars.com, wait "Get new car alerts?", Allow Notifications, grant permission, then Admin → Notifications send test and confirm arrival. iOS requires Add to Home Screen PWA first.
-## Warranty wording NEEDS Bhaudip confirmation
-Current claims include "Exclusive 1-2 years extended warranty", cashless repairs, engine/transmission/AC/electrical cover, transferable. Confirm exact duration, covered parts, cashless network, exclusions before keeping; do not invent terms.
+## Warranty wording confirmed 2026-12-21
+Bhaudip confirmed: no warranty is provided by Hariram Motors; only a non-major accidental car guarantee. Site wording updated accordingly.
+
 ## Review reel names
 Instagram captions/comments checked 2026-12-21 for 9 unnamed reels: generic captions, no proven customer names. Names still needed from Bhaudip; do not guess.

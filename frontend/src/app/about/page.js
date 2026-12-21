@@ -146,7 +146,7 @@ export default function AboutPage() {
                 </div>
                 <div className="inline-flex items-center gap-2 bg-green-50 dark:bg-green-500/10 border border-green-200 dark:border-green-500/20 rounded-full px-4 py-2 transition-colors">
                   <div className="w-2 h-2 rounded-full bg-green-400" />
-                  <span className="text-green-700 dark:text-green-400 text-[13px] font-medium font-['Inter'] transition-colors">Non-Accidental Guarantee</span>
+                  <span className="text-green-700 dark:text-green-400 text-[13px] font-medium font-['Inter'] transition-colors">Non-Major Accidental Guarantee</span>
                 </div>
               </div>
             </div>
@@ -365,7 +365,7 @@ export default function AboutPage() {
               </div>
 
               <p className="font-['Inter'] text-[14px] text-text-muted leading-relaxed mb-4">
-                Drive home a pristine vehicle. Every car undergoes a strict 100-point inspection, ensuring total peace of mind and non-accidental guarantees. We offer the best competitive prices in Surat.
+                Drive home a pristine vehicle. Every car undergoes a strict 100-point inspection, ensuring total peace of mind and non-major accidental guarantee. We offer the best competitive prices in Surat.
               </p>
 
               <ul className="space-y-2 mb-8 flex-grow">
@@ -373,7 +373,7 @@ export default function AboutPage() {
                   <span className="text-blue-400 font-bold">✓</span> 100-Point Quality Inspection
                 </li>
                 <li className="flex items-center gap-2 text-[13px] text-blue-100/70">
-                  <span className="text-blue-400 font-bold">✓</span> Non-Accidental Guarantee
+                  <span className="text-blue-400 font-bold">✓</span> Non-Major Accidental Guarantee
                 </li>
                 <li className="flex items-center gap-2 text-[13px] text-blue-100/70">
                   <span className="text-blue-400 font-bold">✓</span> Easy & Fast Financing
@@ -592,7 +592,7 @@ export default function AboutPage() {
                   </h3>
                   <div className="w-10 h-[2px] bg-gradient-to-r from-purple-500 to-transparent mb-4" />
                   <p className="font-['Inter'] text-[14px] text-gray-600 dark:text-[#a0a0b8] leading-7 transition-colors">
-                    Every car is rigorously inspected on mechanical and cosmetic parameters before listing. Non-accidental guarantee on every vehicle we sell.
+                    Every car is rigorously inspected on mechanical and cosmetic parameters before listing. Non-major accidental guarantee on every vehicle we sell.
                   </p>
 
                   {/* Bottom decorative tag */}
@@ -765,7 +765,7 @@ export default function AboutPage() {
             {[
               {
                 question: "Why should I buy a used car from Hariram Motors?",
-                answer: "Hariram Motors offers a verified buying experience with our \"Hariram Certified\" guarantee. Every vehicle undergoes a strict 100-point mechanical and structural inspection to ensure the highest quality standards before it reaches our showroom. We provide a 100% non-accidental history guarantee, verify genuine odometer readings, and ensure clear legal titles without any pending challans or hypothecation issues. Our comprehensive service includes handling all RTO transfers on your behalf and providing on-the-spot finance options through leading banking partners. By prioritizing transparency, competitive pricing, and total customer satisfaction, we make the process of buying a pre-owned car in Surat seamless and completely trustworthy."
+                answer: "Hariram Motors offers a verified buying experience with our \"Hariram Certified\" guarantee. Every vehicle undergoes a strict 100-point mechanical and structural inspection to ensure the highest quality standards before it reaches our showroom. We provide a non-major accidental car guarantee only. No warranty is provided by Hariram Motors. We verify genuine odometer readings, and ensure clear legal titles without any pending challans or hypothecation issues. Our comprehensive service includes handling all RTO transfers on your behalf and providing on-the-spot finance options through leading banking partners. By prioritizing transparency, competitive pricing, and total customer satisfaction, we make the process of buying a pre-owned car in Surat seamless and completely trustworthy."
               },
               {
                 question: "Does Hariram Motors provide loans on used cars?",
