@@ -20,9 +20,6 @@ export default function AdminTools(){
    </div></div>}
   {a&&<div className="grid md:grid-cols-2 gap-4">
    <List title="Overdue follow-ups" items={a.overdueLeads} render={x=>`🔴 ${x.name} ${x.phone} — ${x.leadStatus}, due ${new Date(x.followUpDate).toLocaleDateString('en-IN')}`}/>
-   <List title="Ageing stock 90+ days" items={a.ageing.d90} render={x=>`${x.label} — ${x.days} days, ${inr(x.price)}`}/>
-   <List title="Ageing stock 60-89 days" items={a.ageing.d60} render={x=>`${x.label} — ${x.days} days, ${inr(x.price)}`}/>
-   <List title="Ageing stock 30-59 days" items={a.ageing.d30} render={x=>`${x.label} — ${x.days} days, ${inr(x.price)}`}/>
    <List title="High views, no enquiry" items={a.highViewsNoEnquiry} render={x=>`${x.label} — ${x.views} views, ${inr(x.price)}`}/>
    <List title="Price drops" items={a.priceDrops} render={x=>`${x.label} — ${inr(x.oldPrice)} → ${inr(x.newPrice)}`}/>
    <List title="Listing warnings" items={a.warnings} render={x=>`⚠ ${x.label} — missing ${x.missing.join(', ')}${x.duplicateOf?` of ${x.duplicateOf}`:''}`}/>

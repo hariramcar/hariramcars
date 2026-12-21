@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react';
 import { Eye, MessageCircle, Phone, TrendingUp, AlertTriangle, IndianRupee, ShieldCheck, FileSearch, Users } from 'lucide-react';
 import api from '@/lib/api';
+import StockAgeing from './StockAgeing';
 
 const inr = (n) => n == null ? '—' : n >= 100000 ? `₹${(n/100000).toFixed(2)}L` : `₹${Number(n).toLocaleString('en-IN')}`;
 const Box = ({ title, sub, children }) => (
@@ -84,13 +85,10 @@ export default function BusinessDashboard() {
         </Box>
       </div>
 
+      <StockAgeing stock={d.stock} />
+
       <div className="grid lg:grid-cols-2 gap-4 sm:gap-6">
-        <Box title="Stock Health" sub={`${d.stock.count} cars · value ${inr(d.stock.value)} · avg ${inr(d.stock.avgPrice)}`}>
-          <Bars rows={Object.entries(d.stock.ageing).map(([name, count]) => ({ name: `${name} days`, count }))} />
-          <p className="text-[11px] font-semibold text-gray-400 mt-3 mb-1">Oldest in stock</p>
-          <div className="space-y-1">{d.stock.oldest.slice(0, 5).map(c => <div key={c.slug} className="flex justify-between text-xs text-gray-300 gap-2"><span className="truncate">{c.title}</span><span className="shrink-0">{inr(c.price)} · {c.daysInStock}d</span></div>)}</div>
-        </Box>
-        <div className="space-y-4 sm:space-y-6">
+        <div className="space-y-4 sm:space-y-6 lg:col-span-2 grid md:grid-cols-2 gap-4 sm:gap-6">
           <Box title="Insurance Expiry Pipeline" sub="Renewal calling opportunity">
             {ins ? <div className="grid grid-cols-5 gap-2 text-center">{[['Expired', ins.expired, 'text-red-400'], ['≤30d', ins.d30, 'text-orange-400'], ['≤60d', ins.d60, 'text-amber-400'], ['≤90d', ins.d90, 'text-emerald-400'], ['No date', ins.nodate, 'text-gray-400']].map(([l, v, c]) => <div key={l} className="bg-white/[0.03] rounded-xl p-2"><p className={`text-lg font-bold ${c}`}>{v}</p><p className="text-[10px] text-gray-400">{l}</p></div>)}</div> : <p className="text-xs text-gray-500">Loading…</p>}
           </Box>
