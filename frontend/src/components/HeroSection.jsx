@@ -23,15 +23,16 @@ function formatPrice(price) {
   return `₹${price.toLocaleString('en-IN')}`;
 }
 
-export default function HeroSection() {
+export default function HeroSection({ initialLatestCar = null }) {
   const router = useRouter();
   const [query, setQuery] = useState('');
-  const [latestCar, setLatestCar] = useState(null);
+  const [latestCar, setLatestCar] = useState(initialLatestCar);
   const { rating } = useGoogleRating();
 
   useEffect(() => {
+    if (initialLatestCar) return;
     const base = process.env.NEXT_PUBLIC_API_URL || 'https://haririamcars.onrender.com/api';
-    fetch(`${base}/cars?limit=1`)
+    fetch(`${base}/cars?limit=1&fields=card`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         const car = data?.cars?.[0] || data?.[0];

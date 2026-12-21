@@ -1,5 +1,5 @@
 import { Suspense } from 'react';
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
 import dynamicNext from 'next/dynamic';
 
 import HeroSection from '@/components/HeroSection';
@@ -14,8 +14,8 @@ import BannerSkeleton from '@/components/skeletons/BannerSkeleton';
 import TestimonialSkeleton from '@/components/skeletons/TestimonialSkeleton';
 import GoogleReviewsSkeleton from '@/components/skeletons/GoogleReviewsSkeleton';
 import DynamicGoogleReviews from '@/components/client/DynamicGoogleReviews';
-import CustomerReviewReels from '@/components/CustomerReviewReels';
-import ShowroomVideo from '@/components/ShowroomVideo';
+const CustomerReviewReels = dynamicNext(() => import('@/components/CustomerReviewReels'));
+const ShowroomVideo = dynamicNext(() => import('@/components/ShowroomVideo'));
 
 export const metadata = {
   title: 'Hariram Motors | Top Car Dealer for Second-Hand Cars in Surat',
@@ -29,11 +29,12 @@ export const metadata = {
   },
 };
 
-export default function HomePage() {
+async function getLatestCar(){try{const base=process.env.NEXT_PUBLIC_API_URL||'https://haririamcars.onrender.com/api';const r=await fetch(`${base}/cars?limit=1&fields=card`,{next:{revalidate:300},signal:AbortSignal.timeout(5000)});if(!r.ok)return null;const d=await r.json();return d?.cars?.[0]||null;}catch{return null;}}
+export default async function HomePage() { const latestCar = await getLatestCar();
   return (
     <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:[{'@type':'Question',name:'Where can I buy used cars in Surat?',acceptedAnswer:{'@type':'Answer',text:'Hariram Motors in Varachha, Surat offers 100-point inspected pre-owned cars. Browse live stock at hariramcars.com/catalog or WhatsApp +91 98985 58222.'}},{'@type':'Question',name:'Does Hariram Motors offer used car loans?',acceptedAnswer:{'@type':'Answer',text:'Yes, finance and EMI assistance is available for used cars, subject to bank or NBFC approval.'}},{'@type':'Question',name:'Can I sell my car to Hariram Motors?',acceptedAnswer:{'@type':'Answer',text:'Yes, Hariram Motors buys and exchanges used cars in Surat with transparent valuation and documentation support.'}},{'@type':'Question',name:'What are Hariram Motors showroom hours?',acceptedAnswer:{'@type':'Answer',text:'Open 9:30 AM to 8:00 PM, closed on 2nd and 4th Saturday.'}}]})}} />
-      <HeroSection />
+      <HeroSection initialLatestCar={latestCar} />
 
 
       {/* SHOWROOM VIDEO SECTION */}

@@ -13,6 +13,7 @@ import morgan from 'morgan';
 import mongoSanitize from 'express-mongo-sanitize';
 import connectDB from './config/db.js';
 import { sanitizeInputs } from './middleware/validate.js';
+import { runListingCleanup } from './utils/listingCleanup.js';
 
 // ── Environment Validation ──
 const requiredEnvs = ['MONGODB_URI', 'JWT_SECRET', 'IMGBB_API_KEY'];
@@ -115,6 +116,7 @@ app.use((req, res, next) => {
 app.use(async (req, res, next) => {
   try {
     await connectDB();
+    runListingCleanup();
     next();
   } catch (error) {
     console.error('Database connection failed:', error.message);
