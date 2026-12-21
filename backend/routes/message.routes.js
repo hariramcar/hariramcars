@@ -2,11 +2,12 @@ import express from 'express';
 import Message from '../models/Message.js';
 import { protect, adminOnly } from '../middleware/authMiddleware.js';
 import { validateMessage, antiSpam } from '../middleware/validate.js';
+import { verifyTurnstile } from '../middleware/turnstile.js';
 
 const router = express.Router();
 
 // ── POST /api/messages — Public form submission ──
-router.post('/', antiSpam, validateMessage, async (req, res) => {
+router.post('/', antiSpam, verifyTurnstile, validateMessage, async (req, res) => {
   try {
     const message = await Message.create(req.body);
     res.status(201).json({ message: 'Message sent successfully!' });

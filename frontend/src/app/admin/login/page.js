@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { Car, Eye, EyeOff, Lock, ArrowRight, ArrowLeft } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '@/lib/api';
+import Turnstile from '@/components/Turnstile';
 import Image from 'next/image';
 
 export default function AdminLoginPage() {
@@ -13,6 +14,9 @@ export default function AdminLoginPage() {
   const [password, setPassword] = useState('');
   const [showPass, setShowPass] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [totpCode, setTotpCode] = useState('');
+  const [totpRequired, setTotpRequired] = useState(false);
+  const [turnstileToken, setTurnstileToken] = useState('');
   const router = useRouter();
 
   const handleLogin = async (e) => {
@@ -20,7 +24,7 @@ export default function AdminLoginPage() {
     if (!email || !password) return toast.error('Please fill all fields');
     setLoading(true);
     try {
-      const res = await api.post('/auth/login', { email, password });
+      const res = await api.post('/auth/login', { email, password, totpCode: totpCode || undefined, turnstileToken });
       if (res.data?.token) {
         localStorage.setItem('admin_token', res.data.token);
         const sessionRes = await fetch('/api/admin-session', {
@@ -38,6 +42,7 @@ export default function AdminLoginPage() {
     } catch (err) {
       let errorMsg = err.response?.data?.error;
       if (typeof errorMsg === 'object') errorMsg = errorMsg.message || 'Server crashed';
+      if (err.response?.data?.totpRequired) setTotpRequired(true);
       toast.error(errorMsg || 'Invalid credentials');
     } finally {
       setLoading(false);
@@ -120,6 +125,13 @@ export default function AdminLoginPage() {
               </div>
             </div>
 
+            {totpRequired && (
+              <div className="space-y-2">
+                <label className="text-xs font-semibold text-white/70 uppercase tracking-widest pl-1">Authenticator Code</label>
+                <input type="text" inputMode="numeric" autoComplete="one-time-code" value={totpCode} onChange={(e) => setTotpCode(e.target.value)} placeholder="6-digit code or recovery code" className="w-full bg-white/5 border border-white/10 rounded-2xl px-5 py-4 text-white placeholder:text-white/30 focus:outline-none focus:border-white/40 transition-all" />
+              </div>
+            )}
+            <Turnstile onToken={setTurnstileToken} />
             <button 
               type="submit" 
               disabled={loading} 

@@ -9,6 +9,7 @@ import {
 } from '@tabler/icons-react';
 import toast from 'react-hot-toast';
 import api from '@/lib/api';
+import Turnstile from '@/components/Turnstile';
 import { getWhatsAppLink } from '@/lib/utils';
 
 export default function ContactPage() {
@@ -16,6 +17,7 @@ export default function ContactPage() {
   const [status, setStatus] = useState('idle'); // idle, loading, success
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [honeypot, setHoneypot] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
   const formStartedAt = useRef(0);
   useEffect(() => { formStartedAt.current = Date.now(); }, []);
 
@@ -55,7 +57,7 @@ export default function ContactPage() {
     setIsSubmitting(true);
     setStatus('loading');
     try {
-      await api.post('/messages', { ...form, phone: form.phone.replace(/\s+/g, ''), website: honeypot, formStartedAt: formStartedAt.current });
+      await api.post('/messages', { ...form, phone: form.phone.replace(/\s+/g, ''), website: honeypot, formStartedAt: formStartedAt.current, turnstileToken });
       setStatus('success');
       setTimeout(() => {
         setStatus('idle');
@@ -208,7 +210,8 @@ export default function ContactPage() {
                   </div>
                 </div>
 
-                <button
+                <Turnstile onToken={setTurnstileToken} />
+<button
                   type="submit"
                   disabled={isSubmitting || status === 'loading'}
                   className="w-full mt-6 py-4 bg-purple-600 hover:bg-purple-700 dark:bg-white dark:hover:bg-gray-100 text-white dark:text-[#05050A] rounded-2xl font-['Outfit'] font-bold text-lg transition-all shadow-lg dark:shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-xl dark:hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] disabled:opacity-70 flex items-center justify-center gap-3 transform hover:-translate-y-1 active:translate-y-0"

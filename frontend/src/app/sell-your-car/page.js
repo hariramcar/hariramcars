@@ -6,6 +6,7 @@ import { staggerContainer, fadeInUp, floatAnimation, shimmer } from '@/lib/anima
 import { IconUpload, IconX, IconCheck, IconCar, IconCurrencyRupee, IconUser, IconPhone, IconMail, IconCalendar, IconDashboard } from '@tabler/icons-react';
 import toast from 'react-hot-toast';
 import api from '@/lib/api';
+import Turnstile from '@/components/Turnstile';
 import Image from 'next/image';
 
 export default function SellYourCarPage() {
@@ -18,6 +19,7 @@ export default function SellYourCarPage() {
   const [status, setStatus] = useState('idle'); // idle, loading, success
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [honeypot, setHoneypot] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
   const formStartedAt = useRef(0);
   useEffect(() => { formStartedAt.current = Date.now(); }, []);
 
@@ -127,6 +129,7 @@ export default function SellYourCarPage() {
       });
       formData.append('website', honeypot);
       formData.append('formStartedAt', String(formStartedAt.current));
+      formData.append('turnstileToken', turnstileToken);
       photos.forEach(photo => formData.append('photos', photo));
 
       await api.post('/sell-requests', formData, {
@@ -534,7 +537,8 @@ export default function SellYourCarPage() {
 
               {/* SUBMIT BUTTON */}
               <div className="fixed bottom-0 left-0 right-0 p-4 bg-white dark:bg-[#0a0a12] border-t border-gray-200 dark:border-white/10 md:relative md:bg-transparent md:border-0 md:p-0 md:mt-4 z-50 transition-colors duration-500">
-                <button
+                <Turnstile onToken={setTurnstileToken} />
+<button
                   type="submit"
                   disabled={isSubmitting || status === 'loading'}
                   className="w-full py-3.5 bg-gradient-to-r from-purple-600 to-purple-500 hover:from-purple-500 hover:to-purple-400 text-white rounded-2xl font-['Outfit'] font-bold text-lg transition-all hover:shadow-[0_0_40px_rgba(168,85,247,0.4)] disabled:opacity-70 disabled:hover:shadow-none flex items-center justify-center gap-3 transform hover:-translate-y-1 active:translate-y-0 disabled:transform-none"

@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import api from '@/lib/api';
+import Turnstile, { TURNSTILE_SITE_KEY } from './Turnstile';
 
 // Shared lead form for Finance / Insurance / Test Drive.
 // Leads are saved to the existing admin Messages inbox with a clear
@@ -13,6 +14,7 @@ export default function LeadForm({ type, title, subtitle, fields = [], context =
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
   const [honeypot, setHoneypot] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
   const formStartedAt = useRef(0);
   useEffect(() => { formStartedAt.current = Date.now(); }, []);
 
@@ -35,7 +37,7 @@ export default function LeadForm({ type, title, subtitle, fields = [], context =
 
     setSubmitting(true);
     try {
-      await api.post('/messages', { name: form.name.trim(), phone, message: lines.join('\n'), website: honeypot, formStartedAt: formStartedAt.current });
+      await api.post('/messages', { name: form.name.trim(), phone, message: lines.join('\n'), website: honeypot, formStartedAt: formStartedAt.current, turnstileToken });
       setDone(true);
       toast.success('Request received! We will call you shortly.');
     } catch {
@@ -114,6 +116,7 @@ export default function LeadForm({ type, title, subtitle, fields = [], context =
           </label>
         ))}
       </div>
+      <Turnstile onToken={setTurnstileToken} />
       <button
         type="submit"
         disabled={submitting}

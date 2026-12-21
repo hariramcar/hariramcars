@@ -3,11 +3,12 @@ import SellRequest from '../models/SellRequest.js';
 import { protect, adminOnly } from '../middleware/authMiddleware.js';
 import { upload, uploadToImgBB, deleteFromImgBB } from '../config/imgbb.js';
 import { validateSellRequest, antiSpam } from '../middleware/validate.js';
+import { verifyTurnstile } from '../middleware/turnstile.js';
 
 const router = express.Router();
 
 // ── POST /api/sell-requests — Public form submission ──
-router.post('/', upload.array('photos', 10), antiSpam, validateSellRequest, async (req, res) => {
+router.post('/', upload.array('photos', 10), antiSpam, verifyTurnstile, validateSellRequest, async (req, res) => {
   try {
     const data = { ...req.body };
 

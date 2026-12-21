@@ -21,6 +21,10 @@ const userSchema = new mongoose.Schema(
       minlength: [6, 'Password must be at least 6 characters'],
       select: false,
     },
+    totpEnabled: { type: Boolean, default: false },
+    totpSecret: { type: String, select: false },
+    totpPendingSecret: { type: String, select: false },
+    recoveryCodeHashes: { type: [String], default: [], select: false },
     role: {
       type: String,
       enum: ['admin', 'staff'],

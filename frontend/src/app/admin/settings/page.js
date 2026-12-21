@@ -4,15 +4,17 @@ import { useState, useEffect } from 'react';
 import { Key, ShieldCheck, Lock, Eye, EyeOff, AlertTriangle } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '@/lib/api';
+import QRCode from 'qrcode';
 
 export default function AdminSettingsPage() {
   const [passwords, setPasswords] = useState({ currentPassword: '', newPassword: '', confirm: '' });
   const [showPass, setShowPass] = useState({ current: false, new: false, confirm: false });
   const [changingPass, setChangingPass] = useState(false);
   const [user, setUser] = useState(null);
+  const [totp, setTotp] = useState({ enabled: false, password: '', code: '', secret: '', qr: '', recoveryCodes: [] });
 
   useEffect(() => {
-    api.get('/auth/verify').then(res => setUser(res.data?.user)).catch(() => {});
+    api.get('/auth/verify').then(res => { setUser(res.data?.user); setTotp(t => ({ ...t, enabled: !!res.data?.user?.totpEnabled })); }).catch(() => {});
   }, []);
 
   const handleChangePassword = async (e) => {
@@ -37,6 +39,29 @@ export default function AdminSettingsPage() {
       toast.error(err.response?.data?.error || 'Failed to change password. Please check your current password.');
     }
     setChangingPass(false);
+  };
+
+  
+  const start2fa = async () => {
+    try {
+      const res = await api.post('/auth/2fa/setup', { password: totp.password });
+      const qr = await QRCode.toDataURL(res.data.otpauthUrl);
+      setTotp(t => ({ ...t, secret: res.data.secret, qr }));
+    } catch (err) { toast.error(err.response?.data?.error || 'Could not start 2FA setup'); }
+  };
+  const enable2fa = async () => {
+    try {
+      const res = await api.post('/auth/2fa/enable', { code: totp.code });
+      setTotp(t => ({ ...t, enabled: true, recoveryCodes: res.data.recoveryCodes || [], secret: '', qr: '', code: '' }));
+      toast.success('2FA enabled. Save your recovery codes now.');
+    } catch (err) { toast.error(err.response?.data?.error || 'Invalid code'); }
+  };
+  const disable2fa = async () => {
+    try {
+      await api.post('/auth/2fa/disable', { password: totp.password, code: totp.code });
+      setTotp({ enabled: false, password: '', code: '', secret: '', qr: '', recoveryCodes: [] });
+      toast.success('2FA disabled');
+    } catch (err) { toast.error(err.response?.data?.error || 'Could not disable 2FA'); }
   };
 
   const toggleShow = (field) => setShowPass(prev => ({ ...prev, [field]: !prev[field] }));
@@ -176,7 +201,35 @@ export default function AdminSettingsPage() {
 
               </form>
             )}
+
+        <div className="relative bg-[#0d0d16] border border-white/10 rounded-[2rem] p-8 sm:p-10 shadow-2xl mt-8">
+          <h2 className="text-xl font-bold text-white mb-2">Two-Factor Authentication (2FA)</h2>
+          <p className="text-gray-400 text-sm mb-6">{totp.enabled ? '2FA is ON. Login needs your authenticator code.' : '2FA is OFF. Turn it on with Google Authenticator / Microsoft Authenticator for extra safety.'}</p>
+          <input type="password" value={totp.password} onChange={(e) => setTotp({ ...totp, password: e.target.value })} placeholder="Current password" className="w-full bg-[#151520] border border-white/10 rounded-xl py-3.5 px-4 text-white placeholder-gray-500 mb-4" />
+          {!totp.enabled && !totp.qr && <button type="button" onClick={start2fa} className="w-full bg-purple-600 hover:bg-purple-500 text-white font-bold rounded-xl py-3.5">Set Up 2FA</button>}
+          {totp.qr && (
+            <div className="text-center space-y-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={totp.qr} alt="Scan with authenticator app" className="mx-auto rounded-xl bg-white p-2" width={220} height={220} />
+              <p className="text-gray-400 text-xs break-all">Or enter key manually: {totp.secret}</p>
+              <input type="text" inputMode="numeric" value={totp.code} onChange={(e) => setTotp({ ...totp, code: e.target.value })} placeholder="6-digit code from app" className="w-full bg-[#151520] border border-white/10 rounded-xl py-3.5 px-4 text-white placeholder-gray-500" />
+              <button type="button" onClick={enable2fa} className="w-full bg-green-600 hover:bg-green-500 text-white font-bold rounded-xl py-3.5">Verify &amp; Enable 2FA</button>
+            </div>
+          )}
+          {totp.recoveryCodes.length > 0 && (
+            <div className="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-5 mt-4">
+              <p className="text-yellow-300 font-bold mb-2">Save these recovery codes now (shown once):</p>
+              <p className="text-white font-mono text-sm leading-7">{totp.recoveryCodes.join('  ')}</p>
+            </div>
+          )}
+          {totp.enabled && (
+            <div className="space-y-4">
+              <input type="text" inputMode="numeric" value={totp.code} onChange={(e) => setTotp({ ...totp, code: e.target.value })} placeholder="6-digit authenticator code" className="w-full bg-[#151520] border border-white/10 rounded-xl py-3.5 px-4 text-white placeholder-gray-500" />
+              <button type="button" onClick={disable2fa} className="w-full bg-red-600/80 hover:bg-red-600 text-white font-bold rounded-xl py-3.5">Disable 2FA</button>
+            </div>
+          )}
         </div>
+      </div>
       </div>
     </div>
   );
