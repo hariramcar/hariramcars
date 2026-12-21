@@ -29,7 +29,7 @@ export const sanitizeInputs = (req, res, next) => {
     }
     return obj;
   };
-  if (req.body) req.body = sanitize(req.body);
+  if (req.body && !Buffer.isBuffer(req.body)) req.body = sanitize(req.body);
   next();
 };
 

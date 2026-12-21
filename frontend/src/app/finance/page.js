@@ -99,6 +99,8 @@ export default function FinancePage() {
           <a href="https://www.cibil.com/freecibilscore" target="_blank" rel="noopener noreferrer" className="shrink-0 bg-white text-purple-700 font-bold px-7 py-3.5 rounded-full hover:bg-purple-50 transition-all active:scale-95">Check Free CIBIL Score →</a>
         </div>
 
+        <p className="text-center text-sm text-gray-500 dark:text-gray-400 mt-8">Buying a used car? <a href="/vehicle-service-history-check" className="text-purple-600 dark:text-purple-400 font-bold underline">Check its full service history by registration number →</a></p>
+
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mt-10">
           {[
             ['🏦', 'Leading Banks & NBFCs', 'Options from multiple finance partners for best approval chances.'],

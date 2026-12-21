@@ -42,6 +42,7 @@ export default async function sitemap() {
     { url: `${baseUrl}/privacy`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.4 },
     { url: `${baseUrl}/terms`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.4 },
     { url: `${baseUrl}/used-cars-surat`, lastModified: new Date(), changeFrequency: 'daily', priority: 0.95 },
+    { url: `${baseUrl}/vehicle-service-history-check`, lastModified: new Date(), changeFrequency: 'weekly', priority: 0.9 },
   ];
 
   try {

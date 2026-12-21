@@ -39,6 +39,7 @@ import uploadRoutes from './routes/upload.routes.js';
 import brandRoutes from './routes/brand.routes.js';
 import analyticsRoutes from './routes/analytics.routes.js';
 import subscriptionRoutes, { dailyPushCheck } from './routes/subscription.routes.js';
+import serviceHistoryRoutes from './routes/serviceHistory.routes.js';
 
 // ── Initialize Express ──
 const app = express();
@@ -184,6 +185,8 @@ app.use(
 );
 app.use(compression());
 app.use(cookieParser());
+// Razorpay webhook needs the raw body for signature verification
+app.use('/api/service-history/webhook', express.raw({ type: '*/*', limit: '1mb' }));
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true, limit: '10mb' }));
 app.use(mongoSanitize({ replaceWith: '_' }));
@@ -253,6 +256,7 @@ app.use('/api/upload', uploadRoutes);
 app.use('/api/brands', brandRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/notifications', subscriptionRoutes);
+app.use('/api/service-history', serviceHistoryRoutes);
 setInterval(dailyPushCheck,30*60*1000); setTimeout(dailyPushCheck,60000);
 
 // ── 404 Handler ──

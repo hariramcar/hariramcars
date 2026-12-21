@@ -556,7 +556,7 @@ export default function SellYourCarPage() {
 
             </form>
           </div>
-
+          <p className="text-center text-sm text-gray-500 dark:text-gray-400 mt-6">Selling or buying a used car? <a href="/vehicle-service-history-check" className="text-purple-600 dark:text-purple-400 font-bold underline">Check its full service history by registration number →</a></p>
         </div>
       </div>
     </div>
