@@ -80,6 +80,7 @@ router.delete('/:id', protect, adminOnly, async (req, res) => {
     }
 
     await SellRequest.findByIdAndDelete(req.params.id);
+    await logActivity(req,'sell_request_deleted','SellRequest',req.params.id,{name:request.ownerName});
     res.json({ message: 'Request and associated photos deleted permanently' });
   } catch (error) {
     console.error(error); res.status(500).json({ error: 'Something went wrong. Please try again later.' });

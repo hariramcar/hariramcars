@@ -14,15 +14,25 @@ export default function AdminSellRequestsPage() {
   const [selectedReq, setSelectedReq] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [filterStatus, setFilterStatus] = useState('all');
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [loadError, setLoadError] = useState(false);
 
-  const fetchRequests = async () => {
+  const fetchRequests = async (p = 1) => {
+    if (p > 1) setLoadingMore(true); else setLoading(true);
+    setLoadError(false);
     try {
-      const res = await api.get('/sell-requests?limit=100');
-      setRequests(res.data.requests || []);
+      const res = await api.get(`/sell-requests?limit=50&page=${p}`);
+      const rows = res.data.requests || [];
+      setRequests(prev => p === 1 ? rows : [...prev, ...rows.filter(r => !prev.some(x => x._id === r._id))]);
+      setTotal(res.data.total || 0);
+      setPage(p);
     } catch {
+      setLoadError(true);
       toast.error('Failed to load sell requests');
     }
-    setLoading(false);
+    setLoading(false); setLoadingMore(false);
   };
 
   useEffect(() => { fetchRequests(); }, []);
@@ -78,7 +88,7 @@ export default function AdminSellRequestsPage() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4">
         <div>
           <h1 className="text-3xl font-bold text-white tracking-tight" style={{ fontFamily: 'var(--font-outfit)' }}>Sell Requests</h1>
-          <p className="text-gray-400 mt-1">Manage user valuations and car selling requests.</p>
+          <p className="text-gray-400 mt-1">Manage user valuations and car selling requests. {total ? `${total} total · showing ${requests.length}` : ''}</p>
         </div>
       </div>
 
@@ -161,9 +171,16 @@ export default function AdminSellRequestsPage() {
                 <div className="w-16 h-16 rounded-full bg-white/5 flex items-center justify-center mb-4 text-gray-600">
                   <Search size={24} />
                 </div>
-                <p className="text-gray-400 font-medium">No requests found</p>
-                <p className="text-sm text-gray-600 mt-1">Try adjusting your search or filters</p>
+                <p className="text-gray-400 font-medium">{loadError ? 'Could not load sell requests' : 'No requests found'}</p>
+                <p className="text-sm text-gray-600 mt-1">{loadError ? 'Check connection and retry' : 'Try adjusting your search or filters'}</p>
+                {loadError && <button onClick={() => fetchRequests(1)} className="mt-3 px-4 py-2 rounded-lg bg-purple-600 text-white text-xs font-bold">Retry</button>}
               </div>
+            )}
+            {!loading && requests.length < total && (
+              <button onClick={() => fetchRequests(page + 1)} disabled={loadingMore}
+                className="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-sm font-bold text-purple-300 disabled:opacity-50">
+                {loadingMore ? 'Loading…' : `Load more (${requests.length} of ${total})`}
+              </button>
             )}
           </div>
         </div>

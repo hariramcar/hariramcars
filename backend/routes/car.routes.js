@@ -19,6 +19,13 @@ if (process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY) {
 }
 
 const router = express.Router();
+const normReg = (r) => String(r || '').replace(/[^A-Z0-9]/gi, '').toUpperCase();
+async function duplicateReg(reg, excludeId) {
+  const n = normReg(reg);
+  if (n.length < 8) return null;
+  const cars = await Car.find({ status: { $ne: 'sold' }, ...(excludeId ? { _id: { $ne: excludeId } } : {}) }).select('registration make model year').lean();
+  return cars.find(c => normReg(c.registration) === n) || null;
+}
 // Trigger nodemon restart
 
 // ── GET /api/cars — Public listing with filters ──
@@ -47,7 +54,8 @@ router.get('/', cache(5), async (req, res) => {
     if (fuelType) filter.fuelType = { $in: fuelType.split(',') };
     if (transmission) filter.transmission = transmission;
     if (bodyType) filter.bodyType = { $in: bodyType.split(',') };
-    if (status) filter.status = status;
+    if (status === 'all') { /* admin: include sold */ }
+    else if (status) filter.status = status;
     else filter.status = { $ne: 'sold' }; // Default: hide sold cars
     if (featured === 'true') filter.isFeatured = true;
     if (minPrice || maxPrice) {
@@ -174,6 +182,8 @@ router.get('/:slug', cache(5), async (req, res) => {
 router.post('/', protect, adminOnly, upload.array('images', 25), validateCar, async (req, res) => {
   try {
     const carData = { ...req.body };
+    const dup = await duplicateReg(carData.registration);
+    if (dup) return res.status(409).json({ error: `Duplicate registration ${carData.registration} — already listed as ${dup.year || ''} ${dup.make} ${dup.model}`.trim() });
 
     const isNowFeatured = carData.isFeatured === 'true' || carData.isFeatured === true;
     if (isNowFeatured) {
@@ -262,6 +272,7 @@ router.put('/:id', protect, adminOnly, upload.array('images', 25), async (req, r
     if (!car) return res.status(404).json({ error: 'Car not found' });
 
     const updateData = { ...req.body };
+    if (updateData.registration !== undefined) { const dup = await duplicateReg(updateData.registration, car._id); if (dup) return res.status(409).json({ error: `Duplicate registration ${updateData.registration} — already listed as ${dup.year || ''} ${dup.make} ${dup.model}`.trim() }); }
 
     const isNowFeatured = updateData.isFeatured === 'true' || updateData.isFeatured === true;
     if (isNowFeatured && !car.isFeatured) {

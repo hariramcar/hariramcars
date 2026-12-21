@@ -1,6 +1,16 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
+import api from '@/lib/api';
+import toast from 'react-hot-toast';
+
+// Stable identity for a car across sorting/filtering/devices.
+const carKey = (c) => {
+  const reg = String(c.registration || '').replace(/[^A-Z0-9]/gi, '').toUpperCase();
+  if (reg.length >= 8) return `reg:${reg}`;
+  if (c.permalink) return `link:${c.permalink}`;
+  return `spec:${c.year}|${c.make}|${c.model}|${c.variant || ''}|${c.price}|${c.km || ''}`.toLowerCase();
+};
 
 const DAY = 86400000;
 
@@ -28,14 +38,22 @@ export default function AdminInsurancePage() {
   const [filter, setFilter] = useState('all');
   const [search, setSearch] = useState('');
   const [called, setCalled] = useState({});
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+  const [calledError, setCalledError] = useState(false);
 
-  useEffect(() => {
+  const load = () => {
+    setLoading(true); setError(false); setCalledError(false);
     fetch('/api/admin-insurance',{headers:{Authorization:`Bearer ${localStorage.getItem('admin_token')||''}`}})
-      .then((r) => r.json())
+      .then((r) => { if (!r.ok) throw new Error('insurance'); return r.json(); })
       .then((data) => setCars(Array.isArray(data) ? data : []))
-      .catch(() => setCars([]));
-    try { setCalled(JSON.parse(localStorage.getItem('insuranceCalled') || '{}')); } catch {}
-  }, []);
+      .catch(() => setError(true))
+      .finally(() => setLoading(false));
+    api.get('/admin-tools/insurance-called')
+      .then((r) => setCalled(Object.fromEntries(Object.keys(r.data.called || {}).map(k => [k, true]))))
+      .catch(() => setCalledError(true));
+  };
+  useEffect(load, []);
 
   const now = useMemo(() => new Date(new Date().toDateString()), []);
   const withBucket = useMemo(
@@ -54,10 +72,15 @@ export default function AdminInsurancePage() {
     .filter((c) => `${c.make} ${c.model} ${c.registration || ''}`.toLowerCase().includes(search.toLowerCase()))
     .sort((a, b) => (a.insuranceExpiry || '9999').localeCompare(b.insuranceExpiry || '9999'));
 
-  const toggleCalled = (key) => {
-    const next = { ...called, [key]: !called[key] };
-    setCalled(next);
-    localStorage.setItem('insuranceCalled', JSON.stringify(next));
+  const toggleCalled = async (key) => {
+    const nextVal = !called[key];
+    setCalled(prev => ({ ...prev, [key]: nextVal })); // optimistic, shared via server
+    try {
+      await api.put('/admin-tools/insurance-called', { key, called: nextVal });
+    } catch {
+      setCalled(prev => ({ ...prev, [key]: !nextVal }));
+      toast.error('Could not save Called mark — check connection');
+    }
   };
 
   const fmt = (d) => (d ? new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }) : '—');
@@ -70,13 +93,16 @@ export default function AdminInsurancePage() {
         Daily calling list from Instagram car insurance expiry dates. Call expired &amp; expiring-soon customers first for new policy chances.
       </p>
 
+      {error && <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm flex items-center justify-between gap-3"><span>⚠ Could not load insurance cars — counts below are not real zeros.</span><button onClick={load} className="px-3 py-1.5 rounded-lg bg-red-500/20 font-bold shrink-0">Retry</button></div>}
+      {calledError && <p className="mb-6 text-sm text-amber-300">⚠ Called marks could not load from server. <button onClick={load} className="font-bold underline">Retry</button></p>}
+      {loading && <div className="h-40 bg-white/5 rounded-3xl animate-pulse mb-8" />}
       {/* Graph */}
       <div className="bg-white/[0.03] border border-purple-500/20 rounded-3xl p-6 mb-8">
-        <h2 className="font-bold text-white mb-5">Insurance Expiry Overview — {cars.length} cars</h2>
+        <h2 className="font-bold text-white mb-5">Insurance Expiry Overview — {loading ? 'Loading…' : error ? '⚠ could not load' : `${cars.length} cars`}</h2>
         <div className="space-y-3">
           {BUCKETS.map((b) => (
             <button key={b.key} onClick={() => setFilter(filter === b.key ? 'all' : b.key)} className="w-full flex items-center gap-3 text-left group">
-              <span className="w-44 shrink-0 text-sm text-gray-300 group-hover:text-white">{b.label}</span>
+              <span className="w-28 sm:w-44 shrink-0 text-xs sm:text-sm text-gray-300 group-hover:text-white">{b.label}</span>
               <span className="flex-1 h-7 bg-white/5 rounded-full overflow-hidden">
                 <span className="block h-full rounded-full transition-all duration-700" style={{ width: `${((counts[b.key] || 0) / maxCount) * 100}%`, background: `linear-gradient(90deg, ${b.color}, #7c3aed)` }} />
               </span>
@@ -95,13 +121,13 @@ export default function AdminInsurancePage() {
             {b.label} ({counts[b.key] || 0})
           </button>
         ))}
-        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search car / number…" className="ml-auto bg-white/5 border border-white/15 rounded-full px-4 py-2 text-sm text-white placeholder-gray-500 outline-none focus:border-purple-500" />
+        <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search car / number…" className="w-full sm:w-auto sm:ml-auto bg-white/5 border border-white/15 rounded-full px-4 py-2 text-sm text-white placeholder-gray-500 outline-none focus:border-purple-500" />
       </div>
 
       {/* Calling list */}
       <div className="bg-white/[0.03] border border-white/10 rounded-3xl overflow-hidden">
         <div className="overflow-x-auto">
-          <table className="w-full text-sm min-w-[820px]">
+          <table className="w-full text-sm min-w-[720px]">
             <thead>
               <tr className="text-left text-gray-400 border-b border-white/10">
                 <th className="p-4">Car</th><th className="p-4">Customer</th><th className="p-4">Reg. No.</th><th className="p-4">Insurance</th>
@@ -109,9 +135,9 @@ export default function AdminInsurancePage() {
               </tr>
             </thead>
             <tbody>
-              {visible.map((c, i) => {
+              {visible.map((c) => {
                 const b = BUCKETS.find((x) => x.key === c.bucket);
-                const key = `${c.make}-${c.model}-${c.year}-${c.price}-${i}`;
+                const key = carKey(c);
                 const d = daysLeft(c.insuranceExpiry);
                 return (
                   <tr key={key} className={`border-b border-white/5 hover:bg-purple-500/5 ${called[key] ? 'opacity-40' : ''}`}>
@@ -146,7 +172,7 @@ export default function AdminInsurancePage() {
                 );
               })}
               {visible.length === 0 && (
-                <tr><td colSpan={8} className="p-8 text-center text-gray-500">No cars in this list.</td></tr>
+                <tr><td colSpan={8} className="p-8 text-center text-gray-500">{loading ? 'Loading…' : error ? 'Could not load — tap Retry above' : 'No cars in this list.'}</td></tr>
               )}
             </tbody>
           </table>

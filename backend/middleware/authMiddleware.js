@@ -7,7 +7,7 @@ const tokenBlacklist = new Set();
 export const blacklistToken = (token) => {
   tokenBlacklist.add(token);
   // Clean up expired tokens every hour
-  setTimeout(() => tokenBlacklist.delete(token), 7 * 24 * 60 * 60 * 1000);
+  setTimeout(() => tokenBlacklist.delete(token), 24 * 60 * 60 * 1000);
 };
 
 export const isTokenBlacklisted = (token) => tokenBlacklist.has(token);
@@ -74,7 +74,7 @@ export const generateToken = (id) => {
     },
     process.env.JWT_SECRET,
     {
-      expiresIn: process.env.JWT_EXPIRE || '7d',
+      expiresIn: process.env.JWT_EXPIRE || '24h',
       issuer: 'hariram-motors',
       audience: 'hariram-motors-admin',
     }

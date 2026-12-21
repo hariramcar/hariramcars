@@ -29,6 +29,7 @@ router.post('/login', verifyTurnstile, validateLogin, async (req, res) => {
       ? await user.comparePassword(password)
       : await bcrypt.compare(password, DUMMY_HASH).catch(() => false);
     if (!user || !passwordOk) {
+      if (user) await logActivity({ user }, 'admin_login_failed', 'User', user._id, {}).catch(() => {});
       return res.status(401).json({ error: 'Invalid credentials' });
     }
 
@@ -52,7 +53,7 @@ router.post('/login', verifyTurnstile, validateLogin, async (req, res) => {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: process.env.NODE_ENV === 'production' ? 'none' : 'lax',
-      maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+      maxAge: 24 * 60 * 60 * 1000, // 24 hours
       path: '/',
     });
 

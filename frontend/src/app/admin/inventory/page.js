@@ -17,22 +17,23 @@ export default function AdminInventoryPage() {
   const [deleteModal, setDeleteModal] = useState({ isOpen: false, carId: null });
   const [soldModal, setSoldModal] = useState(null);
   const [warnings, setWarnings] = useState({});
+  const [error, setError] = useState(false);
+  const [statusFilter, setStatusFilter] = useState('all');
   useEffect(()=>{api.get('/admin-tools/alerts').then(r=>{const m={};(r.data.warnings||[]).forEach(w=>{m[w._id]=[...(m[w._id]||[]),...w.missing];});setWarnings(m);}).catch(()=>{});},[]);
   const markSold=async()=>{try{await api.post(`/admin-tools/cars/${soldModal._id}/mark-sold`);toast.success('Marked sold. OLX + Instagram removal tasks created.');setSoldModal(null);fetchCars(page);}catch{toast.error('Failed');}};
   const undoSold=async(car)=>{try{await api.post(`/admin-tools/cars/${car._id}/undo-sold`);toast.success('Sold undone');fetchCars(page);}catch{toast.error('Failed');}};
   const removalDone=async(car,channel)=>{try{await api.patch(`/admin-tools/cars/${car._id}/removal-task`,{channel,status:'done'});toast.success(channel+' removal done');fetchCars(page);}catch{toast.error('Failed');}};
 
-  const fetchCars = async (p = 1) => {
-    setLoading(true);
+  const fetchCars = async (p = 1, status = statusFilter) => {
+    setLoading(true); setError(false);
     try {
-      const params = new URLSearchParams({ page: p, limit: 15 });
+      const params = new URLSearchParams({ page: p, limit: 15, status });
       if (search) params.set('search', search);
-      params.set('status', ''); // Show all including sold
       const res = await api.get(`/cars?${params}`);
       setCars(res.data.cars || []);
       setTotalPages(res.data.totalPages || 1);
       setPage(p);
-    } catch { }
+    } catch { setError(true); }
     setLoading(false);
   };
 
@@ -41,7 +42,7 @@ export default function AdminInventoryPage() {
       fetchCars(1);
     }, 500);
     return () => clearTimeout(timer);
-  }, [search]);
+  }, [search, statusFilter]);
 
   const handleShareCatalog = async () => {
     const text = `Hello! Check out our complete range of available verified cars here:\n${window.location.origin}/catalog`;
@@ -130,6 +131,12 @@ export default function AdminInventoryPage() {
           />
         </div>
       </form>
+      <div className="flex gap-2 mb-4 flex-wrap">
+        {[['all','All (incl. Sold)'],['available','Available'],['sold','Sold']].map(([v,l])=>(
+          <button key={v} onClick={()=>setStatusFilter(v)} className={`px-4 py-2 rounded-full text-sm font-bold border ${statusFilter===v?'bg-purple-600 text-white border-purple-600':'border-white/15 text-gray-300'}`}>{l}</button>))}
+      </div>
+      {error && <div className="mb-4 p-4 rounded-xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm flex items-center justify-between gap-3"><span>⚠ Could not load inventory — data may be outdated.</span><button onClick={()=>fetchCars(page)} className="px-3 py-1.5 rounded-lg bg-red-500/20 font-bold shrink-0">Retry</button></div>}
+      {loading && cars.length===0 && !error && <p className="text-sm text-gray-400 mb-4">Loading inventory…</p>}
 
       {/* Table & Mobile Cards */}
       <div className="glass-card overflow-hidden hover:!transform-none">
@@ -198,7 +205,7 @@ export default function AdminInventoryPage() {
                   </td>
                 </tr>
               )) : (
-                <tr><td colSpan={4} className="px-4 py-12 text-center text-[var(--color-text-muted)]">No cars found</td></tr>
+                <tr><td colSpan={5} className="px-4 py-12 text-center text-[var(--color-text-muted)]">{loading ? 'Loading…' : error ? 'Could not load — tap Retry above' : 'No cars found'}</td></tr>
               )}
             </tbody>
           </table>
@@ -248,7 +255,7 @@ export default function AdminInventoryPage() {
                   <Link href={`/admin/inventory/edit/${car._id}`} className="p-2 text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] hover:bg-[rgba(226,176,74,0.1)] rounded-lg transition-colors">
                     <Edit size={16} />
                   </Link>
-                  {car.status!=='sold'?<button onClick={()=>setSoldModal(car)} className="px-2 py-1 rounded bg-emerald-600/20 text-emerald-300 text-xs font-bold">Sold</button>:<button onClick={()=>undoSold(car)} className="px-2 py-1 rounded bg-white/10 text-white text-xs font-bold">Undo</button>}
+                  {car.status!=='sold'?<button onClick={()=>setSoldModal(car)} className="px-2 py-1 rounded bg-emerald-600/20 text-emerald-300 text-xs font-bold">Sold</button>:<><button onClick={()=>undoSold(car)} className="px-2 py-1 rounded bg-white/10 text-white text-xs font-bold">Undo</button>{car.removalTasks?.olx==='pending'&&<button onClick={()=>removalDone(car,'olx')} className="px-2 py-1 rounded bg-amber-600/20 text-amber-300 text-xs font-bold">OLX Done</button>}{car.removalTasks?.instagram==='pending'&&<button onClick={()=>removalDone(car,'instagram')} className="px-2 py-1 rounded bg-pink-600/20 text-pink-300 text-xs font-bold">Insta Done</button>}</>}
                   <button onClick={() => confirmDelete(car._id)} className="p-2 text-[var(--color-text-secondary)] hover:text-[var(--color-accent-red)] hover:bg-[rgba(248,113,113,0.1)] rounded-lg transition-colors">
                     <Trash2 size={16} />
                   </button>

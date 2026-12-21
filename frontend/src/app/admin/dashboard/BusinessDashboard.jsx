@@ -33,10 +33,12 @@ export default function BusinessDashboard() {
   const [d, setD] = useState(null);
   const [ins, setIns] = useState(null);
   const [err, setErr] = useState(false);
+  const [insErr, setInsErr] = useState(false);
+  const load = () => { setErr(false); api.get('/analytics/business').then(r => setD(r.data)).catch(() => setErr(true)); };
   useEffect(() => {
-    api.get('/analytics/business').then(r => setD(r.data)).catch(() => setErr(true));
+    load();
     fetch('/api/admin-insurance', { headers: { Authorization: `Bearer ${localStorage.getItem('admin_token') || ''}` } })
-      .then(r => r.ok ? r.json() : []).then(cars => {
+      .then(r => { if (!r.ok) throw new Error('insurance'); return r.json(); }).then(cars => {
         const now = Date.now(), b = { expired: 0, d30: 0, d60: 0, d90: 0, nodate: 0 };
         (Array.isArray(cars) ? cars : []).forEach(c => {
           if (!c.insuranceExpiry) return b.nodate++;
@@ -44,9 +46,9 @@ export default function BusinessDashboard() {
           if (days < 0) b.expired++; else if (days <= 30) b.d30++; else if (days <= 60) b.d60++; else if (days <= 90) b.d90++;
         });
         setIns(b);
-      }).catch(() => {});
+      }).catch(() => setInsErr(true));
   }, []);
-  if (err) return <Box title="Business Dashboard" sub="Data will appear after backend deploy."><p className="text-xs text-gray-500">Collecting from 21 Dec 2026…</p></Box>;
+  if (err && !d) return <Box title="Business Dashboard"><div className="flex items-center justify-between gap-3 text-sm text-red-300"><span>⚠ Could not load business data.</span><button onClick={load} className="px-3 py-1.5 rounded-lg bg-red-500/20 font-bold shrink-0">Retry</button></div></Box>;
   if (!d) return <div className="h-40 bg-white/5 rounded-2xl animate-pulse" />;
   const t = d.traffic, ev = d.eventsByType || {};
   const period = [['Today', t.today], ['7 Days', t.week], ['30 Days', t.month]];
@@ -90,7 +92,7 @@ export default function BusinessDashboard() {
       <div className="grid lg:grid-cols-2 gap-4 sm:gap-6">
         <div className="space-y-4 sm:space-y-6 lg:col-span-2 grid md:grid-cols-2 gap-4 sm:gap-6">
           <Box title="Insurance Expiry Pipeline" sub="Renewal calling opportunity">
-            {ins ? <div className="grid grid-cols-5 gap-2 text-center">{[['Expired', ins.expired, 'text-red-400'], ['≤30d', ins.d30, 'text-orange-400'], ['≤60d', ins.d60, 'text-amber-400'], ['≤90d', ins.d90, 'text-emerald-400'], ['No date', ins.nodate, 'text-gray-400']].map(([l, v, c]) => <div key={l} className="bg-white/[0.03] rounded-xl p-2"><p className={`text-lg font-bold ${c}`}>{v}</p><p className="text-[10px] text-gray-400">{l}</p></div>)}</div> : <p className="text-xs text-gray-500">Loading…</p>}
+            {insErr ? <p className="text-xs text-red-300">⚠ Could not load insurance data.</p> : ins ? <div className="grid grid-cols-5 gap-2 text-center">{[['Expired', ins.expired, 'text-red-400'], ['≤30d', ins.d30, 'text-orange-400'], ['≤60d', ins.d60, 'text-amber-400'], ['≤90d', ins.d90, 'text-emerald-400'], ['No date', ins.nodate, 'text-gray-400']].map(([l, v, c]) => <div key={l} className="bg-white/[0.03] rounded-xl p-2"><p className={`text-lg font-bold ${c}`}>{v}</p><p className="text-[10px] text-gray-400">{l}</p></div>)}</div> : <p className="text-xs text-gray-500">Loading…</p>}
           </Box>
           <Box title="Service History Orders" sub="Paid revenue from report orders">
             <div className="flex items-center gap-4 text-sm text-gray-300 flex-wrap">

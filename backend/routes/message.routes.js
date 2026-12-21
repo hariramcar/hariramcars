@@ -56,7 +56,8 @@ router.put('/:id/lead', protect, adminOnly, async (req,res)=>{
 // ── DELETE /api/messages/:id ──
 router.delete('/:id', protect, adminOnly, async (req, res) => {
   try {
-    await Message.findByIdAndDelete(req.params.id);
+    const deleted = await Message.findByIdAndDelete(req.params.id);
+    if (deleted) await logActivity(req,'message_deleted','Message',deleted._id,{name:deleted.name});
     res.json({ message: 'Message deleted' });
   } catch (error) {
     console.error(error); res.status(500).json({ error: 'Something went wrong. Please try again later.' });

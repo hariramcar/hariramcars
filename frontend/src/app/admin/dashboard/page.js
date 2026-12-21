@@ -19,6 +19,8 @@ export default function AdminDashboard() {
   const [featuredCars, setFeaturedCars] = useState([]);
   const [featuredTotal, setFeaturedTotal] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [statsError, setStatsError] = useState(false);
+  const [reloadKey, setReloadKey] = useState(0);
   const [greeting, setGreeting] = useState('');
   const [mounted, setMounted] = useState(false);
 
@@ -34,6 +36,7 @@ export default function AdminDashboard() {
     window.addEventListener('resize', handleResize);
 
     const fetch = async () => {
+      setLoading(true); setStatsError(false);
       try {
         const [carsRes, msgRes, sellRes, custRes, featuredRes, analyticsRes, storageRes, appInstallsRes] = await Promise.allSettled([
           api.get('/cars?limit=1'), // Just for total count
@@ -46,13 +49,14 @@ export default function AdminDashboard() {
           api.get('/analytics/app-installs/total')
         ]);
 
+        if ([carsRes,msgRes,sellRes,appInstallsRes].some(r=>r.status==='rejected')) setStatsError(true);
         setStats({
-          cars: carsRes.status === 'fulfilled' ? carsRes.value.data.total : 0,
-          messages: msgRes.status === 'fulfilled' ? msgRes.value.data.total : 0,
-          unread: msgRes.status === 'fulfilled' ? msgRes.value.data.unreadCount : 0,
-          sellRequests: sellRes.status === 'fulfilled' ? sellRes.value.data.total : 0,
-          customers: custRes.status === 'fulfilled' ? custRes.value.data.length : 0,
-          appInstalls: appInstallsRes.status === 'fulfilled' ? appInstallsRes.value.data.total : 0,
+          cars: carsRes.status === 'fulfilled' ? carsRes.value.data.total : null,
+          messages: msgRes.status === 'fulfilled' ? msgRes.value.data.total : null,
+          unread: msgRes.status === 'fulfilled' ? msgRes.value.data.unreadCount : null,
+          sellRequests: sellRes.status === 'fulfilled' ? sellRes.value.data.total : null,
+          customers: custRes.status === 'fulfilled' ? custRes.value.data.length : null,
+          appInstalls: appInstallsRes.status === 'fulfilled' ? appInstallsRes.value.data.total : null,
         });
         if (featuredRes.status === 'fulfilled') {
           setFeaturedCars(featuredRes.value.data.cars || []);
@@ -70,7 +74,7 @@ export default function AdminDashboard() {
     fetch();
 
     return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  }, [reloadKey]);
 
   const handleRemoveFromFeatured = async (id) => {
     try {
@@ -98,9 +102,9 @@ export default function AdminDashboard() {
 
   const cards = [
     { icon: Car, label: 'Total Inventory', value: stats.cars, subtext: 'Active Listings', color: 'text-purple-400', bg: 'bg-purple-500/10', glow: 'shadow-[0_0_30px_rgba(168,85,247,0.15)]' },
-    { icon: MessageSquare, label: 'New Messages', value: stats.unread, subtext: `${stats.messages} total received`, color: 'text-blue-400', bg: 'bg-blue-500/10', glow: 'shadow-[0_0_30px_rgba(96,165,250,0.15)]' },
-    { icon: HandCoins, label: 'Sell Requests', value: stats.sellRequests, subtext: 'Pending evaluations', color: 'text-emerald-400', bg: 'bg-emerald-500/10', glow: 'shadow-[0_0_30px_rgba(52,211,153,0.15)]' },
-    { icon: Download, label: 'App Installs', value: stats.appInstalls, subtext: 'Total PWA installations', color: 'text-orange-400', bg: 'bg-orange-500/10', glow: 'shadow-[0_0_30px_rgba(249,115,22,0.15)]' },
+    { icon: MessageSquare, label: 'New Messages', value: stats.unread, subtext: stats.messages == null ? 'Could not load' : `${stats.messages} total received`, color: 'text-blue-400', bg: 'bg-blue-500/10', glow: 'shadow-[0_0_30px_rgba(96,165,250,0.15)]' },
+    { icon: HandCoins, label: 'Sell Requests', value: stats.sellRequests, subtext: 'Total sell requests', color: 'text-emerald-400', bg: 'bg-emerald-500/10', glow: 'shadow-[0_0_30px_rgba(52,211,153,0.15)]' },
+    { icon: Download, label: 'App Installs', value: stats.appInstalls, subtext: 'Install events (may repeat)', color: 'text-orange-400', bg: 'bg-orange-500/10', glow: 'shadow-[0_0_30px_rgba(249,115,22,0.15)]' },
   ];
 
   return (
@@ -124,6 +128,7 @@ export default function AdminDashboard() {
         </div>
       </div>
 
+      {statsError && !loading && <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm flex items-center justify-between gap-3"><span>⚠ Some dashboard numbers could not load — ⚠ means unknown, not zero.</span><button onClick={()=>setReloadKey(k=>k+1)} className="px-3 py-1.5 rounded-lg bg-red-500/20 font-bold shrink-0">Retry</button></div>}
       {/* Stat Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {cards.map((card, idx) => (
@@ -134,7 +139,7 @@ export default function AdminDashboard() {
               </div>
             </div>
             <div>
-              <p className="text-xl sm:text-2xl font-bold text-white tracking-tight">{loading ? '—' : card.value}</p>
+              <p className="text-xl sm:text-2xl font-bold text-white tracking-tight">{loading ? '—' : card.value ?? '⚠'}</p>
               <h3 className="text-[11px] sm:text-xs font-semibold text-gray-300 mt-1 truncate">{card.label}</h3>
               <p className="text-[9px] sm:text-[10px] text-gray-500 mt-0.5 truncate">{card.subtext}</p>
             </div>

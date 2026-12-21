@@ -18,15 +18,27 @@ export default function AdminMessagesPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [confirmDeleteId, setConfirmDeleteId] = useState(null);
   const [deletingId, setDeletingId] = useState(null);
+  const [page, setPage] = useState(1);
+  const [total, setTotal] = useState(0);
+  const [unreadTotal, setUnreadTotal] = useState(0);
+  const [loadingMore, setLoadingMore] = useState(false);
+  const [loadError, setLoadError] = useState(false);
 
-  const fetchMessages = async () => {
+  const fetchMessages = async (p = 1) => {
+    if (p > 1) setLoadingMore(true); else setLoading(true);
+    setLoadError(false);
     try {
-      const res = await api.get('/messages?limit=100');
-      setMessages(res.data.messages || []);
+      const res = await api.get(`/messages?limit=50&page=${p}`);
+      const rows = res.data.messages || [];
+      setMessages(prev => p === 1 ? rows : [...prev, ...rows.filter(r => !prev.some(m => m._id === r._id))]);
+      setTotal(res.data.total || 0);
+      setUnreadTotal(res.data.unreadCount || 0);
+      setPage(p);
     } catch {
+      setLoadError(true);
       toast.error('Failed to load messages');
     }
-    setLoading(false);
+    setLoading(false); setLoadingMore(false);
   };
 
   useEffect(() => { fetchMessages(); }, []);
@@ -99,7 +111,7 @@ export default function AdminMessagesPage() {
             Customer Messages
           </h1>
           <p className="text-xs text-gray-400">
-            {messages.length} total • {messages.filter(m => !m.isRead).length} unread
+            {total} total • {unreadTotal} unread • showing {messages.length}
           </p>
         </div>
         
@@ -172,8 +184,15 @@ export default function AdminMessagesPage() {
             ) : (
               <div className="flex flex-col items-center justify-center h-full text-gray-500 py-12">
                 <IconInbox size={48} className="mb-4 opacity-20" />
-                <p>No messages found</p>
+                <p>{loadError ? 'Could not load messages' : 'No messages found'}</p>
+                {loadError && <button onClick={() => fetchMessages(1)} className="mt-3 px-4 py-2 rounded-lg bg-purple-600 text-white text-xs font-bold">Retry</button>}
               </div>
+            )}
+            {!loading && messages.length < total && (
+              <button onClick={() => fetchMessages(page + 1)} disabled={loadingMore}
+                className="w-full py-3 rounded-xl bg-white/5 border border-white/10 text-sm font-bold text-purple-300 disabled:opacity-50">
+                {loadingMore ? 'Loading…' : `Load more (${messages.length} of ${total})`}
+              </button>
             )}
           </div>
         </div>

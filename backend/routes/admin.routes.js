@@ -1,6 +1,6 @@
 import express from 'express';
 import Car from '../models/Car.js'; import Message from '../models/Message.js'; import SellRequest from '../models/SellRequest.js';
-import Event from '../models/Event.js'; import ActivityLog from '../models/ActivityLog.js'; import ServiceHistoryOrder from '../models/ServiceHistoryOrder.js';
+import Event from '../models/Event.js'; import InsuranceCall from '../models/InsuranceCall.js'; import ActivityLog from '../models/ActivityLog.js'; import ServiceHistoryOrder from '../models/ServiceHistoryOrder.js';
 import {protect,adminOnly} from '../middleware/authMiddleware.js'; import {logActivity} from '../utils/activity.js'; import {clearCache} from '../middleware/cache.js';
 const router=express.Router(); router.use(protect,adminOnly);
 const days=d=>Math.floor((Date.now()-new Date(d))/864e5);
@@ -27,6 +27,10 @@ async function alertsData(){
   SellRequest.find({followUpDate:{$lt:now},leadStatus:{$nin:['Sold','Lost']}}).sort({followUpDate:1}).limit(50).lean()]);
  return {ageing,warnings,highViewsNoEnquiry,priceDrops,overdueLeads:[...overdueMessages.map(m=>({kind:'message',_id:m._id,name:m.name,phone:m.phone,leadStatus:m.leadStatus,followUpDate:m.followUpDate})),...overdueSell.map(m=>({kind:'sell',_id:m._id,name:m.ownerName,phone:m.phone,leadStatus:m.leadStatus,followUpDate:m.followUpDate}))]};
 }
+router.get('/insurance-called',async(_req,res)=>{try{const rows=await InsuranceCall.find({called:true}).select('key calledAt calledBy').lean();res.json({called:Object.fromEntries(rows.map(r=>[r.key,{calledAt:r.calledAt,calledBy:r.calledBy}]))});}catch{res.status(500).json({error:'Something went wrong'});}});
+router.put('/insurance-called',async(req,res)=>{try{const {key,called}=req.body;if(!key||typeof key!=='string'||key.length>300)return res.status(400).json({error:'Invalid car key'});
+ const row=await InsuranceCall.findOneAndUpdate({key},{called:!!called,calledAt:called?new Date():undefined,calledBy:req.user?.email||''},{upsert:true,new:true});
+ await logActivity(req,called?'insurance_marked_called':'insurance_called_undone','Insurance',key,{});res.json({key:row.key,called:row.called,calledAt:row.calledAt});}catch{res.status(500).json({error:'Something went wrong'});}});
 router.get('/alerts',async(_req,res)=>{try{res.json(await alertsData());}catch(e){res.status(500).json({error:'Something went wrong'});}});
 router.get('/activity',async(req,res)=>{const logs=await ActivityLog.find().sort({createdAt:-1}).limit(Math.min(200,Number(req.query.limit)||100)).lean();res.json({logs});});
 router.get('/daily-summary',async(_req,res)=>{try{
