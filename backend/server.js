@@ -40,6 +40,7 @@ import brandRoutes from './routes/brand.routes.js';
 import analyticsRoutes from './routes/analytics.routes.js';
 import subscriptionRoutes, { dailyPushCheck } from './routes/subscription.routes.js';
 import serviceHistoryRoutes from './routes/serviceHistory.routes.js';
+import adminRoutes from './routes/admin.routes.js';
 
 // ── Initialize Express ──
 const app = express();
@@ -257,6 +258,7 @@ app.use('/api/brands', brandRoutes);
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/notifications', subscriptionRoutes);
 app.use('/api/service-history', serviceHistoryRoutes);
+app.use('/api/admin-tools', adminRoutes);
 setInterval(dailyPushCheck,30*60*1000); setTimeout(dailyPushCheck,60000);
 
 // ── 404 Handler ──

@@ -7,6 +7,7 @@ import { validateCar } from '../middleware/validate.js';
 import { cache, clearCache } from '../middleware/cache.js';
 import webpush from 'web-push';
 import { Subscription } from '../models/subscription.model.js';
+import { logActivity } from '../utils/activity.js';
 
 // Setup Web Push
 if (process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY) {
@@ -201,7 +202,9 @@ router.post('/', protect, adminOnly, upload.array('images', 25), validateCar, as
       carData.images = uploadedImages;
     }
 
+    if(carData.price)carData.priceHistory=[{price:Number(carData.price)}];
     const car = await Car.create(carData);
+    await logActivity(req,'car_created','Car',car._id,{label:`${car.year} ${car.make} ${car.model}`,price:car.price});
 
     // Generate slug with ID
     car.slug = `${car.year}-${car.make}-${car.model}`.toLowerCase().replace(/[^a-z0-9]+/g, '-') + `-${car._id.toString().slice(-6)}`;
@@ -302,8 +305,11 @@ router.put('/:id', protect, adminOnly, upload.array('images', 25), async (req, r
       delete updateData.deletedImages;
     }
 
+    const oldPrice=car.price;
     Object.assign(car, updateData);
+    if(updateData.price!==undefined&&Number(updateData.price)!==oldPrice){car.priceHistory=[...(car.priceHistory||[]),{price:Number(updateData.price),at:new Date()}];}
     await car.save();
+    await logActivity(req,updateData.price!==undefined&&Number(updateData.price)!==oldPrice?'car_price_changed':'car_updated','Car',car._id,{label:`${car.year} ${car.make} ${car.model}`,oldPrice,newPrice:car.price,status:car.status});
 
     clearCache('/api/cars');
 
@@ -328,6 +334,7 @@ router.delete('/:id', protect, adminOnly, async (req, res) => {
       }
     }
 
+    await logActivity(req,'car_deleted','Car',car._id,{label:`${car.year} ${car.make} ${car.model}`,price:car.price});
     await Car.findByIdAndDelete(req.params.id);
     clearCache('/api/cars');
     res.json({ message: 'Car deleted successfully' });

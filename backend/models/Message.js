@@ -19,6 +19,10 @@ const messageSchema = new mongoose.Schema(
       trim: true,
     },
     isRead: { type: Boolean, default: false },
+    leadStatus: { type: String, enum: ['New','Called','Visited','Sold','Lost'], default: 'New' },
+    followUpDate: { type: Date },
+    leadType: { type: String, trim: true },
+    carSlug: { type: String, trim: true },
   },
   { timestamps: true }
 );

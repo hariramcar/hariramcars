@@ -4,6 +4,7 @@ import { protect, adminOnly } from '../middleware/authMiddleware.js';
 import { upload, uploadToImgBB, deleteFromImgBB } from '../config/imgbb.js';
 import { validateSellRequest, antiSpam } from '../middleware/validate.js';
 import { verifyTurnstile } from '../middleware/turnstile.js';
+import { logActivity } from '../utils/activity.js';
 
 const router = express.Router();
 
@@ -52,10 +53,11 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
   try {
     const request = await SellRequest.findByIdAndUpdate(
       req.params.id,
-      { status: req.body.status },
+      { ...(req.body.status?{status:req.body.status}:{}), ...(req.body.leadStatus?{leadStatus:req.body.leadStatus}:{}), ...(req.body.followUpDate!==undefined?{followUpDate:req.body.followUpDate||null}:{}) },
       { new: true }
     );
     if (!request) return res.status(404).json({ error: 'Request not found' });
+    await logActivity(req,'sell_lead_updated','SellRequest',request._id,{status:request.status,leadStatus:request.leadStatus,followUpDate:request.followUpDate});
     res.json(request);
   } catch (error) {
     console.error(error); res.status(500).json({ error: 'Something went wrong. Please try again later.' });

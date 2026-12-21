@@ -1,0 +1,6 @@
+'use client';
+import {useEffect,useState} from 'react'; import api from '@/lib/api';
+export default function ActivityPage(){const [logs,setLogs]=useState([]);const [loading,setLoading]=useState(true);
+useEffect(()=>{api.get('/admin-tools/activity?limit=200').then(r=>setLogs(r.data.logs||[])).catch(()=>{}).finally(()=>setLoading(false));},[]);
+return <div className="max-w-4xl mx-auto"><h1 className="text-2xl font-bold text-white mb-1">Admin Activity Log</h1><p className="text-sm text-gray-400 mb-6">Login, car, price, lead and sold changes.</p>
+{loading?<p className="text-gray-400">Loading…</p>:logs.length?logs.map(l=><div key={l._id} className="bg-white/[0.03] border border-white/10 rounded-xl p-4 mb-2 text-sm"><p className="text-white font-bold">{l.action.replaceAll('_',' ')}</p><p className="text-gray-400">{l.details?.label||l.details?.name||l.entity} {l.details?.oldPrice?`₹${l.details.oldPrice.toLocaleString('en-IN')} → ₹${l.details.newPrice?.toLocaleString('en-IN')}`:''}</p><p className="text-xs text-gray-500">{l.adminEmail||'admin'} • {new Date(l.createdAt).toLocaleString('en-IN')}</p></div>):<p className="text-gray-400">No activity recorded yet. New actions will appear here.</p>}</div>;}

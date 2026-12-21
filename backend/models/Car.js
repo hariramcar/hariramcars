@@ -95,6 +95,14 @@ const carSchema = new mongoose.Schema(
     badges: [{ type: String }],
     loanAvailable: { type: Boolean, default: false },
     isFeatured: { type: Boolean, default: false },
+    priceHistory: [{ price: Number, at: { type: Date, default: Date.now } }],
+    soldAt: { type: Date },
+    soldPreviousStatus: { type: String },
+    removalTasks: {
+      olx: { type: String, enum: ['pending','done','not_applicable'], default: 'not_applicable' },
+      instagram: { type: String, enum: ['pending','done','not_applicable'], default: 'not_applicable' },
+      note: { type: String, trim: true },
+    },
     status: {
       type: String,
       enum: ['available', 'sold', 'reserved', 'upcoming', 'Draft', 'Coming Soon', 'Available'],

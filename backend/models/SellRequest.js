@@ -37,6 +37,8 @@ const sellRequestSchema = new mongoose.Schema(
       },
     ],
     notes: { type: String, trim: true },
+    leadStatus: { type: String, enum: ['New','Called','Visited','Sold','Lost'], default: 'New' },
+    followUpDate: { type: Date },
     status: {
       type: String,
       enum: ['pending', 'reviewed', 'contacted', 'closed'],

@@ -15,6 +15,12 @@ export default function AdminInventoryPage() {
   const [page, setPage] = useState(1);
   const [totalPages, setTotalPages] = useState(1);
   const [deleteModal, setDeleteModal] = useState({ isOpen: false, carId: null });
+  const [soldModal, setSoldModal] = useState(null);
+  const [warnings, setWarnings] = useState({});
+  useEffect(()=>{api.get('/admin-tools/alerts').then(r=>{const m={};(r.data.warnings||[]).forEach(w=>{m[w._id]=[...(m[w._id]||[]),...w.missing];});setWarnings(m);}).catch(()=>{});},[]);
+  const markSold=async()=>{try{await api.post(`/admin-tools/cars/${soldModal._id}/mark-sold`);toast.success('Marked sold. OLX + Instagram removal tasks created.');setSoldModal(null);fetchCars(page);}catch{toast.error('Failed');}};
+  const undoSold=async(car)=>{try{await api.post(`/admin-tools/cars/${car._id}/undo-sold`);toast.success('Sold undone');fetchCars(page);}catch{toast.error('Failed');}};
+  const removalDone=async(car,channel)=>{try{await api.patch(`/admin-tools/cars/${car._id}/removal-task`,{channel,status:'done'});toast.success(channel+' removal done');fetchCars(page);}catch{toast.error('Failed');}};
 
   const fetchCars = async (p = 1) => {
     setLoading(true);
@@ -160,6 +166,8 @@ export default function AdminInventoryPage() {
                       <div>
                         <p className="font-bold text-sm">{car.make} {car.model}{car.year ? ` (${car.year})` : ''}</p>
                         <p className="text-xs text-[var(--color-text-muted)]">{car.kms?.toLocaleString()} km • {car.fuelType}</p>
+                        {warnings[car._id]&&<p className="text-[11px] text-amber-400 font-bold">⚠ Missing/duplicate: {[...new Set(warnings[car._id])].join(', ')}</p>}
+                        {car.status==='sold'&&<p className="text-[11px] text-gray-400">Removal: OLX {car.removalTasks?.olx||'-'} • Instagram {car.removalTasks?.instagram||'-'}</p>}
                       </div>
                     </div>
                   </td>
@@ -182,6 +190,7 @@ export default function AdminInventoryPage() {
                       <Link href={`/admin/inventory/edit/${car._id}`} className="p-2 text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] hover:bg-[rgba(226,176,74,0.1)] rounded-lg transition-colors">
                         <Edit size={16} />
                       </Link>
+                      {car.status!=='sold'?<button onClick={()=>setSoldModal(car)} className="px-2 py-1 rounded bg-emerald-600/20 text-emerald-300 text-xs font-bold">Mark Sold</button>:<><button onClick={()=>undoSold(car)} className="px-2 py-1 rounded bg-white/10 text-white text-xs font-bold">Undo Sold</button>{car.removalTasks?.olx==='pending'&&<button onClick={()=>removalDone(car,'olx')} className="px-2 py-1 rounded bg-amber-600/20 text-amber-300 text-xs font-bold">OLX Done</button>}{car.removalTasks?.instagram==='pending'&&<button onClick={()=>removalDone(car,'instagram')} className="px-2 py-1 rounded bg-pink-600/20 text-pink-300 text-xs font-bold">Insta Done</button>}</>}
                       <button onClick={() => confirmDelete(car._id)} className="p-2 text-[var(--color-text-secondary)] hover:text-[var(--color-accent-red)] hover:bg-[rgba(248,113,113,0.1)] rounded-lg transition-colors">
                         <Trash2 size={16} />
                       </button>
@@ -239,6 +248,7 @@ export default function AdminInventoryPage() {
                   <Link href={`/admin/inventory/edit/${car._id}`} className="p-2 text-[var(--color-text-secondary)] hover:text-[var(--color-primary)] hover:bg-[rgba(226,176,74,0.1)] rounded-lg transition-colors">
                     <Edit size={16} />
                   </Link>
+                  {car.status!=='sold'?<button onClick={()=>setSoldModal(car)} className="px-2 py-1 rounded bg-emerald-600/20 text-emerald-300 text-xs font-bold">Sold</button>:<button onClick={()=>undoSold(car)} className="px-2 py-1 rounded bg-white/10 text-white text-xs font-bold">Undo</button>}
                   <button onClick={() => confirmDelete(car._id)} className="p-2 text-[var(--color-text-secondary)] hover:text-[var(--color-accent-red)] hover:bg-[rgba(248,113,113,0.1)] rounded-lg transition-colors">
                     <Trash2 size={16} />
                   </button>
@@ -259,6 +269,9 @@ export default function AdminInventoryPage() {
           ))}
         </div>
       )}
+      {soldModal&&(<div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"><div className="bg-[var(--color-bg-dark)] border border-[var(--color-border)] rounded-xl p-6 max-w-sm w-full">
+        <h3 className="text-lg font-bold mb-2">Mark Sold?</h3><p className="text-sm text-[var(--color-text-muted)] mb-6">{soldModal.year} {soldModal.make} {soldModal.model} will be removed from website catalogue. OLX + Instagram removal tasks will be created. You can undo sold later.</p>
+        <div className="flex justify-end gap-3"><button onClick={()=>setSoldModal(null)} className="btn-secondary !py-2 !px-4 !text-sm">Cancel</button><button onClick={markSold} className="bg-emerald-600 text-white font-bold py-2 px-4 rounded-lg text-sm">Mark Sold</button></div></div></div>)}
       {/* Delete Confirmation Modal */}
       {deleteModal.isOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">

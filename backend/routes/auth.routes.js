@@ -5,6 +5,7 @@ import { validateLogin } from '../middleware/validate.js';
 import bcrypt from 'bcryptjs';
 import { generateTotpSecret, verifyTotp, generateRecoveryCodes, hashRecovery } from '../utils/totp.js';
 import { verifyTurnstile } from '../middleware/turnstile.js';
+import { logActivity } from '../utils/activity.js';
 
 // Precomputed bcrypt hash of a random throwaway value, used only to keep
 // login timing similar whether or not the email exists (no enumeration).
@@ -44,6 +45,7 @@ router.post('/login', verifyTurnstile, validateLogin, async (req, res) => {
       }
     }
     const token = generateToken(user._id);
+    await logActivity({user},'admin_login','User',user._id,{});
 
     // Set httpOnly cookie
     res.cookie('token', token, {

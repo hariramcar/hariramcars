@@ -8,6 +8,7 @@ import toast from 'react-hot-toast';
 import api from '@/lib/api';
 import { extractImageUrl, getOptimizedImage } from '@/lib/utils';
 import BusinessDashboard from './BusinessDashboard';
+import AdminTools from './AdminTools';
 
 export default function AdminDashboard() {
   const [stats, setStats] = useState({ cars: 0, messages: 0, unread: 0, sellRequests: 0, customers: 0, appInstalls: 0 });
@@ -142,6 +143,7 @@ export default function AdminDashboard() {
       </div>
 
       <BusinessDashboard />
+      <AdminTools />
 
       {/* Traffic Graph Section */}
       <div className="bg-[#12121a] border border-white/5 rounded-2xl overflow-hidden shadow-xl p-4 sm:p-5">

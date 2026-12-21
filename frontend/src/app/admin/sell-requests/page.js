@@ -40,6 +40,11 @@ export default function AdminSellRequestsPage() {
     }
   };
 
+  const updateLead = async (leadStatus, followUpDate) => {
+    try { const res=await api.put(`/sell-requests/${selectedReq._id}`,{leadStatus,followUpDate:followUpDate||null});
+      setRequests(reqs=>reqs.map(x=>x._id===selectedReq._id?res.data:x)); setSelectedReq(res.data); toast.success('Lead updated');
+    } catch { toast.error('Failed to update lead'); }
+  };
   const handleDelete = async (id) => {
     if (!confirm('Are you sure you want to delete this request?')) return;
     try {
@@ -212,6 +217,14 @@ export default function AdminSellRequestsPage() {
                   </div>
                 </div>
 
+                <div className="bg-white/5 border border-white/10 rounded-2xl p-5 mb-8">
+                  <h4 className="text-xs font-bold text-gray-400 uppercase tracking-widest mb-3">Lead Follow-up</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {['New','Called','Visited','Sold','Lost'].map(st=><button key={st} onClick={()=>updateLead(st,selectedReq.followUpDate?selectedReq.followUpDate.slice(0,10):'')} className={`px-3 py-1.5 rounded-lg text-xs font-bold border ${(selectedReq.leadStatus||'New')===st?'bg-purple-600 text-white border-purple-500':'bg-white/5 text-gray-300 border-white/10'}`}>{st}</button>)}
+                    <input type="date" value={selectedReq.followUpDate?selectedReq.followUpDate.slice(0,10):''} onChange={e=>updateLead(selectedReq.leadStatus||'New',e.target.value)} className="bg-white/5 border border-white/10 rounded-lg px-2 py-1.5 text-xs text-white [color-scheme:dark]" />
+                  </div>
+                  {selectedReq.followUpDate&&new Date(selectedReq.followUpDate)<new Date()&&!['Sold','Lost'].includes(selectedReq.leadStatus)&&<p className="text-red-400 text-xs font-bold mt-2">Follow-up overdue</p>}
+                </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
 
                   {/* Contact Block */}
@@ -236,13 +249,13 @@ export default function AdminSellRequestsPage() {
                       {/* Quick Actions */}
                       <div className="flex gap-3 pt-2">
                         <a
-                          href={`https://wa.me/${selectedReq.phone.replace(/[^0-9]/g, '')}`}
+                          href={`https://wa.me/${selectedReq.phone.replace(/[^0-9]/g, '').replace(/^91/,'91').padStart(12,'91')}?text=${encodeURIComponent(`Hello ${selectedReq.ownerName}, thank you for selling your ${selectedReq.year||''} ${selectedReq.carBrand} ${selectedReq.carModel} at Hariram Motors. Please confirm suitable time for car inspection and best valuation.`)}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="flex-1 flex items-center justify-center gap-2 bg-[#25D366]/10 text-[#25D366] border border-[#25D366]/30 hover:bg-[#25D366] hover:text-white rounded-xl py-2.5 font-bold text-sm transition-colors"
                         >
                           <MessageCircle size={18} />
-                          WhatsApp
+                          WhatsApp Template
                         </a>
                         <a
                           href={`tel:${selectedReq.phone}`}
