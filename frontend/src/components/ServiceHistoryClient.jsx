@@ -27,6 +27,7 @@ export default function ServiceHistoryClient({ initialPrice = 349 }) {
   const [form, setForm] = useState({ name: '', mobile: '', email: '', regNumber: '', consent: false });
   const [honeypot, setHoneypot] = useState('');
   const [turnstileToken, setTurnstileToken] = useState('');
+  const [turnstileKey, setTurnstileKey] = useState(0);
   const [submitting, setSubmitting] = useState(false);
   const [result, setResult] = useState(null); // {type:'paid'|'whatsapp', orderId, whatsappUrl}
   const [track, setTrack] = useState({ orderId: '', mobile: '' });
@@ -108,6 +109,10 @@ export default function ServiceHistoryClient({ initialPrice = 349 }) {
       }
     } catch (error) {
       setSubmitting(false);
+      // Turnstile tokens are single-use: after any failed submit the old
+      // token is dead, so remount the widget for a fresh one.
+      setTurnstileToken('');
+      setTurnstileKey((k) => k + 1);
       toast.error(error?.response?.data?.error || 'Could not place order. Please WhatsApp us on +91 98985 58222.');
     }
   };
@@ -194,7 +199,7 @@ export default function ServiceHistoryClient({ initialPrice = 349 }) {
             understand records are sourced from authorised workshop/OEM data via providers, availability varies by
             vehicle, and I get a full refund if the report cannot be provided.</span>
         </label>
-        <Turnstile onToken={onTurnstile} />
+        <Turnstile key={turnstileKey} onToken={onTurnstile} />
         <button type="submit" disabled={submitting}
           className="w-full mt-5 bg-purple-600 hover:bg-purple-700 disabled:opacity-60 text-white font-bold py-4 rounded-full text-base transition-all active:scale-[0.99]">
           {submitting ? 'Please wait…' : paymentEnabled ? `Pay ₹${price} & Get Report` : `Order Report — ₹${price}`}
