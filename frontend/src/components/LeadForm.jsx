@@ -3,6 +3,7 @@
 import { useState, useRef, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import api from '@/lib/api';
+import { trackEvent } from '@/lib/track';
 import Turnstile, { TURNSTILE_SITE_KEY } from './Turnstile';
 
 // Shared lead form for Finance / Insurance / Test Drive.
@@ -38,6 +39,7 @@ export default function LeadForm({ type, title, subtitle, fields = [], context =
     setSubmitting(true);
     try {
       await api.post('/messages', { name: form.name.trim(), phone, message: lines.join('\n'), website: honeypot, formStartedAt: formStartedAt.current, turnstileToken });
+      trackEvent('lead', { meta: { leadType: type } });
       setDone(true);
       toast.success('Request received! We will call you shortly.');
     } catch {

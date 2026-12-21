@@ -6,6 +6,7 @@ import { staggerContainer, fadeInUp, floatAnimation, shimmer } from '@/lib/anima
 import { IconUpload, IconX, IconCheck, IconCar, IconCurrencyRupee, IconUser, IconPhone, IconMail, IconCalendar, IconDashboard } from '@tabler/icons-react';
 import toast from 'react-hot-toast';
 import api from '@/lib/api';
+import { trackEvent } from '@/lib/track';
 import Turnstile from '@/components/Turnstile';
 import Image from 'next/image';
 
@@ -136,6 +137,7 @@ export default function SellYourCarPage() {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
 
+      trackEvent('lead',{meta:{leadType:'Sell'}});
       setStatus('success');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {

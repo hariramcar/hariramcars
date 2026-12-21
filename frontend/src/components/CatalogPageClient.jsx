@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback, Suspense } from 'react';
 import { useRouter } from 'next/navigation';
+import { trackEvent } from '@/lib/track';
 import { IconSearch, IconFilter, IconChevronDown, IconX, IconRefresh } from '@tabler/icons-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import CarCard from '@/components/CarCard';
@@ -193,6 +194,12 @@ function CatalogContent({ initialCars = [], initialTotal = 0, initialSearchParam
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selectedMakes, selectedFuels, selectedTransmissions, selectedBodyTypes, minPrice, maxPrice, searchQuery, sortParam]);
 
+  const demandFirst = useRef(true);
+  useEffect(() => {
+    if (demandFirst.current) { demandFirst.current = false; return; }
+    const t = setTimeout(() => trackEvent('search_filter', { meta: { makes: selectedMakes, fuels: selectedFuels, transmissions: selectedTransmissions, bodyTypes: selectedBodyTypes, minPrice, maxPrice, search: searchQuery } }), 1500);
+    return () => clearTimeout(t);
+  }, [selectedMakes, selectedFuels, selectedTransmissions, selectedBodyTypes, minPrice, maxPrice, searchQuery]);
   const hasHandledReload = useRef(false);
 
   // Sync state with URL if browser back/forward buttons are used

@@ -235,7 +235,7 @@ export default function CarCard({ car, index = 0, priority = false }) {
                 rel="noopener noreferrer"
                 className="w-full sm:flex-1 flex items-center justify-center gap-1.5 bg-[#25D366] hover:bg-[#1ebe57] text-white dark:text-black rounded-lg sm:rounded-xl py-2 sm:py-3 md:py-2.5 text-xs sm:text-sm md:text-base font-bold shadow-[0_0_15px_rgba(37,211,102,0.3)] transition-all duration-200 cursor-pointer min-h-[36px] sm:min-h-[44px] pointer-events-auto"
                 onClick={(e) => e.stopPropagation()}
-                title="Chat on WhatsApp"
+                title="Chat on WhatsApp" data-car-slug={car.slug}
               >
                 <IconBrandWhatsapp size={16} className="sm:w-[18px] sm:h-[18px]" stroke={2} />
                 WhatsApp

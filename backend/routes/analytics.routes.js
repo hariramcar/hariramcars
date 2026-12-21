@@ -1,6 +1,11 @@
 import express from 'express';
 import mongoose from 'mongoose';
 import Analytics from '../models/Analytics.js';
+import Event from '../models/Event.js';
+import Car from '../models/Car.js';
+import Message from '../models/Message.js';
+import SellRequest from '../models/SellRequest.js';
+import ServiceHistoryOrder from '../models/ServiceHistoryOrder.js';
 import { ListObjectsV2Command } from '@aws-sdk/client-s3';
 import { r2Client } from '../config/r2.js';
 import crypto from 'crypto';
@@ -10,6 +15,80 @@ const BOT_RE = /bot|crawl|spider|slurp|headless|lighthouse|pingdom|uptime|monito
 function istDay(offset=0){ const d=new Date(Date.now()+offset*864e5); const ist=new Date(d.toLocaleString('en-US',{timeZone:'Asia/Kolkata'})); return new Date(Date.UTC(ist.getFullYear(),ist.getMonth(),ist.getDate())); }
 
 const router = express.Router();
+
+function deviceOf(ua){ return /ipad|tablet/i.test(ua)?'tablet':/mobile|android|iphone/i.test(ua)?'mobile':'desktop'; }
+function cleanSource(v){ return typeof v==='string' && /^[a-z0-9_-]{1,60}$/i.test(v) ? v.toLowerCase() : 'direct'; }
+const EVENT_TYPES=['whatsapp_click','call_click','test_drive_click','lead','search_filter'];
+router.post('/event', async (req,res)=>{
+  try{
+    const ua=req.headers['user-agent']||'';
+    const {type,path='',carSlug,source,meta}=req.body||{};
+    if(!EVENT_TYPES.includes(type)||BOT_RE.test(ua)||String(path).startsWith('/admin')||req.headers.authorization) return res.json({success:true,counted:false});
+    const vid=/^[a-zA-Z0-9-]{8,64}$/.test(req.body?.visitorId||'')?req.body.visitorId:`${req.ip}|${ua}`;
+    const safeMeta={};
+    if(meta&&typeof meta==='object') for(const k of ['leadType','makes','fuels','transmissions','bodyTypes','minPrice','maxPrice','search']) if(meta[k]!==undefined) safeMeta[k]=Array.isArray(meta[k])?meta[k].slice(0,10).map(x=>String(x).slice(0,40)):String(meta[k]).slice(0,80);
+    await Event.create({type,path:String(path).slice(0,300),carSlug:typeof carSlug==='string'?carSlug.slice(0,200):undefined,source:cleanSource(source),device:deviceOf(ua),visitorHash:crypto.createHash('sha256').update(vid).digest('hex'),meta:safeMeta});
+    res.json({success:true,counted:true});
+  }catch(e){ console.error('event',e); res.status(500).json({error:'Tracking failed'}); }
+});
+
+router.get('/business', protect, adminOnly, async (req,res)=>{
+  try{
+    const now=new Date(), d30=new Date(now-30*864e5), d7=new Date(now-7*864e5);
+    const [traffic,events,cars,messages,sell,orders]=await Promise.all([
+      Analytics.find({date:{$gte:istDay(-29)}}).lean(),
+      Event.find({createdAt:{$gte:d30}}).lean(),
+      Car.find({status:{$in:['available','Available']}}).select('title make model year price slug createdAt fuelType transmission').lean(),
+      Message.find({createdAt:{$gte:d30}}).select('message isRead createdAt').lean(),
+      SellRequest.find({}).select('status createdAt').lean(),
+      ServiceHistoryOrder.find({}).select('amount paymentStatus fulfilmentStatus createdAt').lean(),
+    ]);
+    const sum=(arr,k)=>arr.reduce((a,x)=>a+(x[k]||0),0);
+    const tToday=traffic.filter(t=>t.date.getTime()===istDay().getTime());
+    const t7=traffic.filter(t=>t.date>=istDay(-6));
+    const byType={},byCar={},pages={},devices={},sources={},demand={brand:{},fuel:{},transmission:{},budget:{}};
+    const bump=(o,k)=>{if(k)o[k]=(o[k]||0)+1};
+    for(const e of events){
+      bump(byType,e.type); bump(devices,e.device); bump(sources,e.source);
+      if(e.type==='page_view') bump(pages,e.path||'/');
+      if(e.carSlug){ byCar[e.carSlug]=byCar[e.carSlug]||{slug:e.carSlug,views:0,whatsapp:0,calls:0,testDrive:0};
+        if(e.type==='car_view')byCar[e.carSlug].views++;
+        if(e.type==='whatsapp_click')byCar[e.carSlug].whatsapp++;
+        if(e.type==='call_click')byCar[e.carSlug].calls++;
+        if(e.type==='test_drive_click')byCar[e.carSlug].testDrive++; }
+      if(e.type==='search_filter'&&e.meta){
+        (Array.isArray(e.meta.makes)?e.meta.makes:[]).forEach(x=>bump(demand.brand,x));
+        (Array.isArray(e.meta.fuels)?e.meta.fuels:[]).forEach(x=>bump(demand.fuel,x));
+        (Array.isArray(e.meta.transmissions)?e.meta.transmissions:[]).forEach(x=>bump(demand.transmission,x));
+        const mx=Number(e.meta.maxPrice); if(mx) bump(demand.budget, mx<=500000?'Under ₹5L':mx<=800000?'₹5–8L':mx<=1200000?'₹8–12L':'Above ₹12L');
+      }
+    }
+    const carMap=Object.fromEntries(cars.map(c=>[c.slug,c]));
+    const daysInStock=c=>Math.max(0,Math.floor((now-new Date(c.createdAt))/864e5));
+    const carRows=Object.values(byCar).map(r=>({...r,enquiries:r.whatsapp+r.calls+r.testDrive,title:carMap[r.slug]?.title||r.slug,price:carMap[r.slug]?.price||null,daysInStock:carMap[r.slug]?daysInStock(carMap[r.slug]):null})).sort((a,b)=>b.views-a.views);
+    const leadType=m=>{const t=(m.message||'').toLowerCase();return t.includes('[finance]')||t.includes('finance')?'Finance':t.includes('[insurance]')||t.includes('insurance')?'Insurance':t.includes('test drive')?'Test Drive':t.includes('sell')?'Sell':'Buy / Contact';};
+    const leadsByType={}; messages.forEach(m=>bump(leadsByType,leadType(m)));
+    leadsByType['Sell (form)']=sell.filter(x=>x.createdAt>=d30).length;
+    const ageing={'0-30':0,'31-60':0,'61-90':0,'90+':0};
+    cars.forEach(c=>{const d=daysInStock(c); ageing[d<=30?'0-30':d<=60?'31-60':d<=90?'61-90':'90+']++;});
+    const paid=orders.filter(o=>o.paymentStatus==='paid');
+    const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([name,count])=>({name,count}));
+    res.json({
+      collectingSince:'2026-12-21',
+      traffic:{today:{visitors:sum(tToday,'visitors'),pageViews:sum(tToday,'pageViews')},week:{visitors:sum(t7,'visitors'),pageViews:sum(t7,'pageViews')},month:{visitors:sum(traffic,'visitors'),pageViews:sum(traffic,'pageViews')}},
+      eventsByType:byType, mostViewed:carRows.slice(0,10),
+      highViewsNoEnquiry:carRows.filter(r=>r.views>=3&&r.enquiries===0).slice(0,10),
+      topPages:top(pages), devices:top(devices), sources:top(sources),
+      demand:{brand:top(demand.brand),fuel:top(demand.fuel),transmission:top(demand.transmission),budget:top(demand.budget)},
+      leads:{byType:leadsByType,total30d:messages.length,read:messages.filter(m=>m.isRead).length,unread:messages.filter(m=>!m.isRead).length,
+        sellByStatus:Object.fromEntries(['pending','reviewed','contacted','closed'].map(s=>[s,sell.filter(x=>x.status===s).length]))},
+      stock:{count:cars.length,value:sum(cars,'price'),avgPrice:cars.length?Math.round(sum(cars,'price')/cars.length):0,ageing,
+        oldest:cars.map(c=>({title:c.title||`${c.make} ${c.model}`,slug:c.slug,price:c.price,daysInStock:daysInStock(c)})).sort((a,b)=>b.daysInStock-a.daysInStock).slice(0,10)},
+      serviceHistory:{orders:orders.length,paid:paid.length,revenue:sum(paid,'amount'),pending:orders.filter(o=>o.paymentStatus==='pending').length,delivered:orders.filter(o=>o.fulfilmentStatus==='delivered').length},
+    });
+  }catch(e){ console.error('business',e); res.status(500).json({error:'Failed'}); }
+});
+
 
 
 // @route   POST /api/analytics/track
@@ -35,6 +114,8 @@ router.post('/track', async (req, res) => {
       { upsert: true, new: true, setDefaultsOnInsert: true }
     );
     await Analytics.updateOne({ date: today }, [{ $set: { visitors: { $size: '$ips' } } }]);
+    const slugMatch = path.match(/^\/catalog\/([a-z0-9-]+)/i);
+    Event.create({ type: slugMatch ? 'car_view' : 'page_view', path: path.slice(0,300), carSlug: slugMatch?.[1], source: cleanSource(req.body?.source), device: deviceOf(ua), visitorHash: hash }).catch(()=>{});
     res.status(200).json({ success: true, counted: true });
   } catch (err) {
     console.error('Analytics tracking error:', err);
