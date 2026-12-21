@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback, Suspense } from 'react';
-import { useSearchParams, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { IconSearch, IconFilter, IconChevronDown, IconX, IconRefresh } from '@tabler/icons-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import CarCard from '@/components/CarCard';
@@ -14,8 +14,8 @@ const areArraysEqual = (a, b) => {
   return a.every((val, idx) => val === b[idx]);
 };
 
-function CatalogContent() {
-  const searchParams = useSearchParams();
+function CatalogContent({ initialCars = [], initialTotal = 0, initialSearchParams = {} }) {
+  const searchParams = new URLSearchParams(initialSearchParams);
   const router = useRouter();
 
   // Filters State
@@ -47,10 +47,10 @@ function CatalogContent() {
   });
   const [page, setPage] = useState(1);
   const [loadingMore, setLoadingMore] = useState(false);
-  const [cars, setCars] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [cars, setCars] = useState(initialCars);
+  const [loading, setLoading] = useState(initialCars.length === 0);
   const [error, setError] = useState(null);
-  const [total, setTotal] = useState(0);
+  const [total, setTotal] = useState(initialTotal);
 
   // Responsive batch size detector (10 on mobile, 9 on laptop/desktop)
   useEffect(() => {
@@ -177,7 +177,9 @@ function CatalogContent() {
     const isTyping = prevSearchRef.current !== searchQuery;
     prevSearchRef.current = searchQuery;
     const delay = isInitialMount.current || !isTyping ? 0 : 300;
+    const skipFirst = isInitialMount.current && initialCars.length > 0;
     isInitialMount.current = false;
+    if (skipFirst) return;
 
     const debounceTimer = setTimeout(() => {
       const currentLimit = typeof window !== 'undefined' && window.innerWidth < 768 ? 10 : 9;
@@ -245,7 +247,7 @@ function CatalogContent() {
 
     const newSort = searchParams.get('sort') || '-createdAt';
     setSortParam(prev => prev === newSort ? prev : newSort);
-  }, [searchParams]);
+  }, []);
 
   // Lock body scroll when mobile filter is open
   useEffect(() => {
@@ -859,10 +861,6 @@ function CatalogContent() {
   );
 }
 
-export default function CatalogPage() {
-  return (
-    <Suspense fallback={<div className="flex justify-center py-20"><div className="w-8 h-8 border-4 border-purple-500 border-t-transparent rounded-full animate-spin"></div></div>}>
-      <CatalogContent />
-    </Suspense>
-  );
+export default function CatalogPage(props) {
+  return <CatalogContent {...props} />;
 }

@@ -22,6 +22,28 @@ export const metadata = {
   },
 };
 
-export default function CatalogPage() {
-  return <CatalogPageClient />;
+export const revalidate = 300;
+
+async function getInitialCars() {
+  const base = process.env.NEXT_PUBLIC_API_URL && !process.env.NEXT_PUBLIC_API_URL.includes('localhost')
+    ? process.env.NEXT_PUBLIC_API_URL
+    : 'https://haririamcars.onrender.com/api';
+  try {
+    const res = await fetch(`${base}/cars?page=1&limit=10&status=available&fields=card`, {
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return { cars: [], total: 0 };
+    const data = await res.json();
+    return { cars: data.cars || [], total: data.total || 0 };
+  } catch {
+    return { cars: [], total: 0 };
+  }
+}
+
+export default async function CatalogPage({ searchParams }) {
+  const sp = (await searchParams) || {};
+  const hasFilters = Object.keys(sp).length > 0;
+  const initial = hasFilters ? { cars: [], total: 0 } : await getInitialCars();
+  return <CatalogPageClient initialCars={initial.cars} initialTotal={initial.total} initialSearchParams={sp} />;
 }

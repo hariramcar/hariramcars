@@ -83,8 +83,12 @@ router.get('/', cache(5), async (req, res) => {
 
     const skip = (Number(page) - 1) * Number(limit);
 
+    const query = Car.find(filter).sort(sortOption).skip(skip).limit(Number(limit));
+    if (req.query.fields === 'card') {
+      query.select('title slug make model variant year registerYear manufacturingYear price kms fuelType transmission bodyType color owners ownership images mainPhotoIndex badges features status isFeatured createdAt');
+    }
     const [cars, total] = await Promise.all([
-      Car.find(filter).sort(sortOption).skip(skip).limit(Number(limit)).lean(),
+      query.lean(),
       Car.countDocuments(filter),
     ]);
 

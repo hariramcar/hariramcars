@@ -26,14 +26,8 @@ const FAQS = [
 ];
 
 export default function WarrantyPage() {
-  const [mounted, setMounted] = useState(false);
   const [activeFaq, setActiveFaq] = useState(null);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return null;
 
   return (
     <div className="bg-[#fcfaf8] dark:bg-[#070505] min-h-screen pb-0 relative transition-colors duration-500 w-full flex flex-col overflow-hidden" style={{ paddingTop: 0 }}>

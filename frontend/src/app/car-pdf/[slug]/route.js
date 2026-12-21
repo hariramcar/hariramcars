@@ -44,13 +44,21 @@ async function fetchJpeg(url) {
   return { bytes: await res.arrayBuffer() };
 }
 
+let fontsPromise;
+function getFonts() {
+  if (!fontsPromise) {
+    fontsPromise = Promise.all([
+      fetch('https://www.hariramcars.com/fonts/NotoSans-Regular.ttf', { cache: 'force-cache' }).then((r) => r.arrayBuffer()),
+      fetch('https://www.hariramcars.com/fonts/NotoSans-Bold.ttf', { cache: 'force-cache' }).then((r) => r.arrayBuffer()),
+    ]).catch((e) => { fontsPromise = null; throw e; });
+  }
+  return fontsPromise;
+}
+
 async function buildCarPdf(car) {
   const doc = await PDFDocument.create();
   doc.registerFontkit(fontkit);
-  const [regularBytes, boldBytes] = await Promise.all([
-    fetch('https://www.hariramcars.com/fonts/NotoSans-Regular.ttf').then((r) => r.arrayBuffer()),
-    fetch('https://www.hariramcars.com/fonts/NotoSans-Bold.ttf').then((r) => r.arrayBuffer()),
-  ]);
+  const [regularBytes, boldBytes] = await getFonts();
   const font = await doc.embedFont(regularBytes, { subset: true });
   const bold = await doc.embedFont(boldBytes, { subset: true });
 
@@ -289,12 +297,10 @@ async function handleGet(params) {
   const baseUrl = envUrl && !envUrl.includes('localhost')
     ? envUrl
     : 'https://haririamcars.onrender.com/api';
-  const listRes = await fetch(`${baseUrl}/cars?limit=200`, { cache: 'no-store' });
-  if (!listRes.ok) return new Response('Cars unavailable', { status: 502 });
-  const listData = await listRes.json();
-  const cars = listData.cars || listData.data || [];
-  const car = cars.find((c) => c.slug === slug);
-  if (!car) return new Response('Car not found', { status: 404 });
+  const carRes = await fetch(`${baseUrl}/cars/${encodeURIComponent(slug)}`, { next: { revalidate: 300 } });
+  if (carRes.status === 404) return new Response('Car not found', { status: 404 });
+  if (!carRes.ok) return new Response('Cars unavailable', { status: 502 });
+  const car = await carRes.json();
 
   const pdfBytes = await buildCarPdf(car);
   const filename = `Hariram-Motors-${car.year}-${car.make}-${car.model}.pdf`.replace(/\s+/g, '-');

@@ -29,14 +29,8 @@ const FAQS = [
 const PARTNERS = ["HDFC ERGO", "ICICI Lombard", "Tata AIG", "Bajaj Allianz", "Digit Insurance", "SBI General"];
 
 export default function InsurancePage() {
-  const [mounted, setMounted] = useState(false);
   const [activeFaq, setActiveFaq] = useState(null);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) return null;
 
   return (
     <div className="bg-[#f4f4f8] dark:bg-[#050508] min-h-screen pb-0 relative transition-colors duration-500 w-full flex flex-col overflow-hidden" style={{ paddingTop: 0 }}>

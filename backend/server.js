@@ -231,9 +231,13 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 // ── Health Check ──
-app.get('/api/health', (_req, res) => {
-  res.json({ status: 'ok', message: 'Hariram Motors API is running' });
-});
+const health = (_req, res) => {
+  res.set('Cache-Control', 'no-store');
+  res.json({ status: 'ok' });
+};
+app.get('/api/health', health);
+app.get('/health', health);
+app.get('/', health);
 
 // ── API Routes ──
 app.use('/api/auth', authRoutes);
