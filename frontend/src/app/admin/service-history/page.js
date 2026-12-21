@@ -31,6 +31,8 @@ export default function AdminServiceHistory() {
   const [savingPrice, setSavingPrice] = useState(false);
   const [notes, setNotes] = useState({});
   const [uploadingId, setUploadingId] = useState(null);
+  const [confirmDeleteId, setConfirmDeleteId] = useState(null);
+  const [deletingId, setDeletingId] = useState(null);
 
   const load = useCallback(async () => {
     setLoading(true);
@@ -117,13 +119,16 @@ export default function AdminServiceHistory() {
   };
 
   const deleteOrder = async (order) => {
-    if (!window.confirm(`Delete order ${order.orderId} (${order.regNumber})?`)) return;
+    setDeletingId(order._id);
     try {
       await api.delete(`/service-history/admin/orders/${order._id}`);
       toast.success('Order deleted');
+      setConfirmDeleteId(null);
       load();
     } catch {
       toast.error('Delete failed');
+    } finally {
+      setDeletingId(null);
     }
   };
 
@@ -247,10 +252,23 @@ export default function AdminServiceHistory() {
                     Mark Refunded
                   </button>
                 )}
-                <button onClick={() => deleteOrder(o)}
-                  className="bg-red-500/10 hover:bg-red-500/20 text-red-400 font-bold px-4 py-2.5 rounded-xl text-sm">
-                  Delete
-                </button>
+                {confirmDeleteId === o._id ? (
+                  <>
+                    <button onClick={() => deleteOrder(o)} disabled={deletingId === o._id}
+                      className="bg-red-600 hover:bg-red-700 disabled:opacity-60 text-white font-bold px-4 py-2.5 rounded-xl text-sm">
+                      {deletingId === o._id ? 'Deleting…' : 'Confirm delete'}
+                    </button>
+                    <button onClick={() => setConfirmDeleteId(null)} disabled={deletingId === o._id}
+                      className="bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold px-4 py-2.5 rounded-xl text-sm">
+                      Cancel
+                    </button>
+                  </>
+                ) : (
+                  <button onClick={() => setConfirmDeleteId(o._id)}
+                    className="bg-red-500/10 hover:bg-red-500/20 text-red-400 font-bold px-4 py-2.5 rounded-xl text-sm">
+                    Delete
+                  </button>
+                )}
               </div>
               <div className="flex flex-wrap gap-2 mt-3">
                 <input value={notes[o._id] ?? o.adminNotes ?? ''}
