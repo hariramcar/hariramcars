@@ -3,6 +3,11 @@ import mongoose from 'mongoose';
 import Analytics from '../models/Analytics.js';
 import { ListObjectsV2Command } from '@aws-sdk/client-s3';
 import { r2Client } from '../config/r2.js';
+import crypto from 'crypto';
+import { protect, adminOnly } from '../middleware/authMiddleware.js';
+
+const BOT_RE = /bot|crawl|spider|slurp|headless|lighthouse|pingdom|uptime|monitor|curl|wget|python-requests|facebookexternalhit|whatsapp|telegram|preview/i;
+function istDay(offset=0){ const d=new Date(Date.now()+offset*864e5); const ist=new Date(d.toLocaleString('en-US',{timeZone:'Asia/Kolkata'})); return new Date(Date.UTC(ist.getFullYear(),ist.getMonth(),ist.getDate())); }
 
 const router = express.Router();
 
@@ -12,33 +17,28 @@ const router = express.Router();
 // @access  Public
 router.post('/track', async (req, res) => {
   try {
-    const today = new Date();
-    // Normalize to midnight UTC for daily tracking
-    today.setUTCHours(0, 0, 0, 0);
-
-    const ip = req.headers['x-forwarded-for'] || req.socket.remoteAddress || req.ip;
-
-    let analytics = await Analytics.findOne({ date: today });
-    if (!analytics) {
-      analytics = new Analytics({ 
-        date: today, 
-        pageViews: 1, 
-        visitors: 1, 
-        ips: [ip] 
-      });
-    } else {
-      if (!analytics.ips.includes(ip)) {
-        analytics.pageViews += 1;
-        analytics.visitors += 1;
-        analytics.ips.push(ip);
-      }
+    const ua = req.headers['user-agent'] || '';
+    const path = typeof req.body?.path === 'string' ? req.body.path : '';
+    // Exclude bots, admin pages and logged-in admin traffic.
+    if (BOT_RE.test(ua) || path.startsWith('/admin') || req.headers.authorization) {
+      return res.status(200).json({ success: true, counted: false });
     }
-    
-    await analytics.save();
-    res.status(200).json({ success: true });
+    const today = istDay();
+    const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+    const ip = forwarded || req.socket.remoteAddress || req.ip || '';
+    const vid = /^[a-zA-Z0-9-]{8,64}$/.test(req.body?.visitorId || '') ? req.body.visitorId : `${ip}|${ua}`;
+    const hash = crypto.createHash('sha256').update(vid).digest('hex');
+    // Atomic: every page view counts; visitor counted once per IST day per browser id.
+    await Analytics.findOneAndUpdate(
+      { date: today },
+      { $inc: { pageViews: 1 }, $addToSet: { ips: hash } },
+      { upsert: true, new: true, setDefaultsOnInsert: true }
+    );
+    await Analytics.updateOne({ date: today }, [{ $set: { visitors: { $size: '$ips' } } }]);
+    res.status(200).json({ success: true, counted: true });
   } catch (err) {
     console.error('Analytics tracking error:', err);
-    res.status(500).json({ error: err.message });
+    res.status(500).json({ error: 'Tracking failed' });
   }
 });
 
@@ -47,9 +47,7 @@ router.post('/track', async (req, res) => {
 // @access  Public
 router.post('/app-install', async (req, res) => {
   try {
-    const today = new Date();
-    today.setUTCHours(0, 0, 0, 0);
-
+    const today = istDay();
     await Analytics.findOneAndUpdate(
       { date: today },
       { $inc: { appInstalls: 1 } },
@@ -65,12 +63,10 @@ router.post('/app-install', async (req, res) => {
 // @route   GET /api/analytics/summary
 // @desc    Get traffic summary for the last 30 days
 // @access  Public
-router.get('/summary', async (req, res) => {
+router.get('/summary', protect, adminOnly, async (req, res) => {
   try {
-    const limitDays = parseInt(req.query.days) || 30;
-    const startDate = new Date();
-    startDate.setDate(startDate.getDate() - (limitDays - 1));
-    startDate.setUTCHours(0, 0, 0, 0);
+    const limitDays = Math.min(parseInt(req.query.days) || 30, 365);
+    const startDate = istDay(-(limitDays - 1));
 
     const data = await Analytics.find({ date: { $gte: startDate } }).sort({ date: 1 });
     
@@ -78,15 +74,13 @@ router.get('/summary', async (req, res) => {
     const result = [];
     
     for (let i = limitDays - 1; i >= 0; i--) {
-      const d = new Date();
-      d.setDate(d.getDate() - i);
-      d.setUTCHours(0, 0, 0, 0);
+      const d = istDay(-i);
       
       const record = data.find(r => r.date.getTime() === d.getTime());
       
       // Format as "12 Aug" for better readability on 30-day graphs
       const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-      const formattedDate = `${d.getDate()} ${monthNames[d.getMonth()]}`;
+      const formattedDate = `${d.getUTCDate()} ${monthNames[d.getUTCMonth()]}`;
 
       result.push({
         name: formattedDate,
@@ -105,7 +99,7 @@ router.get('/summary', async (req, res) => {
 // @route   GET /api/analytics/app-installs/total
 // @desc    Get total app installs across all time
 // @access  Public
-router.get('/app-installs/total', async (req, res) => {
+router.get('/app-installs/total', protect, adminOnly, async (req, res) => {
   try {
     const result = await Analytics.aggregate([
       { $group: { _id: null, totalInstalls: { $sum: "$appInstalls" } } }
@@ -189,7 +183,7 @@ async function getR2BucketStats() {
 // @route   GET /api/analytics/storage
 // @desc    Get MongoDB and Cloudflare R2 storage health stats
 // @access  Public
-router.get('/storage', async (req, res) => {
+router.get('/storage', protect, adminOnly, async (req, res) => {
   try {
     // 1. MongoDB Stats
     const db = mongoose.connection.db;
