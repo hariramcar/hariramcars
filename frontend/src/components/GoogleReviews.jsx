@@ -1,6 +1,7 @@
 'use client';
 
 import { IconStarFilled } from '@tabler/icons-react';
+import useGoogleRating from '@/lib/useGoogleRating';
 
 const REVIEWS = [
   {
@@ -105,6 +106,7 @@ const REVIEWS = [
 const SORTED = [...REVIEWS].sort((a, b) => b.rating - a.rating);
 
 export default function GoogleReviews() {
+  const { rating, reviewCount } = useGoogleRating();
   return (
     <section className="py-6 md:py-8 px-4 relative overflow-hidden bg-transparent transition-colors duration-500">
       <div className="max-w-[1600px] mx-auto">
@@ -117,11 +119,11 @@ export default function GoogleReviews() {
               <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335" />
             </svg>
             <h2 className="font-['Outfit'] font-bold text-xl md:text-2xl text-black dark:text-white">Google Reviews</h2>
-            <span className="font-['Outfit'] font-bold text-xl md:text-2xl text-black dark:text-white">4.3</span>
+            <span className="font-['Outfit'] font-bold text-xl md:text-2xl text-black dark:text-white">{rating.toFixed(1)}</span>
             <span className="flex gap-0.5 text-yellow-400">
               {[...Array(5)].map((_, i) => <IconStarFilled key={i} size={16} className={i < 4 ? '' : 'opacity-40'} />)}
             </span>
-            <span className="text-sm text-gray-600 dark:text-gray-400">65 reviews</span>
+            <span className="text-sm text-gray-600 dark:text-gray-400">{reviewCount} reviews</span>
           </div>
           <a href="https://maps.app.goo.gl/MQEDgMYX1C7fbQdY6" target="_blank" rel="noopener noreferrer"
             className="text-sm font-bold text-purple-600 dark:text-purple-400 hover:underline">

@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
 import { IconSearch, IconStarFilled, IconChevronRight } from '@tabler/icons-react';
+import useGoogleRating from '@/lib/useGoogleRating';
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -26,6 +27,7 @@ export default function HeroSection() {
   const router = useRouter();
   const [query, setQuery] = useState('');
   const [latestCar, setLatestCar] = useState(null);
+  const { rating } = useGoogleRating();
 
   useEffect(() => {
     const base = process.env.NEXT_PUBLIC_API_URL || 'https://haririamcars.onrender.com/api';
@@ -108,7 +110,7 @@ export default function HeroSection() {
                   <IconStarFilled key={i} size={17} className={i < 4 ? '' : 'opacity-40'} />
                 ))}
               </span>
-              <span className="font-bold text-white">4.3</span>
+              <span className="font-bold text-white">{rating.toFixed(1)}</span>
               <span className="text-gray-400">·</span>
               <span>3,600+ Happy Customers</span>
             </motion.div>
