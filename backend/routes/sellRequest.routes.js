@@ -2,12 +2,12 @@ import express from 'express';
 import SellRequest from '../models/SellRequest.js';
 import { protect, adminOnly } from '../middleware/authMiddleware.js';
 import { upload, uploadToImgBB, deleteFromImgBB } from '../config/imgbb.js';
-import { validateSellRequest } from '../middleware/validate.js';
+import { validateSellRequest, antiSpam } from '../middleware/validate.js';
 
 const router = express.Router();
 
 // ── POST /api/sell-requests — Public form submission ──
-router.post('/', upload.array('photos', 10), validateSellRequest, async (req, res) => {
+router.post('/', upload.array('photos', 10), antiSpam, validateSellRequest, async (req, res) => {
   try {
     const data = { ...req.body };
 
@@ -23,7 +23,7 @@ router.post('/', upload.array('photos', 10), validateSellRequest, async (req, re
     const sellRequest = await SellRequest.create(data);
     res.status(201).json({ message: 'Your request has been submitted successfully!', sellRequest });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    console.error(error); res.status(500).json({ error: 'Something went wrong. Please try again later.' });
   }
 });
 
@@ -42,7 +42,7 @@ router.get('/', protect, adminOnly, async (req, res) => {
 
     res.json({ requests, total, page: Number(page), totalPages: Math.ceil(total / Number(limit)) });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    console.error(error); res.status(500).json({ error: 'Something went wrong. Please try again later.' });
   }
 });
 
@@ -57,7 +57,7 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
     if (!request) return res.status(404).json({ error: 'Request not found' });
     res.json(request);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    console.error(error); res.status(500).json({ error: 'Something went wrong. Please try again later.' });
   }
 });
 
@@ -79,7 +79,7 @@ router.delete('/:id', protect, adminOnly, async (req, res) => {
     await SellRequest.findByIdAndDelete(req.params.id);
     res.json({ message: 'Request and associated photos deleted permanently' });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    console.error(error); res.status(500).json({ error: 'Something went wrong. Please try again later.' });
   }
 });
 

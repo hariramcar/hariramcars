@@ -116,3 +116,24 @@ export const validateSellRequest = [
     .withMessage('Valid price required'),
   handleValidation,
 ];
+
+// Anti-spam for public lead/message forms: honeypot + minimum fill time.
+// Frontend sends `website` (hidden, must stay empty) and `formStartedAt`
+// (ms epoch when the form mounted). Bots that fill the honeypot or submit
+// in under 2s get a fake success and nothing is stored. Requests without
+// formStartedAt (older cached clients) are allowed so real leads are not
+// lost; they remain covered by the form rate limiter.
+export const antiSpam = (req, res, next) => {
+  const body = req.body || {};
+  const honeypot = body.website || body.company_website || body._hp;
+  const startedAt = Number(body.formStartedAt);
+  const tooFast = Number.isFinite(startedAt) && startedAt > 0 && Date.now() - startedAt < 2000;
+  delete body.website;
+  delete body.company_website;
+  delete body._hp;
+  delete body.formStartedAt;
+  if (honeypot || tooFast) {
+    return res.status(201).json({ message: 'Message sent successfully!' });
+  }
+  next();
+};

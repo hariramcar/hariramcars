@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import toast from 'react-hot-toast';
 import api from '@/lib/api';
 
@@ -12,6 +12,9 @@ export default function LeadForm({ type, title, subtitle, fields = [], context =
   const [extra, setExtra] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const formStartedAt = useRef(0);
+  useEffect(() => { formStartedAt.current = Date.now(); }, []);
 
   const inputClass =
     'w-full min-w-0 box-border bg-gray-50 dark:bg-white/[0.03] border border-gray-200 dark:border-white/10 rounded-2xl px-4 py-3.5 text-sm text-black dark:text-white outline-none focus:border-blue-500 focus:ring-4 focus:ring-blue-600/20 transition-all placeholder-gray-400';
@@ -32,7 +35,7 @@ export default function LeadForm({ type, title, subtitle, fields = [], context =
 
     setSubmitting(true);
     try {
-      await api.post('/messages', { name: form.name.trim(), phone, message: lines.join('\n') });
+      await api.post('/messages', { name: form.name.trim(), phone, message: lines.join('\n'), website: honeypot, formStartedAt: formStartedAt.current });
       setDone(true);
       toast.success('Request received! We will call you shortly.');
     } catch {
@@ -67,6 +70,7 @@ export default function LeadForm({ type, title, subtitle, fields = [], context =
     <form onSubmit={handleSubmit} className="bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-white/10 rounded-3xl p-6 sm:p-8 shadow-sm">
       <h3 className="font-bold text-2xl text-black dark:text-white">{title}</h3>
       {subtitle && <p className="text-sm text-gray-500 dark:text-gray-400 mt-1 mb-6">{subtitle}</p>}
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <input
           className={inputClass}

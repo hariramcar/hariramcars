@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { staggerContainer, scaleIn, fadeInUp } from '@/lib/animations';
 import {
@@ -15,6 +15,9 @@ export default function ContactPage() {
   const [form, setForm] = useState({ name: '', phone: '', email: '', message: '' });
   const [status, setStatus] = useState('idle'); // idle, loading, success
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const formStartedAt = useRef(0);
+  useEffect(() => { formStartedAt.current = Date.now(); }, []);
 
   const validatePhone = (phone) => {
     const cleaned = phone.replace(/\s+/g, '');
@@ -52,7 +55,7 @@ export default function ContactPage() {
     setIsSubmitting(true);
     setStatus('loading');
     try {
-      await api.post('/messages', { ...form, phone: form.phone.replace(/\s+/g, '') });
+      await api.post('/messages', { ...form, phone: form.phone.replace(/\s+/g, ''), website: honeypot, formStartedAt: formStartedAt.current });
       setStatus('success');
       setTimeout(() => {
         setStatus('idle');
@@ -158,6 +161,7 @@ export default function ContactPage() {
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-6 flex-1 flex flex-col justify-between">
+                <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
                 <div className="space-y-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div className="relative group/input">

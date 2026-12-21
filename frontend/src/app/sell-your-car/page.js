@@ -17,6 +17,9 @@ export default function SellYourCarPage() {
   const [previews, setPreviews] = useState([]);
   const [status, setStatus] = useState('idle'); // idle, loading, success
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [honeypot, setHoneypot] = useState('');
+  const formStartedAt = useRef(0);
+  useEffect(() => { formStartedAt.current = Date.now(); }, []);
 
   const validatePhone = (phone) => {
     const cleaned = phone.replace(/\s+/g, '');
@@ -122,6 +125,8 @@ export default function SellYourCarPage() {
           }
         }
       });
+      formData.append('website', honeypot);
+      formData.append('formStartedAt', String(formStartedAt.current));
       photos.forEach(photo => formData.append('photos', photo));
 
       await api.post('/sell-requests', formData, {
@@ -338,6 +343,7 @@ export default function SellYourCarPage() {
             </div>
 
             <form onSubmit={handleSubmit} className="flex flex-col space-y-5">
+              <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" style={{ display: 'none' }} value={honeypot} onChange={(e) => setHoneypot(e.target.value)} />
 
               {/* PART 1: Contact Info */}
               <motion.div

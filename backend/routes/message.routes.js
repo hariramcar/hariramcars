@@ -1,17 +1,17 @@
 import express from 'express';
 import Message from '../models/Message.js';
 import { protect, adminOnly } from '../middleware/authMiddleware.js';
-import { validateMessage } from '../middleware/validate.js';
+import { validateMessage, antiSpam } from '../middleware/validate.js';
 
 const router = express.Router();
 
 // ── POST /api/messages — Public form submission ──
-router.post('/', validateMessage, async (req, res) => {
+router.post('/', antiSpam, validateMessage, async (req, res) => {
   try {
     const message = await Message.create(req.body);
     res.status(201).json({ message: 'Message sent successfully!' });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    console.error(error); res.status(500).json({ error: 'Something went wrong. Please try again later.' });
   }
 });
 
@@ -29,7 +29,7 @@ router.get('/', protect, adminOnly, async (req, res) => {
 
     res.json({ messages, total, unreadCount, page: Number(page), totalPages: Math.ceil(total / Number(limit)) });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    console.error(error); res.status(500).json({ error: 'Something went wrong. Please try again later.' });
   }
 });
 
@@ -42,7 +42,7 @@ router.put('/:id/read', protect, adminOnly, async (req, res) => {
     await message.save();
     res.json(message);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    console.error(error); res.status(500).json({ error: 'Something went wrong. Please try again later.' });
   }
 });
 
@@ -52,7 +52,7 @@ router.delete('/:id', protect, adminOnly, async (req, res) => {
     await Message.findByIdAndDelete(req.params.id);
     res.json({ message: 'Message deleted' });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    console.error(error); res.status(500).json({ error: 'Something went wrong. Please try again later.' });
   }
 });
 

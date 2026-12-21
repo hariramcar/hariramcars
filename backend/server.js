@@ -131,7 +131,6 @@ app.use(
         defaultSrc: ["'self'"],
         scriptSrc: [
           "'self'",
-          "'unsafe-inline'",
           'https://www.googletagmanager.com',
           'https://www.google-analytics.com',
         ],
@@ -202,7 +201,7 @@ if (process.env.NODE_ENV === 'production') {
 
   const authLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    max: 10,
+    max: 5,
     standardHeaders: true,
     legacyHeaders: false,
     message: { error: 'Too many login attempts. Try again in 15 minutes.' },
@@ -211,7 +210,8 @@ if (process.env.NODE_ENV === 'production') {
 
   const formLimiter = rateLimit({
     windowMs: 60 * 60 * 1000,
-    max: 20,
+    max: 10,
+    skip: (req) => req.method !== 'POST',
     standardHeaders: true,
     legacyHeaders: false,
     message: { error: 'Too many submissions. Try again in an hour.' },
@@ -219,7 +219,8 @@ if (process.env.NODE_ENV === 'production') {
 
   const uploadLimiter = rateLimit({
     windowMs: 60 * 60 * 1000,
-    max: 20,
+    max: 10,
+    skip: (req) => req.method !== 'POST',
     message: { error: 'Upload limit reached. Try again later.' },
   });
 
@@ -249,8 +250,9 @@ app.use('/api/notifications', subscriptionRoutes);
 setInterval(dailyPushCheck,30*60*1000); setTimeout(dailyPushCheck,60000);
 
 // ── 404 Handler ──
-app.use((req, res) => {
-  res.status(404).json({ error: 'Route not found', path: req.url, originalUrl: req.originalUrl, headers: req.headers });
+app.use((_req, res) => {
+  // Generic only: never echo path/headers back to the caller.
+  res.status(404).json({ error: 'Not found' });
 });
 
 // ── Global Error Handler ──

@@ -2,6 +2,11 @@ import express from 'express';
 import User from '../models/User.js';
 import { protect, adminOnly, generateToken, blacklistToken } from '../middleware/authMiddleware.js';
 import { validateLogin } from '../middleware/validate.js';
+import bcrypt from 'bcryptjs';
+
+// Precomputed bcrypt hash of a random throwaway value, used only to keep
+// login timing similar whether or not the email exists (no enumeration).
+const DUMMY_HASH = '$2a$12$C6UzMDM.H6dfI/f/IKcEeO7ZBkJqJqJqJqJqJqJqJqJqJqJqJqJqK';
 
 const router = express.Router();
 
@@ -16,8 +21,11 @@ router.post('/login', validateLogin, async (req, res) => {
       return res.status(400).json({ error: 'Email and password are required' });
     }
 
-    const user = await User.findOne({ email }).select('+password');
-    if (!user || !(await user.comparePassword(password))) {
+    const user = await User.findOne({ email: String(email).toLowerCase().trim() }).select('+password');
+    const passwordOk = user
+      ? await user.comparePassword(password)
+      : await bcrypt.compare(password, DUMMY_HASH).catch(() => false);
+    if (!user || !passwordOk) {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
 
@@ -42,7 +50,7 @@ router.post('/login', validateLogin, async (req, res) => {
       },
     });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    console.error(error); res.status(500).json({ error: 'Something went wrong. Please try again later.' });
   }
 });
 
@@ -67,7 +75,7 @@ router.post('/register', protect, adminOnly, async (req, res) => {
       },
     });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    console.error(error); res.status(500).json({ error: 'Something went wrong. Please try again later.' });
   }
 });
 
@@ -119,7 +127,7 @@ router.put('/change-password', protect, async (req, res) => {
 
     res.json({ message: 'Password changed successfully' });
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    console.error(error); res.status(500).json({ error: 'Something went wrong. Please try again later.' });
   }
 });
 
