@@ -129,7 +129,7 @@ export const metadata = {
     },
   },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '',
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || 'Cjs1bNfHSeYl-MmwTJbUACisqio-MjoUm37RmE0GTqI',
   },
   alternates: {
     canonical: 'https://www.hariramcars.com/',
