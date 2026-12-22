@@ -139,6 +139,34 @@ export default function HeroSection({ initialLatestCar = null }) {
               </button>
             </motion.form>
 
+            {/* View Catalogue */}
+            <motion.div
+              variants={fadeUp}
+              initial="hidden"
+              animate="visible"
+              custom={5}
+              className="mt-5 bg-white/[0.06] backdrop-blur-md border border-white/10 rounded-3xl p-4 sm:p-5 shadow-xl"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <p className="text-[11px] font-bold tracking-[0.22em] text-purple-300 uppercase">All Cars Live</p>
+                  <h2 className="font-['Outfit'] font-bold text-lg sm:text-2xl mt-1">Your next car is one tap away</h2>
+                </div>
+                <Link
+                  href="/catalog"
+                  className="shrink-0 inline-flex items-center gap-1 bg-gradient-to-r from-purple-600 to-violet-600 hover:from-purple-500 hover:to-violet-500 text-white text-sm sm:text-base font-bold px-5 sm:px-7 py-3 rounded-full transition-all active:scale-95 shadow-lg shadow-purple-950/30"
+                >
+                  View All Cars <IconChevronRight size={18} />
+                </Link>
+              </div>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Link href="/catalog?maxPrice=500000" className="rounded-full border border-white/15 bg-white/[0.04] hover:bg-purple-600/30 px-4 py-2 text-sm font-semibold text-gray-100 transition-colors">₹ Under 5 Lakh</Link>
+                <Link href="/catalog?minPrice=500000&maxPrice=1000000" className="rounded-full border border-white/15 bg-white/[0.04] hover:bg-purple-600/30 px-4 py-2 text-sm font-semibold text-gray-100 transition-colors">₹ 5–10 Lakh</Link>
+                <Link href="/catalog?minPrice=1000000" className="rounded-full border border-white/15 bg-white/[0.04] hover:bg-purple-600/30 px-4 py-2 text-sm font-semibold text-gray-100 transition-colors">₹ 10 Lakh +</Link>
+                <Link href="/catalog?transmission=Automatic" className="rounded-full border border-white/15 bg-white/[0.04] hover:bg-purple-600/30 px-4 py-2 text-sm font-semibold text-gray-100 transition-colors">Automatic</Link>
+              </div>
+            </motion.div>
+
             {/* Just Arrived */}
             {latestCar && (
               <motion.div variants={fadeUp} initial="hidden" animate="visible" custom={5} className="mt-9">
