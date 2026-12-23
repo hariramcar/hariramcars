@@ -141,6 +141,12 @@ export default async function CarDetailPageServer({ params }) {
       price: car.price,
       itemCondition: 'https://schema.org/UsedCondition',
       availability: car.status === 'available' ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+      availableDeliveryMethod: 'https://schema.org/OnSitePickup',
+      hasMerchantReturnPolicy: {
+        '@type': 'MerchantReturnPolicy',
+        applicableCountry: 'IN',
+        returnPolicyCategory: 'https://schema.org/MerchantReturnNotPermitted',
+      },
       seller: {
         '@type': 'AutoDealer',
         name: 'Hariram Motors',

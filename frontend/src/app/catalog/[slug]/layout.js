@@ -55,6 +55,12 @@ export default async function CarDetailLayout({ children, params }) {
                   ? "https://schema.org/NewCondition" 
                   : "https://schema.org/UsedCondition",
                 "url": `https://www.hariramcars.com/catalog/${slug}`,
+                "availableDeliveryMethod": "https://schema.org/OnSitePickup",
+                "hasMerchantReturnPolicy": {
+                  "@type": "MerchantReturnPolicy",
+                  "applicableCountry": "IN",
+                  "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"
+                },
                 "seller": {
                   "@type": "AutoDealer",
                   "name": "Hariram Motors"
