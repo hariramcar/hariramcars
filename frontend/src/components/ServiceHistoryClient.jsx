@@ -82,7 +82,11 @@ export default function ServiceHistoryClient({ initialPrice = 349 }) {
           name: 'Hariram Motors',
           description: `Vehicle Service History Report — ${form.regNumber.toUpperCase()}`,
           order_id: data.razorpay.orderId,
-          prefill: { name: form.name.trim(), contact: form.mobile.replace(/\D/g, ''), email: form.email.trim() },
+          prefill: {
+            name: form.name.trim(),
+            contact: form.mobile.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '').replace(/^0(?=\d{10}$)/, ''),
+            ...(form.email.trim() ? { email: form.email.trim() } : {}),
+          },
           theme: { color: '#7c3aed' },
           handler: async (resp) => {
             try {
@@ -101,7 +105,10 @@ export default function ServiceHistoryClient({ initialPrice = 349 }) {
           },
           modal: { ondismiss: () => { setSubmitting(false); toast('Payment cancelled. Your order ID is ' + data.orderId); } },
         });
-        rzp.on('payment.failed', () => { setSubmitting(false); toast.error('Payment failed. Please try again or WhatsApp us.'); });
+        rzp.on('payment.failed', (resp) => {
+          setSubmitting(false);
+          toast.error(resp?.error?.description || 'Payment failed. Please try again or WhatsApp us with order ID ' + data.orderId);
+        });
         rzp.open();
       } else {
         setResult({ type: 'whatsapp', orderId: data.orderId, whatsappUrl: data.whatsappUrl });
