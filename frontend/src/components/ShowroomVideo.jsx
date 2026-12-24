@@ -82,9 +82,9 @@ export default function ShowroomVideo() {
 
           <motion.div
             ref={containerRef}
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 1, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '0px' }}
+            viewport={{ once: true, amount: 0.05 }}
             transition={{ duration: 0.6, ease: 'easeOut' }}
             className="relative overflow-hidden select-none rounded-2xl sm:rounded-3xl shadow-2xl shadow-purple-950/20 dark:shadow-black/70 border border-gray-200/80 dark:border-white/15 bg-black w-full aspect-video"
           >

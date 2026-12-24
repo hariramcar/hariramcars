@@ -309,7 +309,7 @@ export default function CarDetailPageClient({ initialCar, initialSimilarCars }) 
             <div className="flex flex-col gap-4">
               {/* Main Image */}
               <motion.div
-                initial={{ scale: 0.9, opacity: 0 }}
+                initial={{ scale: 0.98, opacity: 1 }}
                 animate={{ scale: 1, opacity: 1 }}
                 transition={{ duration: 0.5, ease: 'easeOut' }}
                 onClick={() => setIsLightboxOpen(true)}
@@ -323,17 +323,21 @@ export default function CarDetailPageClient({ initialCar, initialSimilarCars }) 
                       if (!isAdjacent && idx !== activeImageIdx) return null;
 
                       return (
-                        <Image
-                          loader={imagekitLoader}
-                          key={idx}
-                          src={getOptimizedImage(extractImageUrl(img), 1200, 75)}
-                          alt={`${title} ${idx + 1}`}
-                          fill
-                          placeholder="blur"
-                          blurDataURL={generateBlurPlaceholder()}
-                          className={`object-contain transition-all duration-500 ${idx === activeImageIdx ? 'opacity-100 z-10 group-hover:scale-105' : 'opacity-0 z-0 pointer-events-none'}`}
-                          priority={idx === 0 && activeImageIdx === 0}
-                        />
+                        <div key={idx} className={`absolute inset-0 transition-opacity duration-500 ${idx === activeImageIdx ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}`}>
+                          {/* Blurred fill so portrait photos have no black letterbox bars; foreground stays uncropped */}
+                          <Image loader={imagekitLoader} src={getOptimizedImage(extractImageUrl(img), 600, 60)} alt="" aria-hidden="true" fill sizes="(max-width: 1024px) 100vw, 60vw" className="object-cover scale-110 blur-2xl opacity-70" />
+                          <Image
+                            loader={imagekitLoader}
+                            src={getOptimizedImage(extractImageUrl(img), 1200, 75)}
+                            alt={`${title} ${idx + 1}`}
+                            fill
+                            sizes="(max-width: 1024px) 100vw, 60vw"
+                            placeholder="blur"
+                            blurDataURL={generateBlurPlaceholder()}
+                            className="object-contain"
+                            priority={idx === 0 && activeImageIdx === 0}
+                          />
+                        </div>
                       );
                     })}
                     <button
@@ -422,7 +426,7 @@ export default function CarDetailPageClient({ initialCar, initialSimilarCars }) 
                         alt={`${title} ${idx + 1}`}
                         fill
                         sizes="128px"
-                        loading="lazy"
+                        loading={idx < 4 ? "eager" : "lazy"}
                         placeholder="blur"
                         blurDataURL={generateBlurPlaceholder()}
                         className="object-cover"

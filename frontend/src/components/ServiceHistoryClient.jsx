@@ -195,7 +195,7 @@ export default function ServiceHistoryClient({ initialPrice = 349 }) {
           <input className={inputClass} placeholder="Mobile / WhatsApp number *" inputMode="tel" value={form.mobile}
             onChange={(e) => setForm({ ...form, mobile: e.target.value })} required autoComplete="tel" />
           <input className={`${inputClass} sm:col-span-2 font-bold tracking-widest uppercase`}
-            placeholder="Vehicle registration number *  e.g. GJ05AB1234" value={form.regNumber}
+            placeholder="Registration No. * e.g. GJ05AB1234" value={form.regNumber}
             onChange={(e) => setForm({ ...form, regNumber: e.target.value.toUpperCase() })} required />
           <input className={`${inputClass} sm:col-span-2`} type="email" placeholder="Email (optional)"
             value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} autoComplete="email" />

@@ -619,8 +619,8 @@ function CatalogContent({ initialCars = [], initialTotal = 0, initialSearchParam
         <div className="hidden md:block absolute top-[60%] -right-[30%] w-[160%] h-[300px] bg-gradient-to-r from-transparent via-white/60 to-transparent -rotate-[15deg] transform-gpu opacity-70"></div>
 
         {/* Majestic Glow Orbs - Optimized with radial gradients instead of expensive blurs */}
-        <div className="absolute top-[5%] right-[10%] w-[600px] h-[600px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(233,213,255,0.4) 0%, transparent 70%)' }}></div>
-        <div className="absolute bottom-[20%] left-[10%] w-[800px] h-[800px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(252,231,243,0.5) 0%, transparent 70%)' }}></div>
+        <div className="hidden md:block absolute top-[5%] right-[10%] w-[600px] h-[600px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(233,213,255,0.4) 0%, transparent 70%)' }}></div>
+        <div className="hidden md:block absolute bottom-[20%] left-[10%] w-[800px] h-[800px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(252,231,243,0.5) 0%, transparent 70%)' }}></div>
       </div>
 
       {/* Dark Mode: Massive Unified Verified Background */}
@@ -633,8 +633,8 @@ function CatalogContent({ initialCars = [], initialTotal = 0, initialSearchParam
         <div className="hidden md:block absolute top-[60%] -right-[30%] w-[160%] h-[300px] bg-gradient-to-r from-transparent via-blue-900/10 to-transparent -rotate-[15deg] transform-gpu z-0"></div>
 
         {/* Majestic Glow Orbs - Optimized */}
-        <div className="absolute top-[5%] right-[10%] w-[600px] h-[600px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(147,51,234,0.15) 0%, transparent 70%)' }}></div>
-        <div className="absolute bottom-[20%] left-[10%] w-[800px] h-[800px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%)' }}></div>
+        <div className="hidden md:block absolute top-[5%] right-[10%] w-[600px] h-[600px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(147,51,234,0.15) 0%, transparent 70%)' }}></div>
+        <div className="hidden md:block absolute bottom-[20%] left-[10%] w-[800px] h-[800px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.15) 0%, transparent 70%)' }}></div>
       </div>
 
       <main className="flex-grow w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 md:pt-12 pb-16 flex flex-col md:flex-row gap-8 relative z-10">
@@ -725,7 +725,7 @@ function CatalogContent({ initialCars = [], initialTotal = 0, initialSearchParam
             <div className="w-full flex items-center justify-between lg:w-auto lg:block">
               <div>
                 <h1 className="text-3xl md:text-4xl font-bold text-black dark:text-white leading-tight transition-colors" style={{ fontFamily: 'var(--font-outfit)' }}>Verified Inventory</h1>
-                <p className="text-purple-400 mt-2 font-medium">
+                <p className="text-purple-700 dark:text-purple-300 mt-2 font-semibold">
                   Showing {cars.length > 0 ? Math.min(cars.length, total) : 0} of {total} available vehicles
                 </p>
               </div>
@@ -738,7 +738,7 @@ function CatalogContent({ initialCars = [], initialTotal = 0, initialSearchParam
                 <input
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-[14px] md:py-2.5 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl text-black dark:text-white placeholder-gray-400 dark:placeholder-gray-500 text-base md:text-sm focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none transition-colors shadow-sm dark:shadow-none"
+                  className="w-full pl-10 pr-4 py-[14px] md:py-2.5 bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 rounded-xl text-black dark:text-white placeholder-gray-600 dark:placeholder-gray-300 text-base md:text-sm focus:border-purple-500 focus:ring-1 focus:ring-purple-500 outline-none transition-colors shadow-sm dark:shadow-none"
                   placeholder="Search models..."
                   type="text"
                 />
@@ -746,7 +746,7 @@ function CatalogContent({ initialCars = [], initialTotal = 0, initialSearchParam
 
               {/* Sort Dropdown */}
               <div className="flex items-center space-x-3 w-full sm:w-auto">
-                <span className="text-gray-400 text-sm whitespace-nowrap">Sort by:</span>
+                <span className="text-gray-700 dark:text-gray-200 text-sm font-medium whitespace-nowrap">Sort by:</span>
                 <div className="relative w-full sm:w-48">
                   <select
                     value={sortParam}

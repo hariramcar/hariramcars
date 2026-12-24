@@ -538,7 +538,7 @@ export default function SellYourCarPage() {
               </motion.div>
 
               {/* SUBMIT BUTTON */}
-              <div className="fixed bottom-0 left-0 right-0 p-4 bg-white dark:bg-[#0a0a12] border-t border-gray-200 dark:border-white/10 md:relative md:bg-transparent md:border-0 md:p-0 md:mt-4 z-50 transition-colors duration-500">
+              <div className="relative mt-4 z-10 transition-colors duration-500">
                 <Turnstile onToken={setTurnstileToken} />
 <button
                   type="submit"

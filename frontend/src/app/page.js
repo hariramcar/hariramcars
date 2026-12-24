@@ -62,12 +62,12 @@ export default async function HomePage() { const latestCar = await getLatestCar(
 
         {/* <DealershipServices /> */}
 
-        <section className="pt-4 md:pt-6 pb-10 md:pb-14 lg:pb-20 relative z-10 transition-colors duration-500 dark:bg-transparent">
+        <section className="pt-10 md:pt-12 pb-10 md:pb-14 lg:pb-20 relative z-10 transition-colors duration-500 dark:bg-transparent">
           <div className="container max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
             <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 md:mb-12 gap-4">
               <div>
                 <p className="text-purple-600 dark:text-purple-400 text-xs font-bold tracking-widest uppercase mb-3 transition-colors">OUR INVENTORY</p>
-                <h2 className="text-3xl md:text-[40px] text-black dark:text-white font-bold leading-tight transition-colors" style={{ fontFamily: 'var(--font-outfit)' }}>
+                <h2 className="text-3xl md:text-[40px] text-black dark:text-white font-bold leading-[1.2] pb-1 transition-colors" style={{ fontFamily: 'var(--font-outfit)' }}>
                   Featured Cars
                 </h2>
                 <p className="text-gray-600 dark:text-gray-400 mt-2 transition-colors">Handpicked vehicles at unbeatable prices</p>
