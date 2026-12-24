@@ -41,6 +41,7 @@ import analyticsRoutes from './routes/analytics.routes.js';
 import subscriptionRoutes, { dailyPushCheck } from './routes/subscription.routes.js';
 import serviceHistoryRoutes from './routes/serviceHistory.routes.js';
 import adminRoutes from './routes/admin.routes.js';
+import widgetRoutes from './routes/widget.routes.js';
 
 // ── Initialize Express ──
 const app = express();
@@ -69,7 +70,7 @@ app.use(
     },
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'X-CSRF-Token', 'X-Original-Path'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'X-CSRF-Token', 'X-Original-Path', 'x-widget-key'],
     exposedHeaders: ['X-Total-Count'],
     maxAge: 86400,
   })
@@ -259,6 +260,7 @@ app.use('/api/analytics', analyticsRoutes);
 app.use('/api/notifications', subscriptionRoutes);
 app.use('/api/service-history', serviceHistoryRoutes);
 app.use('/api/admin-tools', adminRoutes);
+app.use('/api/widget', widgetRoutes);
 setInterval(dailyPushCheck,30*60*1000); setTimeout(dailyPushCheck,60000);
 
 // ── 404 Handler ──
