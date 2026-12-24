@@ -65,7 +65,8 @@ async function buildCarPdf(car) {
   const W = 595.28; // A4
   const H = 841.89;
   const M = 40; // margin
-  const title = `${car.year} ${car.make} ${car.model}`;
+  const displayYear = car.registerYear || car.year || car.manufacturingYear;
+  const title = `${displayYear} ${car.make} ${car.model}`;
   doc.setTitle(`${title} — Hariram Motors`);
   doc.setAuthor('Hariram Motors');
 
@@ -166,7 +167,7 @@ async function buildCarPdf(car) {
     ['REGISTRATION', car.registration || '-'],
     ['INSURANCE', car.insurance || '-'],
     ['BODY TYPE', car.bodyType || '-'],
-    ['YEAR', String(car.manufacturingYear || car.year || '-')],
+    ['YEAR', String(displayYear || '-')],
   ];
   const miniY = cardY - 66;
   const miniW = (W - 2 * M) / 3;
@@ -303,7 +304,7 @@ async function handleGet(params) {
   const car = await carRes.json();
 
   const pdfBytes = await buildCarPdf(car);
-  const filename = `Hariram-Motors-${car.year}-${car.make}-${car.model}.pdf`.replace(/\s+/g, '-');
+  const filename = `Hariram-Motors-${displayYear}-${car.make}-${car.model}.pdf`.replace(/\s+/g, '-');
   return new Response(pdfBytes, {
     headers: {
       'Content-Type': 'application/pdf',

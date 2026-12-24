@@ -23,7 +23,7 @@ const normReg = (r) => String(r || '').replace(/[^A-Z0-9]/gi, '').toUpperCase();
 async function duplicateReg(reg, excludeId) {
   const n = normReg(reg);
   if (n.length < 8) return null;
-  const cars = await Car.find({ status: { $ne: 'sold' }, ...(excludeId ? { _id: { $ne: excludeId } } : {}) }).select('registration make model year').lean();
+  const cars = await Car.find({ status: { $ne: 'sold' }, ...(excludeId ? { _id: { $ne: excludeId } } : {}) }).select('registration make model year registerYear').lean();
   return cars.find(c => normReg(c.registration) === n) || null;
 }
 // Trigger nodemon restart
@@ -45,6 +45,11 @@ router.get('/', cache(5), async (req, res) => {
         { make: { $regex: search, $options: 'i' } },
         { model: { $regex: search, $options: 'i' } },
       ];
+      // Registration year is the displayed year: searching e.g. "2019" must match it
+      if (/^\d{4}$/.test(String(search).trim())) {
+        filter.$or.push({ registerYear: Number(search) });
+        filter.$or.push({ registerYear: { $exists: false }, year: Number(search) });
+      }
     }
     if (make) {
       const makes = make.split(',');
@@ -64,9 +69,12 @@ router.get('/', cache(5), async (req, res) => {
       if (maxPrice) filter.price.$lte = Number(maxPrice);
     }
     if (minYear || maxYear) {
-      filter.year = {};
-      if (minYear) filter.year.$gte = Number(minYear);
-      if (maxYear) filter.year.$lte = Number(maxYear);
+      // Filter on displayed year: registration year first, manufacturing fallback
+      const effYear = { $ifNull: ['$registerYear', '$year'] };
+      const conds = [];
+      if (minYear) conds.push({ $gte: [effYear, Number(minYear)] });
+      if (maxYear) conds.push({ $lte: [effYear, Number(maxYear)] });
+      filter.$expr = conds.length === 1 ? conds[0] : { $and: conds };
     }
 
     let baseSort = { createdAt: -1 };
@@ -91,15 +99,24 @@ router.get('/', cache(5), async (req, res) => {
     const sortOption = { ...baseSort, _id: -1 };
 
     const skip = (Number(page) - 1) * Number(limit);
+    const isYearSort = ['year_desc', '-year', 'year_asc', 'year'].includes(sort);
 
-    const query = Car.find(filter).sort(sortOption).skip(skip).limit(Number(limit));
+    const query = Car.find(filter).sort(sortOption);
+    if (!isYearSort) query.skip(skip).limit(Number(limit));
     if (req.query.fields === 'card') {
       query.select('title slug make model variant year registerYear manufacturingYear price kms fuelType transmission bodyType color owners ownership registration registrationState images mainPhotoIndex badges features status isFeatured createdAt');
     }
-    const [cars, total] = await Promise.all([
+    let [cars, total] = await Promise.all([
       query.lean(),
       Car.countDocuments(filter),
     ]);
+    if (isYearSort) {
+      // Sort by displayed (registration) year, manufacturing fallback
+      const dir = (sort === 'year_asc' || sort === 'year') ? 1 : -1;
+      const eff = (c) => c.registerYear || c.year || 0;
+      cars.sort((a, b) => dir * (eff(a) - eff(b)) || String(b._id).localeCompare(String(a._id)));
+      cars = cars.slice(skip, skip + Number(limit));
+    }
 
     res.json({
       cars,
@@ -183,7 +200,7 @@ router.post('/', protect, adminOnly, upload.array('images', 25), validateCar, as
   try {
     const carData = { ...req.body };
     const dup = await duplicateReg(carData.registration);
-    if (dup) return res.status(409).json({ error: `Duplicate registration ${carData.registration} — already listed as ${dup.year || ''} ${dup.make} ${dup.model}`.trim() });
+    if (dup) return res.status(409).json({ error: `Duplicate registration ${carData.registration} — already listed as ${dup.registerYear || dup.year || ''} ${dup.make} ${dup.model}`.trim() });
 
     const isNowFeatured = carData.isFeatured === 'true' || carData.isFeatured === true;
     if (isNowFeatured) {
@@ -214,10 +231,10 @@ router.post('/', protect, adminOnly, upload.array('images', 25), validateCar, as
 
     if(carData.price)carData.priceHistory=[{price:Number(carData.price)}];
     const car = await Car.create(carData);
-    await logActivity(req,'car_created','Car',car._id,{label:`${car.year} ${car.make} ${car.model}`,price:car.price});
+    await logActivity(req,'car_created','Car',car._id,{label:`${car.registerYear || car.year} ${car.make} ${car.model}`,price:car.price});
 
     // Generate slug with ID
-    car.slug = `${car.year}-${car.make}-${car.model}`.toLowerCase().replace(/[^a-z0-9]+/g, '-') + `-${car._id.toString().slice(-6)}`;
+    car.slug = `${car.registerYear || car.year}-${car.make}-${car.model}`.toLowerCase().replace(/[^a-z0-9]+/g, '-') + `-${car._id.toString().slice(-6)}`;
     await car.save();
 
     clearCache('/api/cars');
@@ -272,7 +289,7 @@ router.put('/:id', protect, adminOnly, upload.array('images', 25), async (req, r
     if (!car) return res.status(404).json({ error: 'Car not found' });
 
     const updateData = { ...req.body };
-    if (updateData.registration !== undefined) { const dup = await duplicateReg(updateData.registration, car._id); if (dup) return res.status(409).json({ error: `Duplicate registration ${updateData.registration} — already listed as ${dup.year || ''} ${dup.make} ${dup.model}`.trim() }); }
+    if (updateData.registration !== undefined) { const dup = await duplicateReg(updateData.registration, car._id); if (dup) return res.status(409).json({ error: `Duplicate registration ${updateData.registration} — already listed as ${dup.registerYear || dup.year || ''} ${dup.make} ${dup.model}`.trim() }); }
 
     const isNowFeatured = updateData.isFeatured === 'true' || updateData.isFeatured === true;
     if (isNowFeatured && !car.isFeatured) {
@@ -320,7 +337,7 @@ router.put('/:id', protect, adminOnly, upload.array('images', 25), async (req, r
     Object.assign(car, updateData);
     if(updateData.price!==undefined&&Number(updateData.price)!==oldPrice){car.priceHistory=[...(car.priceHistory||[]),{price:Number(updateData.price),at:new Date()}];}
     await car.save();
-    await logActivity(req,updateData.price!==undefined&&Number(updateData.price)!==oldPrice?'car_price_changed':'car_updated','Car',car._id,{label:`${car.year} ${car.make} ${car.model}`,oldPrice,newPrice:car.price,status:car.status});
+    await logActivity(req,updateData.price!==undefined&&Number(updateData.price)!==oldPrice?'car_price_changed':'car_updated','Car',car._id,{label:`${car.registerYear || car.year} ${car.make} ${car.model}`,oldPrice,newPrice:car.price,status:car.status});
 
     clearCache('/api/cars');
 
@@ -345,7 +362,7 @@ router.delete('/:id', protect, adminOnly, async (req, res) => {
       }
     }
 
-    await logActivity(req,'car_deleted','Car',car._id,{label:`${car.year} ${car.make} ${car.model}`,price:car.price});
+    await logActivity(req,'car_deleted','Car',car._id,{label:`${car.registerYear || car.year} ${car.make} ${car.model}`,price:car.price});
     await Car.findByIdAndDelete(req.params.id);
     clearCache('/api/cars');
     res.json({ message: 'Car deleted successfully' });

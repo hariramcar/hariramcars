@@ -125,7 +125,7 @@ export default function CarCard({ car, index = 0, priority = false }) {
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `Hariram-Motors-${car.year}-${car.make}-${car.model}.pdf`.replace(/\s+/g, '-');
+      link.download = `Hariram-Motors-${displayYear}-${car.make}-${car.model}.pdf`.replace(/\s+/g, '-');
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

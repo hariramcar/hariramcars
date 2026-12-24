@@ -167,7 +167,7 @@ export default function CarDetailPageClient({ initialCar, initialSimilarCars }) 
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `Hariram-Motors-${car.year}-${car.make}-${car.model}.pdf`.replace(/\s+/g, '-');
+      link.download = `Hariram-Motors-${car.registerYear || car.year}-${car.make}-${car.model}.pdf`.replace(/\s+/g, '-');
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -541,8 +541,8 @@ export default function CarDetailPageClient({ initialCar, initialSimilarCars }) 
                       <IconCalendarMonth size={18} />
                     </div>
                     <div>
-                      <p className="text-[10px] text-gray-500 dark:text-gray-400 font-medium mb-0.5 uppercase tracking-wider">Mfg. Year</p>
-                      <p className="text-sm text-gray-900 dark:text-white font-semibold">{car.year || 'N/A'}</p>
+                      <p className="text-[10px] text-gray-500 dark:text-gray-400 font-medium mb-0.5 uppercase tracking-wider">{car.registerYear ? 'Reg. Year' : 'Year'}</p>
+                      <p className="text-sm text-gray-900 dark:text-white font-semibold">{displayYear || 'N/A'}</p>
                     </div>
                   </div>
 
@@ -650,9 +650,9 @@ export default function CarDetailPageClient({ initialCar, initialSimilarCars }) 
             <div className="max-w-3xl mx-auto">
               <LeadForm
                 type="Test Drive"
-                title={`Book a Test Drive — ${car.year} ${car.make} ${car.model}`}
+                title={`Book a Test Drive — ${displayYear} ${car.make} ${car.model}`}
                 subtitle="Choose your preferred date and time. We will call to confirm your slot."
-                context={`Car: ${car.year} ${car.make} ${car.model} ${car.variant || ''} — ₹${Number(car.price || 0).toLocaleString('en-IN')} — https://www.hariramcars.com/catalog/${car.slug}`}
+                context={`Car: ${displayYear} ${car.make} ${car.model} ${car.variant || ''} — ₹${Number(car.price || 0).toLocaleString('en-IN')} — https://www.hariramcars.com/catalog/${car.slug}`}
                 fields={[
                   { name: 'date', label: 'Preferred date', type: 'date' },
                   { name: 'time', label: 'Preferred time', options: ['10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '3:00 PM', '4:00 PM', '5:00 PM', '6:00 PM', '7:00 PM'] },

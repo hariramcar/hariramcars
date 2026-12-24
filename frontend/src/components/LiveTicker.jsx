@@ -24,7 +24,7 @@ export default function LiveTicker() {
 
   if (!latestCar) return null;
 
-  const carYear = latestCar.year || latestCar.registerYear;
+  const carYear = latestCar.registerYear || latestCar.year;
 
   return (
     <>

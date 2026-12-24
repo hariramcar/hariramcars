@@ -38,7 +38,7 @@ router.get('/business', protect, adminOnly, async (req,res)=>{
     const [traffic,events,cars,messages,sell,orders]=await Promise.all([
       Analytics.find({date:{$gte:istDay(-29)}}).lean(),
       Event.find({createdAt:{$gte:d30}}).lean(),
-      Car.find({status:{$in:['available','Available']}}).select('title make model variant year price slug createdAt fuelType transmission').lean(),
+      Car.find({status:{$in:['available','Available']}}).select('title make model variant year registerYear price slug createdAt fuelType transmission').lean(),
       Message.find({createdAt:{$gte:d30}}).select('message isRead createdAt').lean(),
       SellRequest.find({}).select('status createdAt').lean(),
       ServiceHistoryOrder.find({}).select('amount paymentStatus fulfilmentStatus createdAt').lean(),
@@ -65,14 +65,14 @@ router.get('/business', protect, adminOnly, async (req,res)=>{
     }
     const carMap=Object.fromEntries(cars.map(c=>[c.slug,c]));
     const daysInStock=c=>Math.max(0,Math.floor((now-new Date(c.createdAt))/864e5));
-    const carRows=Object.values(byCar).map(r=>({...r,enquiries:r.whatsapp+r.calls+r.testDrive,title:carMap[r.slug]?.title||r.slug,price:carMap[r.slug]?.price||null,daysInStock:carMap[r.slug]?daysInStock(carMap[r.slug]):null})).sort((a,b)=>b.views-a.views);
+    const carRows=Object.values(byCar).map(r=>({...r,enquiries:r.whatsapp+r.calls+r.testDrive,title:carMap[r.slug]?`${carMap[r.slug].make} ${carMap[r.slug].model} (${carMap[r.slug].registerYear||carMap[r.slug].year||''})`.trim():r.slug,price:carMap[r.slug]?.price||null,daysInStock:carMap[r.slug]?daysInStock(carMap[r.slug]):null})).sort((a,b)=>b.views-a.views);
     const leadType=m=>{const t=(m.message||'').toLowerCase();return t.includes('[finance]')||t.includes('finance')?'Finance':t.includes('[insurance]')||t.includes('insurance')?'Insurance':t.includes('test drive')?'Test Drive':t.includes('sell')?'Sell':'Buy / Contact';};
     const leadsByType={}; messages.forEach(m=>bump(leadsByType,leadType(m)));
     leadsByType['Sell (form)']=sell.filter(x=>x.createdAt>=d30).length;
     const ageing={'0-29':0,'30-59':0,'60-89':0,'90+':0};
     const bucketDefs=[['fresh',0,29],['watch',30,59],['slow',60,89],['urgent',90,Infinity]];
     const buckets=bucketDefs.map(([key,min,max])=>{const list=cars.filter(c=>{const d=daysInStock(c);return d>=min&&d<=max;})
-      .map(c=>({title:c.title||`${c.year||''} ${c.make} ${c.model} ${c.variant||''}`.trim(),slug:c.slug,price:c.price,daysInStock:daysInStock(c)}))
+      .map(c=>({title:`${c.make} ${c.model} (${c.registerYear||c.year||''})`.trim(),slug:c.slug,price:c.price,daysInStock:daysInStock(c)}))
       .sort((a,b)=>b.daysInStock-a.daysInStock);
       return {key,count:list.length,value:list.reduce((sum,c)=>sum+(c.price||0),0),cars:list};});
     ageing['0-29']=buckets[0].count; ageing['30-59']=buckets[1].count; ageing['60-89']=buckets[2].count; ageing['90+']=buckets[3].count;
@@ -88,7 +88,7 @@ router.get('/business', protect, adminOnly, async (req,res)=>{
       leads:{byType:leadsByType,total30d:messages.length,read:messages.filter(m=>m.isRead).length,unread:messages.filter(m=>!m.isRead).length,
         sellByStatus:Object.fromEntries(['pending','reviewed','contacted','closed'].map(s=>[s,sell.filter(x=>x.status===s).length]))},
       stock:{count:cars.length,value:sum(cars,'price'),avgPrice:cars.length?Math.round(sum(cars,'price')/cars.length):0,ageing,buckets,
-        oldest:cars.map(c=>({title:c.title||`${c.make} ${c.model}`,slug:c.slug,price:c.price,daysInStock:daysInStock(c)})).sort((a,b)=>b.daysInStock-a.daysInStock).slice(0,10)},
+        oldest:cars.map(c=>({title:`${c.make} ${c.model} (${c.registerYear||c.year||''})`.trim(),slug:c.slug,price:c.price,daysInStock:daysInStock(c)})).sort((a,b)=>b.daysInStock-a.daysInStock).slice(0,10)},
       serviceHistory:{orders:orders.length,paid:paid.length,revenue:sum(paid,'amount'),pending:orders.filter(o=>o.paymentStatus==='pending').length,delivered:orders.filter(o=>o.fulfilmentStatus==='delivered').length},
     });
   }catch(e){ console.error('business',e); res.status(500).json({error:'Failed'}); }

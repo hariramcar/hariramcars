@@ -116,9 +116,10 @@ const carSchema = new mongoose.Schema(
 
 // Auto-generate title and slug before saving
 carSchema.pre('save', function (next) {
-  if (this.isModified('make') || this.isModified('model') || this.isModified('year')) {
-    this.title = `${this.make} ${this.model}${this.year ? ` (${this.year})` : ''}`.trim();
-    const base = `${this.year}-${this.make}-${this.model}`.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+  if (this.isModified('make') || this.isModified('model') || this.isModified('year') || this.isModified('registerYear')) {
+    const displayYear = this.registerYear || this.year;
+    this.title = `${this.make} ${this.model}${displayYear ? ` (${displayYear})` : ''}`.trim();
+    const base = `${this.year}-${this.make}-${this.model}` // slug unchanged: existing links must not break.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     this.slug = `${base}-${this._id.toString().slice(-6)}`;
   }
   next();

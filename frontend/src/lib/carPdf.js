@@ -67,7 +67,8 @@ export async function generateCarPdf(car) {
   const W = 595.28; // A4
   const H = 841.89;
   const M = 40; // margin
-  const title = `${car.year} ${car.make} ${car.model}`;
+  const displayYear = car.registerYear || car.year || car.manufacturingYear;
+  const title = `${displayYear} ${car.make} ${car.model}`;
   doc.setTitle(`${title} — Hariram Motors`);
   doc.setAuthor('Hariram Motors');
 
@@ -167,7 +168,7 @@ export async function generateCarPdf(car) {
     ['REGISTRATION', car.registration || '-'],
     ['INSURANCE', car.insurance || '-'],
     ['BODY TYPE', car.bodyType || '-'],
-    ['YEAR', String(car.manufacturingYear || car.year || '-')],
+    ['YEAR', String(displayYear || '-')],
   ];
   const miniY = cardY - 66;
   const miniW = (W - 2 * M) / 3;
@@ -286,7 +287,7 @@ export async function generateCarPdf(car) {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = `Hariram-Motors-${car.year}-${car.make}-${car.model}.pdf`.replace(/\s+/g, '-');
+  link.download = `Hariram-Motors-${displayYear}-${car.make}-${car.model}.pdf`.replace(/\s+/g, '-');
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);

@@ -1,7 +1,7 @@
 import { notFound } from 'next/navigation';
 import CarDetailPageClient from '@/components/CarDetailPageClient';
 import InstagramCarDetail from '@/components/InstagramCarDetail';
-import { extractImageUrl } from '@/lib/utils';
+import { extractImageUrl, getDisplayYear, getCarDisplayTitle } from '@/lib/utils';
 
 
 export async function generateMetadata({ params }) {
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }) {
        return { title: 'Car Not Found' };
     }
 
-    const name = car.title || `${car.year} ${car.make} ${car.model}`;
+    const name = getCarDisplayTitle(car);
     const price = car.price
       ? `₹${(car.price / 100000).toFixed(1)} Lakh`
       : '';
@@ -111,16 +111,16 @@ export default async function CarDetailPageServer({ params }) {
   const jsonLd = {
     '@context': 'https://schema.org',
     '@type': 'Vehicle',
-    name: car.title || `${car.year} ${car.make} ${car.model}`,
+    name: getCarDisplayTitle(car),
     image: (car.images?.[0] ? extractImageUrl(car.images[0]) : null) || 'https://www.hariramcars.com/logo.jpeg',
-    description: car.description || `Buy ${car.year} ${car.make} ${car.model} at Hariram Motors.`,
+    description: car.description || `Buy ${getDisplayYear(car)} ${car.make} ${car.model} at Hariram Motors.`,
     brand: {
       '@type': 'Brand',
       name: car.make,
     },
     model: car.model,
     vehicleConfiguration: car.variant,
-    modelDate: car.year,
+    modelDate: getDisplayYear(car),
     mileageFromOdometer: {
       '@type': 'QuantitativeValue',
       value: car.kms,

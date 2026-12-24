@@ -376,7 +376,7 @@ export default function AdminDashboard() {
                     {/* Info */}
                     <div className="flex-1 min-w-0 flex flex-col justify-center">
                       <h3 className="text-sm font-bold text-white truncate group-hover:text-purple-400 transition-colors">
-                        {car.make} {car.model} {car.year ? `(${car.year})` : ''}
+                        {car.make} {car.model} {(car.registerYear || car.year) ? `(${car.registerYear || car.year})` : ''}
                       </h3>
                       <div className="flex flex-wrap items-center gap-2 mt-1">
                         <span className="text-xs font-bold text-purple-300 bg-purple-500/20 border border-purple-500/30 px-2 py-0.5 rounded-md">

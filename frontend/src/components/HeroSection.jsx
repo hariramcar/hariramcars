@@ -189,7 +189,7 @@ export default function HeroSection({ initialLatestCar = null }) {
                   )}
                   <div className="min-w-0">
                     <h3 className="font-['Outfit'] font-bold text-lg sm:text-2xl truncate">
-                      {latestCar.make} {latestCar.model} {latestCar.year}
+                      {latestCar.make} {latestCar.model} {latestCar.registerYear || latestCar.year}
                     </h3>
                     <p className="mt-1 text-emerald-400 font-bold text-lg sm:text-2xl">{formatPrice(latestCar.price)}</p>
                     <Link

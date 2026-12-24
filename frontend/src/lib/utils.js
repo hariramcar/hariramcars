@@ -21,6 +21,15 @@ export function formatKms(kms) {
   return new Intl.NumberFormat('en-IN').format(kms) + ' km';
 }
 
+// Registration year has priority for display; fall back to manufacturing year
+export function getDisplayYear(car) {
+  return car?.registerYear || car?.year || car?.manufacturingYear || null;
+}
+export function getCarDisplayTitle(car) {
+  const y = getDisplayYear(car);
+  return `${car?.make || ''} ${car?.model || ''}${y ? ` (${y})` : ''}`.trim();
+}
+
 // Generate WhatsApp link
 export function getWhatsAppLink(phone, message = '') {
   let cleanPhone = phone?.replace(/[^0-9]/g, '') || '919876543210';
@@ -33,7 +42,7 @@ export function getWhatsAppLink(phone, message = '') {
 
 // Generate WhatsApp inquiry for a car
 export function getCarInquiryLink(car, phone) {
-  const title = `${car.make} ${car.model}${car.year ? ` (${car.year})` : ''}`.trim();
+  const title = getCarDisplayTitle(car);
   const message = `Hi! I'm interested in the ${title}${car.price ? ` priced at ${formatPrice(car.price)}` : ''}. Please share more details.`;
   return getWhatsAppLink(phone, message);
 }

@@ -171,7 +171,7 @@ export default function AdminInventoryPage() {
                         )}
                       </div>
                       <div>
-                        <p className="font-bold text-sm">{car.make} {car.model}{car.year ? ` (${car.year})` : ''}</p>
+                        <p className="font-bold text-sm">{car.make} {car.model}{(car.registerYear || car.year) ? ` (${car.registerYear || car.year})` : ''}</p>
                         <p className="text-xs text-[var(--color-text-muted)]">{car.kms?.toLocaleString()} km • {car.fuelType}</p>
                         {warnings[car._id]&&<p className="text-[11px] text-amber-400 font-bold">⚠ Missing/duplicate: {[...new Set(warnings[car._id])].join(', ')}</p>}
                         {car.status==='sold'&&<p className="text-[11px] text-gray-400">Removal: OLX {car.removalTasks?.olx||'-'} • Instagram {car.removalTasks?.instagram||'-'}</p>}
@@ -230,7 +230,7 @@ export default function AdminInventoryPage() {
                   )}
                 </div>
                 <div className="flex-1">
-                  <p className="font-bold text-sm leading-tight">{car.make} {car.model}{car.year ? ` (${car.year})` : ''}</p>
+                  <p className="font-bold text-sm leading-tight">{car.make} {car.model}{(car.registerYear || car.year) ? ` (${car.registerYear || car.year})` : ''}</p>
                   <p className="text-xs text-[var(--color-text-muted)] mt-0.5">{car.kms?.toLocaleString()} km • {car.fuelType}</p>
                 </div>
               </div>
@@ -277,7 +277,7 @@ export default function AdminInventoryPage() {
         </div>
       )}
       {soldModal&&(<div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"><div className="bg-[var(--color-bg-dark)] border border-[var(--color-border)] rounded-xl p-6 max-w-sm w-full">
-        <h3 className="text-lg font-bold mb-2">Mark Sold?</h3><p className="text-sm text-[var(--color-text-muted)] mb-6">{soldModal.year} {soldModal.make} {soldModal.model} will be removed from website catalogue. OLX + Instagram removal tasks will be created. You can undo sold later.</p>
+        <h3 className="text-lg font-bold mb-2">Mark Sold?</h3><p className="text-sm text-[var(--color-text-muted)] mb-6">{soldModal.registerYear || soldModal.year} {soldModal.make} {soldModal.model} will be removed from website catalogue. OLX + Instagram removal tasks will be created. You can undo sold later.</p>
         <div className="flex justify-end gap-3"><button onClick={()=>setSoldModal(null)} className="btn-secondary !py-2 !px-4 !text-sm">Cancel</button><button onClick={markSold} className="bg-emerald-600 text-white font-bold py-2 px-4 rounded-lg text-sm">Mark Sold</button></div></div></div>)}
       {/* Delete Confirmation Modal */}
       {deleteModal.isOpen && (

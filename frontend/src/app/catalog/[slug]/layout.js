@@ -1,4 +1,4 @@
-import { extractImageUrl } from '@/lib/utils';
+import { extractImageUrl, getDisplayYear, getCarDisplayTitle } from '@/lib/utils';
 
 export default async function CarDetailLayout({ children, params }) {
   const resolvedParams = await params;
@@ -24,14 +24,14 @@ export default async function CarDetailLayout({ children, params }) {
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Car",
-              "name": car.title || `${car.year} ${car.make} ${car.model}`,
+              "name": getCarDisplayTitle(car),
               "description": car.description,
               "brand": {
                 "@type": "Brand",
                 "name": car.make
               },
               "model": car.model,
-              "modelDate": car.year?.toString(),
+              "modelDate": getDisplayYear(car)?.toString(),
               "mileageFromOdometer": {
                 "@type": "QuantitativeValue",
                 "value": car.kms,

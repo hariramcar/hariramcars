@@ -4,7 +4,7 @@ import Event from '../models/Event.js'; import InsuranceCall from '../models/Ins
 import {protect,adminOnly} from '../middleware/authMiddleware.js'; import {logActivity} from '../utils/activity.js'; import {clearCache} from '../middleware/cache.js';
 const router=express.Router(); router.use(protect,adminOnly);
 const days=d=>Math.floor((Date.now()-new Date(d))/864e5);
-const carLabel=c=>`${c.year||''} ${c.make} ${c.model} ${c.variant||''}`.trim();
+const carLabel=c=>`${c.registerYear||c.year||''} ${c.make} ${c.model} ${c.variant||''}`.trim();
 async function alertsData(){
  const cars=await Car.find({status:{$ne:'sold'}}).lean();
  const ageing={d30:[],d60:[],d90:[]}; const warnings=[];
