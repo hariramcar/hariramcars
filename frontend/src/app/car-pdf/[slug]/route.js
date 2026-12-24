@@ -304,7 +304,7 @@ async function handleGet(params) {
   const car = await carRes.json();
 
   const pdfBytes = await buildCarPdf(car);
-  const filename = `Hariram-Motors-${displayYear}-${car.make}-${car.model}.pdf`.replace(/\s+/g, '-');
+  const filename = `Hariram-Motors-${car.registerYear || car.year || car.manufacturingYear}-${car.make}-${car.model}.pdf`.replace(/\s+/g, '-');
   return new Response(pdfBytes, {
     headers: {
       'Content-Type': 'application/pdf',
