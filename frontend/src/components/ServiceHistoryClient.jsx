@@ -87,7 +87,9 @@ export default function ServiceHistoryClient({ initialPrice = 349 }) {
             contact: form.mobile.replace(/\D/g, '').replace(/^91(?=\d{10}$)/, '').replace(/^0(?=\d{10}$)/, ''),
             ...(form.email.trim() ? { email: form.email.trim() } : {}),
           },
-          theme: { color: '#7c3aed' },
+          // backdrop_color: without it Razorpay's mobile bottom-sheet
+          // shows a blank white area above the sheet on iPhone Safari.
+          theme: { color: '#7c3aed', backdrop_color: '#0a0a12' },
           handler: async (resp) => {
             try {
               await api.post('/service-history/verify-payment', {
