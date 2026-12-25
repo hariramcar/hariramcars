@@ -1,9 +1,11 @@
 const TEAM=['919904572208','919099663133'];
+// Meta rejects template parameters that are empty or contain newlines/tabs/runs of spaces.
+const param=x=>String(x??'').replace(/\s+/g,' ').trim().slice(0,300)||'-';
 export async function sendWhatsAppTemplate(to,template,params=[]){
  const token=process.env.WHATSAPP_ACCESS_TOKEN, phoneId=process.env.WHATSAPP_PHONE_NUMBER_ID;
  if(!token||!phoneId||!template) return {status:'pending_config'};
  try{
-  const r=await fetch(`https://graph.facebook.com/v21.0/${phoneId}/messages`,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({messaging_product:'whatsapp',to,type:'template',template:{name:template,language:{code:'en'},components:params.length?[{type:'body',parameters:params.map(x=>({type:'text',text:String(x).slice(0,300)}))}]:[]}})});
+  const r=await fetch(`https://graph.facebook.com/v21.0/${phoneId}/messages`,{method:'POST',headers:{Authorization:`Bearer ${token}`,'Content-Type':'application/json'},body:JSON.stringify({messaging_product:'whatsapp',to,type:'template',template:{name:template,language:{code:process.env.WHATSAPP_TEMPLATE_LANGUAGE||'en'},components:params.length?[{type:'body',parameters:params.map(x=>({type:'text',text:param(x)}))}]:[]}})});
   const d=await r.json().catch(()=>({}));
   return r.ok?{status:'sent',id:d.messages?.[0]?.id}:{status:'failed',error:d.error?.message||r.status};
  }catch(e){return {status:'failed',error:e.message};}
