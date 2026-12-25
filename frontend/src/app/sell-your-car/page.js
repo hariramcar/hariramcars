@@ -13,7 +13,7 @@ import Image from 'next/image';
 export default function SellYourCarPage() {
   const [form, setForm] = useState({
     ownerName: '', phone: '', email: '', carBrand: '', carModel: '',
-    year: '', kmDriven: '', fuelType: '', expectedPrice: '', notes: '',
+    year: '', kmDriven: '', fuelType: '', expectedPrice: '', notes: '', inspectionType:'home', preferredDate:'', preferredTime:'', area:'', exchangeInterest:'',
   });
   const [photos, setPhotos] = useState([]);
   const [previews, setPreviews] = useState([]);
@@ -150,7 +150,7 @@ export default function SellYourCarPage() {
 
   const resetForm = () => {
     setStatus('idle');
-    setForm({ ownerName: '', phone: '', email: '', carBrand: '', carModel: '', year: '', kmDriven: '', fuelType: '', expectedPrice: '', notes: '' });
+    setForm({ ownerName: '', phone: '', email: '', carBrand: '', carModel: '', year: '', kmDriven: '', fuelType: '', expectedPrice: '', notes: '', inspectionType:'home', preferredDate:'', preferredTime:'', area:'', exchangeInterest:'' });
     setPhotos([]);
     setPreviews([]);
   };
@@ -180,7 +180,7 @@ export default function SellYourCarPage() {
             Request Received Successfully!
           </h2>
           <p className="font-['Inter'] text-lg text-gray-600 dark:text-gray-300 max-w-md mx-auto leading-relaxed mb-10 transition-colors">
-            Thank you for choosing Hariram Motors. Our experts are evaluating your car's details and will contact you within <strong className="text-black dark:text-white transition-colors">24 hours</strong> with the best possible valuation.
+            Thank you for choosing Hariram Motors. Our experts are evaluating your car's details and will contact you soon with valuation range and inspection confirmation. Our team aims to call within 5 minutes in working hours.
           </p>
           <button
             onClick={resetForm}
@@ -457,7 +457,13 @@ export default function SellYourCarPage() {
                   </div>
                 </div>
 
-                <div className="relative">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
+<label className="text-sm font-bold">Free inspection<select name="inspectionType" value={form.inspectionType} onChange={handleChange} className={inputClassName}><option value="home">Home inspection in Surat</option><option value="showroom">Showroom inspection</option></select></label>
+<label className="text-sm font-bold">Area<input name="area" value={form.area} onChange={handleChange} className={inputClassName} placeholder="e.g. Varachha"/></label>
+<label className="text-sm font-bold">Preferred date<input type="date" name="preferredDate" value={form.preferredDate} onChange={handleChange} className={inputClassName}/></label>
+<label className="text-sm font-bold">Preferred time<select name="preferredTime" value={form.preferredTime} onChange={handleChange} className={inputClassName}><option value="">Any time</option><option>10 AM - 12 PM</option><option>12 - 3 PM</option><option>3 - 6 PM</option><option>6 - 8 PM</option></select></label>
+<label className="flex gap-2 items-center text-sm font-bold"><input type="checkbox" checked={form.exchangeInterest==='true'} onChange={e=>setForm({...form,exchangeInterest:e.target.checked?'true':''})}/> I want exchange offer against another car</label>
+</div><div className="relative mt-6">
                   <label htmlFor="expectedPrice" className="block text-xs text-gray-600 dark:text-gray-400 uppercase tracking-widest mb-2 font-bold pl-1 transition-colors">Expected Price (₹)</label>
                   <IconCurrencyRupee className="absolute left-4 top-[31px] text-gray-500 z-10" size={16} />
                   <input id="expectedPrice" type="number" name="expectedPrice" value={form.expectedPrice} onChange={handleChange} className={inputClassName} placeholder="e.g. 550000" />

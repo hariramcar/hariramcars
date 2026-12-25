@@ -42,6 +42,7 @@ import subscriptionRoutes, { dailyPushCheck } from './routes/subscription.routes
 import serviceHistoryRoutes from './routes/serviceHistory.routes.js';
 import adminRoutes from './routes/admin.routes.js';
 import widgetRoutes from './routes/widget.routes.js';
+import carAlertRoutes from './routes/carAlert.routes.js';
 
 // ── Initialize Express ──
 const app = express();
@@ -261,6 +262,7 @@ app.use('/api/notifications', subscriptionRoutes);
 app.use('/api/service-history', serviceHistoryRoutes);
 app.use('/api/admin-tools', adminRoutes);
 app.use('/api/widget', widgetRoutes);
+app.use('/api/car-alerts', carAlertRoutes);
 setInterval(dailyPushCheck,30*60*1000); setTimeout(dailyPushCheck,60000);
 
 // ── 404 Handler ──

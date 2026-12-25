@@ -310,7 +310,7 @@ export default function AdminMessagesPage() {
               <div className="px-5 pb-4">
                 <h3 className="text-[11px] font-bold text-gray-400 uppercase tracking-wider mb-2">Lead follow-up</h3>
                 <div className="flex flex-wrap gap-2">
-                  {['New','Called','Visited','Sold','Lost'].map(st=><button key={st} onClick={()=>updateLead(selectedMessage,st,selectedMessage.followUpDate?selectedMessage.followUpDate.slice(0,10):'')} className={`px-3 py-1.5 rounded-lg text-xs font-bold border ${(selectedMessage.leadStatus||'New')===st?'bg-purple-600 text-white border-purple-500':'bg-white/5 text-gray-300 border-white/10'}`}>{st}</button>)}
+                  {['New','Called','Visit Fixed','Test Drive','Booked','Lost'].map(st=><button key={st} onClick={()=>updateLead(selectedMessage,st,selectedMessage.followUpDate?selectedMessage.followUpDate.slice(0,10):'')} className={`px-3 py-1.5 rounded-lg text-xs font-bold border ${(selectedMessage.leadStatus||'New')===st?'bg-purple-600 text-white border-purple-500':'bg-white/5 text-gray-300 border-white/10'}`}>{st}</button>)}
                   <input type="date" value={selectedMessage.followUpDate?selectedMessage.followUpDate.slice(0,10):''} onChange={e=>updateLead(selectedMessage,selectedMessage.leadStatus||'New',e.target.value)} className="bg-white/5 border border-white/10 rounded-lg px-2 py-1.5 text-xs text-white [color-scheme:dark]" />
                 </div>
                 {isOverdue(selectedMessage)&&<p className="text-red-400 text-xs font-bold mt-2">Follow-up overdue</p>}

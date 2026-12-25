@@ -8,6 +8,7 @@ import { cache, clearCache } from '../middleware/cache.js';
 import webpush from 'web-push';
 import { Subscription } from '../models/subscription.model.js';
 import { logActivity } from '../utils/activity.js';
+import {notifyCarAlerts} from './carAlert.routes.js';
 
 // Setup Web Push
 if (process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY) {
@@ -237,7 +238,7 @@ router.post('/', protect, adminOnly, upload.array('images', 25), validateCar, as
     car.slug = `${car.registerYear || car.year}-${car.make}-${car.model}`.toLowerCase().replace(/[^a-z0-9]+/g, '-') + `-${car._id.toString().slice(-6)}`;
     await car.save();
 
-    clearCache('/api/cars');
+    clearCache('/api/cars'); notifyCarAlerts(car,'new').catch(()=>{});
 
     // Send Push Notification
     if (process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY) {
@@ -339,7 +340,7 @@ router.put('/:id', protect, adminOnly, upload.array('images', 25), async (req, r
     await car.save();
     await logActivity(req,updateData.price!==undefined&&Number(updateData.price)!==oldPrice?'car_price_changed':'car_updated','Car',car._id,{label:`${car.registerYear || car.year} ${car.make} ${car.model}`,oldPrice,newPrice:car.price,status:car.status});
 
-    clearCache('/api/cars');
+    clearCache('/api/cars'); if(updateData.price!==undefined&&Number(updateData.price)<oldPrice)notifyCarAlerts(car,'price_drop').catch(()=>{});
 
     res.json(car);
   } catch (error) {

@@ -5,6 +5,7 @@ import { upload, uploadToImgBB, deleteFromImgBB } from '../config/imgbb.js';
 import { validateSellRequest, antiSpam } from '../middleware/validate.js';
 import { verifyTurnstile } from '../middleware/turnstile.js';
 import { logActivity } from '../utils/activity.js';
+import {alertTeamLead} from '../utils/whatsappAlerts.js';
 
 const router = express.Router();
 
@@ -22,7 +23,7 @@ router.post('/', upload.array('photos', 10), antiSpam, verifyTurnstile, validate
       data.photos = results.map(r => ({ url: r.secure_url, publicId: r.public_id }));
     }
 
-    const sellRequest = await SellRequest.create(data);
+    const sellRequest = await SellRequest.create(data); alertTeamLead('sell',sellRequest).catch(()=>{});
     res.status(201).json({ message: 'Your request has been submitted successfully!', sellRequest });
   } catch (error) {
     console.error(error); res.status(500).json({ error: 'Something went wrong. Please try again later.' });
@@ -53,7 +54,7 @@ router.put('/:id', protect, adminOnly, async (req, res) => {
   try {
     const request = await SellRequest.findByIdAndUpdate(
       req.params.id,
-      { ...(req.body.status?{status:req.body.status}:{}), ...(req.body.leadStatus?{leadStatus:req.body.leadStatus}:{}), ...(req.body.followUpDate!==undefined?{followUpDate:req.body.followUpDate||null}:{}) },
+      { ...(req.body.status?{status:req.body.status}:{}), ...(req.body.leadStatus?{leadStatus:req.body.leadStatus,firstResponseAt:new Date()}:{}), ...(req.body.lostReason!==undefined?{lostReason:req.body.lostReason}:{}), ...(req.body.followUpDate!==undefined?{followUpDate:req.body.followUpDate||null}:{}) },
       { new: true }
     );
     if (!request) return res.status(404).json({ error: 'Request not found' });

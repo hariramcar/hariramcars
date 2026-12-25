@@ -36,9 +36,9 @@ const sellRequestSchema = new mongoose.Schema(
         publicId: { type: String },
       },
     ],
-    notes: { type: String, trim: true },
-    leadStatus: { type: String, enum: ['New','Called','Visited','Sold','Lost'], default: 'New' },
-    followUpDate: { type: Date },
+    notes: { type: String, trim: true }, inspectionType:{type:String,enum:['home','showroom'],default:'showroom'}, preferredDate:{type:String,trim:true}, preferredTime:{type:String,trim:true}, area:{type:String,trim:true}, exchangeInterest:{type:Boolean,default:false},
+    leadStatus: { type: String, enum: ['New','Called','Visit Fixed','Test Drive','Booked','Visited','Sold','Lost'], default: 'New' },
+    followUpDate: { type: Date }, lostReason:{type:String,trim:true}, firstResponseAt:{type:Date}, alertStatus:{type:String,default:'pending'}, alertedAt:{type:Date},
     status: {
       type: String,
       enum: ['pending', 'reviewed', 'contacted', 'closed'],
