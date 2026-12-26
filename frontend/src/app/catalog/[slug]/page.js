@@ -31,7 +31,7 @@ export async function generateMetadata({ params }) {
       ? `${car.kms.toLocaleString('en-IN')} km`
       : '';
 
-    const title = `${name} for Sale in Surat`;
+    const title = `${name}${car.variant ? ` ${car.variant}` : ''}${car.fuelType ? ` ${car.fuelType}` : ''}${car.transmission ? ` ${car.transmission}` : ''} for Sale in Surat`;
     const description = car.description
       || `Buy ${name}${price ? ` at ${price}` : ''}${km ? `, ${km} driven` : ''}, ${car.fuelType || ''} at Hariram Motors, Surat. Certified, documented, best price.`;
     const extractedImg = car.images?.[0] ? extractImageUrl(car.images[0]) : null;
