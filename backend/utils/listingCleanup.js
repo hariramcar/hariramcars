@@ -9,6 +9,19 @@ const FIXES=[
  ['2023-tata-altroz-b53f51',{variant:'XZ(O) S'}],
  ['2021-tata-harrier-b53edc',{variant:'2.0 XZA+'}],
 ];
+// Instagram caption sync 2026-12-26: guarded by exact old field values, so later admin edits win.
+const FIELD_FIXES=[
+ // Creta GJ-01 caption (19)2020: manufactured 2019, registered 2020.
+ ['2020-hyundai-creta-b8b887',{manufacturingYear:2020,year:2020},{manufacturingYear:2019,year:2019}],
+ // Octavia GJ-01-KY-6261 caption (19)2020, insurance FULL(12-02-27).
+ ['2020-skoda-octavia-ad62db',{manufacturingYear:2020,year:2020,insurance:'Tp(12-02-27)'},{manufacturingYear:2019,year:2019,insurance:'Full(12-02-27)'}],
+ // Swift GJ-05-JA-1918 caption owner 2.
+ ['2012-maruti-suzuki-swift-18a278',{owners:1},{owners:2,ownership:'2nd Owner'}],
+ // Elantra GJ-27-CF-2613 caption insurance EXPIRED (website typo 'Expiy').
+ ['2018-hyundai-elantra-7968b3',{insurance:'Expiy'},{insurance:'Expired'}],
+ // Compass GJ-16-CB-7857 caption colour SILVER (website typo 'Sliver').
+ ['2017-jeep-compass-e9a23e',{color:'Sliver'},{color:'Silver'}],
+];
 const DESC_FIXES=[
  ["2017-hyundai-creta-1fcab6","Reg.No.*- GJ-27\\n","\ud83d\udd25 *_2017 HYUNDAI CRETA_* \ud83d\udd25\n \n\ud83c\udfb0 *95,000 KM RUNNING* \ud83c\udfb0\n\n\ud83d\udcb3 *Reg.No.* - GJ-27-BL-3209\n\ud83c\udfed *Make         -* HYUNDAI\n\ud83d\ude98 *Model        -* CRETA\n\ud83d\uddd3 *Year            -* 2017(06M)\n\ud83d\ude98 *Version      -* 1.6 E+\n\ud83d\udd79 *Transmission -* MANUAL\n\u26fd *Fuel            -* PETROL\n\ud83c\udfa8 *Colour       -* WHITE\n\ud83d\udc64 *Owner       -* 1\n\ud83d\udcc3 *Insurance -* TP(15-07-27)\n\ud83c\udfb0 *Km             -* 95,000*\n\ud83d\udcb5 *PRICE        -* 5,90,000/-\n\n\ud83d\udede *ALL TYRES GOOD* \ud83d\udede\n\ud83e\udd1d *Call For Your Best Offer* \ud83e\udd1d"],
  ["2018-honda-wr-v-d8ea72","2018 Honda WR-V","2019 Honda WR-V VX (manufactured 2018)\n\n89,000 km running\n\nReg. No. - GJ-06-LK-9315\nMake - Honda\nModel - WR-V\nYear - 2019 (manufactured 2018, 04M)\nVersion - 1.5 VX\nTransmission - Manual\nFuel - Diesel\nColour - White\nOwner - 1\nInsurance - Expired\nKm - 89,000\nPrice - 5,50,000/-\n\nAll tyres good\n\nCall for your best offer"],
@@ -22,13 +35,21 @@ const DESC_FIXES=[
  ["2018-ford-ecosport-73b33f","1.5 Ambient \\(","2018 Ford EcoSport 1.5 Ambiente (March 2018), in White.\nRegistration: GJ-06-RH-1531. Diesel, manual transmission, 1st owner, 69,000 km. Insurance expired.\nAll tyres in good condition.\nPrice: \u20b94,90,000. Call for your best offer."],
  ["2019-hyundai-verna-372cc2","Verna 1.6 SX","2019 Hyundai Verna 1.4 EX (October 2019), in Black.\nRegistration: GJ-07-DC-3898. Diesel, manual transmission, 1st owner, 71,000 km. Full insurance valid until 29/11/2026.\nAll tyres in good condition.\nPrice: \u20b96,90,000. Call for your best offer."],
  // Registration correction (2026-12-26, Instagram DeE3GVBDbbO): GJ-05-RJ-7777 was wrong.
- ["2019-hyundai-verna-372cc2","GJ-05-RJ-7777","2019 Hyundai Verna 1.4 EX (October 2019), in Black.\nRegistration: GJ-07-DC-3898. Diesel, manual transmission, 1st owner, 71,000 km. Full insurance valid until 29/11/2026.\nAll tyres in good condition.\nPrice: \u20b96,90,000. Call for your best offer."]
+ ["2019-hyundai-verna-372cc2","GJ-05-RJ-7777","2019 Hyundai Verna 1.4 EX (October 2019), in Black.\nRegistration: GJ-07-DC-3898. Diesel, manual transmission, 1st owner, 71,000 km. Full insurance valid until 29/11/2026.\nAll tyres in good condition.\nPrice: \u20b96,90,000. Call for your best offer."],
+ // Instagram caption sync 2026-12-26 (exact registration matches).
+ ["2021-kia-sonet-d8e9f5","Year - 2021 \\(07M\\)","2021 Kia Sonet GTX+\n\n98,000 km genuine\n\nReg. No. - GJ-01-WB-5778\nMake - Kia\nModel - Sonet\nYear - 2021 (03M)\nVersion - 1.5 GTX+\nTransmission - Automatic\nFuel - Diesel\nColour - Silver\nOwner - 1st\nInsurance - TP (28-02-27)\nKm - 98,000 genuine\nPrice - 8,50,000/-\n\nAll tyres good\n2 keys available\nTop model, sunroof\n\nCall for your best offer"],
+ ["2022-mahindra-scorpio-n-d8e2f3","All tyres in good condition\\.\\nPrice: \u20b915,90,000","2023 Mahindra Scorpio-N (manufactured 2022), Z8L 7-seater variant, in Green.\nRegistration: GJ-18-BR-7822. Diesel, automatic transmission, 1st owner, 96,000 km (genuine). Insurance expired.\nAll tyres new.\nPrice: \u20b915,90,000. Call for your best offer."],
+ ["2019-kia-seltos-d8e2a3","All tyres in good condition, 2 keys available, service record","2019 Kia Seltos GTK MT (manufactured 2019), in Silver.\nRegistration: GJ-15-CK-0361. Petrol, manual transmission, 2nd owner, 96,000 km (genuine). Third-party insurance valid until 11/04/2027.\nAll tyres in good condition.\nPrice: \u20b97,25,000. Call for your best offer."],
+ ["2012-maruti-suzuki-swift-18a278","1st owner, 71,000 km","2012 Maruti Suzuki Swift VDI (May 2012), in White.\nRegistration: GJ-05-JA-1918. Diesel, manual transmission, 2nd owner, 71,000 km. Third-party insurance valid until 28/02/2027.\nAll tyres in good condition, alloys, spoiler and stereo fitted.\nPrice: \u20b93,50,000. Call for your best offer."],
+ ["2016-mercedes-benz-glc-220d-653147","All tyres new\\.\\nPrice: \u20b919,75,000","2017 Mercedes-Benz GLC 220D 4MATIC (manufactured 2016), in Blue.\nRegistration: GJ-12-DA-8008. Diesel, automatic transmission, 1st owner, 1,36,000 km (genuine). Full insurance valid until 13/12/2026.\nAll tyres new, company service record available.\nPrice: \u20b919,75,000. Call for your best offer."],
+ ["2020-skoda-octavia-ad62db","Insurance - TP \\(12-02-27\\)","2020 Skoda Octavia L&K\n\n1,32,000 km genuine\n\nReg. No. - GJ-01-KY-6261\nMake - Skoda\nModel - Octavia\nYear - (19)2020\nVersion - 2.0 L&K\nTransmission - Automatic\nFuel - Diesel\nColour - White\nOwner - 1\nInsurance - Full (12-02-27)\nKm - 1,32,000 genuine\nPrice - 14,90,000/-\n\nAll tyres new\n2 keys available\n\nCall for your best offer"]
 ];
 let done=false;
 export async function runListingCleanup(){
  if(done) return; done=true;
  try{
   for(const [slug,set] of FIXES) await Car.updateOne({slug},{$set:set});
+  for(const [slug,old,set] of FIELD_FIXES) await Car.updateOne({slug,...old},{$set:set});
   await Car.updateOne({slug:'2019-hyundai-verna-372cc2',registration:'GJ-05-RJ-7777'},{$set:{registration:'GJ-07-DC-3898'}});
   for(const [slug,old,description] of DESC_FIXES) await Car.updateOne({slug,description:{$regex:old}},{$set:{description}});
   const cars=await Car.find({}).select('slug registration description isKmGenuine').lean();
