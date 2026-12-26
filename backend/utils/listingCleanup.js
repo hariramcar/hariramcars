@@ -20,7 +20,7 @@ const DESC_FIXES=[
  ["2021-tata-harrier-b53edc","21/05/2027","2021 Tata Harrier XZA Plus (manufactured 2021), in White.\nRegistration: GJ-05-RR-1111. Diesel, automatic transmission, 1st owner, 80,000 km. Zero-depreciation insurance valid until 14/09/2027.\nAll tyres in good condition, 2 keys available, service record available.\nPrice: \u20b911,75,000. Call for your best offer."],
  ["2014-honda-city-b5316f","Urban Titanium","2014 Honda City VX MT (2014), in Brown.\nRegistration: GJ-06-JF-1115. Diesel, manual transmission, 1st owner, 66,000 km. Full insurance valid until 22/06/2027.\nAll tyres in good condition, service record available.\nPrice: \u20b94,75,000. Call for your best offer."],
  ["2018-ford-ecosport-73b33f","1.5 Ambient \\(","2018 Ford EcoSport 1.5 Ambiente (March 2018), in White.\nRegistration: GJ-06-RH-1531. Diesel, manual transmission, 1st owner, 69,000 km. Insurance expired.\nAll tyres in good condition.\nPrice: \u20b94,90,000. Call for your best offer."],
- ["2019-hyundai-verna-372cc2","Verna 1.6 SX","2019 Hyundai Verna 1.4 EX (June 2019), in Black.\nRegistration: GJ-05-RJ-7777. Diesel, manual transmission, 1st owner, 71,000 km (genuine). Full insurance valid until 29/11/2026.\nAll tyres in good condition, 2 keys available.\nPrice: \u20b96,90,000. Call for your best offer."]
+ ["2019-hyundai-verna-372cc2","Verna 1.6 SX","2019 Hyundai Verna 1.4 EX (June 2019), in Black.\nRegistration: GJ-05-RJ-7777. Diesel, manual transmission, 1st owner, 71,000 km. Full insurance valid until 29/11/2026.\nAll tyres in good condition, 2 keys available.\nPrice: \u20b96,90,000. Call for your best offer."]
 ];
 let done=false;
 export async function runListingCleanup(){
@@ -28,8 +28,17 @@ export async function runListingCleanup(){
  try{
   for(const [slug,set] of FIXES) await Car.updateOne({slug},{$set:set});
   for(const [slug,old,description] of DESC_FIXES) await Car.updateOne({slug,description:{$regex:old}},{$set:{description}});
-  const cars=await Car.find({}).select('slug registration description').lean();
+  const cars=await Car.find({}).select('slug registration description isKmGenuine').lean();
   for(const c of cars){
+   // Genuine-km rule (2026-12-26): keep 'genuine' only where isKmGenuine is true.
+   if(c.isKmGenuine!==true && /genuine/i.test(c.description||'')){
+    const cleaned=c.description
+     .replace(/\s*\(genuine\)/gi,'')
+     .replace(/(\bkm\b[^\n.]*?)\s+genuine\b/gi,'$1')
+     .replace(/\bgenuine\s+(km|kilometres?|kilometers?|reading)\b/gi,'$1')
+     .replace(/[ \t]{2,}/g,' ');
+    if(cleaned!==c.description) await Car.updateOne({slug:c.slug,description:c.description},{$set:{description:cleaned}});
+   }
    const m=(c.description||'').match(/GJ[- ]?\d{2}[- ]?[A-Z]{1,3}[- ]?\d{4}/i);
    if(!m) continue;
    const full=m[0].toUpperCase().replace(/ /g,'-').replace(/^(GJ)-?(\d{2})-?([A-Z]{1,3})-?(\d{4})$/,'$1-$2-$3-$4');
