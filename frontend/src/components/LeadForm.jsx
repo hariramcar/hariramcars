@@ -78,14 +78,14 @@ export default function LeadForm({ type, title, subtitle, fields = [], context =
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <input
           className={inputClass}
-          placeholder="Your name *"
+          placeholder="Your name *" autoComplete="name"
           value={form.name}
           onChange={(e) => setForm({ ...form, name: e.target.value })}
           required
         />
         <input
           className={inputClass}
-          placeholder="Mobile number (10 digit) *"
+          placeholder="Mobile number (10 digit) *" autoComplete="tel-national" maxLength={13}
           inputMode="tel"
           value={form.phone}
           onChange={(e) => setForm({ ...form, phone: e.target.value })}

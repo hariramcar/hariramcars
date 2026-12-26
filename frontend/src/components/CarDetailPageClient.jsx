@@ -479,7 +479,7 @@ export default function CarDetailPageClient({ initialCar, initialSimilarCars }) 
             </div>
 
             {/* EMI Calculator */}
-            <EmiCalculator carPrice={car.price || 1000000} />
+            <EmiCalculator carPrice={car.price || 1000000} carTitle={title} />
           </div>
 
           {/* ════ 2. INFO (Mobile: Middle, Desktop: Right column spanning full height) ════ */}
@@ -624,7 +624,7 @@ export default function CarDetailPageClient({ initialCar, initialSimilarCars }) 
                 )}
 
                 <a
-                  href="tel:+9198985 58222"
+                  href="tel:+919898558222"
                   className="w-full text-sm md:text-base bg-white dark:bg-white/5 border border-gray-200 dark:border-white/10 text-gray-900 dark:text-white font-bold py-3 md:py-3.5 rounded-xl flex items-center justify-center gap-2 hover:bg-gray-50 dark:hover:bg-white/10 hover:border-gray-300 dark:hover:border-white/20 transition-all duration-300 backdrop-blur-md transform active:scale-[0.98] shadow-sm dark:shadow-none"
                 >
                   <IconPhoneCall size={20} />
@@ -637,7 +637,7 @@ export default function CarDetailPageClient({ initialCar, initialSimilarCars }) 
                 <IconShieldCheck size={28} className="text-purple-600 dark:text-purple-400 shrink-0" />
                 <div>
                   <p className="text-sm font-bold text-gray-900 dark:text-white">Hariram Certified Pre-Owned</p>
-                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">100-Point Inspection Completed</p>
+                  <p className="text-xs text-gray-600 dark:text-gray-400 mt-0.5">100-Point Inspection • Non-major accidental guarantee • Google 4.3 (65 reviews)</p>
                 </div>
               </div>
 
@@ -680,6 +680,14 @@ export default function CarDetailPageClient({ initialCar, initialSimilarCars }) 
           </section>
         )}
       </main>
+
+      {!isSold && (
+        <div className="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#0a0a12]/95 backdrop-blur border-t border-gray-200 dark:border-white/10 px-3 pt-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] grid grid-cols-3 gap-2">
+          <a href="tel:+919898558222" className="text-center py-3 rounded-xl border border-gray-300 dark:border-white/20 font-bold text-sm text-gray-900 dark:text-white">Call</a>
+          <a href={getCarInquiryLink(car, process.env.NEXT_PUBLIC_WHATSAPP || '+919898558222')} target="_blank" rel="noopener noreferrer" className="text-center py-3 rounded-xl bg-[#25D366] text-black font-bold text-sm">WhatsApp</a>
+          <a href="#test-drive" className="text-center py-3 rounded-xl bg-blue-600 text-white font-bold text-sm">Test Drive</a>
+        </div>
+      )}
 
       {/* ════ Lightbox ════ */}
         {isLightboxOpen && images.length > 0 && (

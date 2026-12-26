@@ -12,12 +12,12 @@ export default function LeadLanding({kicker,h1,intro,bullets,faqs,formType,formT
  <a href="tel:+919898558222" className="bg-purple-600 text-white font-bold px-6 py-3 rounded-full">Call +91 98985 58222</a>
  </div>
  <div className="grid md:grid-cols-2 gap-8 items-start">
- <div>
+ <div className="order-2 md:order-1">
  <div className="grid sm:grid-cols-2 gap-4 mb-8">{bullets.map(b=><div key={b[0]} className="bg-white dark:bg-white/[0.03] border border-gray-200 dark:border-white/10 rounded-3xl p-5"><h2 className="font-bold text-black dark:text-white mb-1">{b[0]}</h2><p className="text-sm text-gray-600 dark:text-gray-400">{b[1]}</p></div>)}</div>
  <h2 className="font-black text-2xl text-black dark:text-white mb-4">Frequently Asked Questions</h2>
  {faqs.map(f=><div key={f.q} className="mb-4"><h3 className="font-bold text-black dark:text-white">{f.q}</h3><p className="text-sm text-gray-600 dark:text-gray-400">{f.a}</p></div>)}
  <div className="flex flex-wrap gap-2 mt-6">{links.map(l=><Link key={l[1]} href={l[1]} className="text-sm font-bold text-purple-600 underline">{l[0]}</Link>)}</div>
  </div>
- <LeadForm type={formType} title={formTitle} subtitle="Fill this form — our Surat team will call you back. 9:30 AM–8:00 PM, closed 2nd & 4th Saturday." fields={fields}/>
+ <div className="order-1 md:order-2"><LeadForm type={formType} title={formTitle} subtitle="Fill this form — our Surat team will call you back. 9:30 AM–8:00 PM, closed 2nd & 4th Saturday." fields={fields}/></div>
  </div></div></div>;
 }

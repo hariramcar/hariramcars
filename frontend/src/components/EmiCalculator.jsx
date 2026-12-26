@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { formatPrice } from '@/lib/utils';
 
-export default function EmiCalculator({ carPrice = 1000000 }) {
+export default function EmiCalculator({ carPrice = 1000000, carTitle = '' }) {
   const [downPaymentPercent, setDownPaymentPercent] = useState(20);
   const [interestRate, setInterestRate] = useState(10.5);
   const [tenureYears, setTenureYears] = useState(5);
@@ -137,6 +137,8 @@ export default function EmiCalculator({ carPrice = 1000000 }) {
       <div className="mt-6 pt-4 border-t border-gray-100 dark:border-white/10 text-xs text-gray-500 dark:text-gray-400 font-medium">
         Principal {formatPrice(loanPrincipal)} · Rate {interestRate}% p.a. · {tenureYears * 12} months
       </div>
+      <a href={`https://wa.me/919898558222?text=${encodeURIComponent(`Hi Hariram Motors, I want loan/EMI details${carTitle ? ` for ${carTitle}` : ''}. Estimated EMI ${formatPrice(emi)}/month, down payment ${formatPrice(downPaymentAmount)}, tenure ${tenureYears} years.`)}`} target="_blank" rel="noopener noreferrer" className="mt-5 block text-center bg-[#25D366] text-black font-bold py-3.5 rounded-xl">Get Exact EMI on WhatsApp</a>
+      <p className="text-xs text-gray-400 text-center mt-2">Estimate only. Final EMI depends on lender and profile.</p>
     </div>
   );
 }

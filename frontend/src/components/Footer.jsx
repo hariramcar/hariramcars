@@ -115,6 +115,7 @@ export default function Footer() {
                 <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/car-loan-surat" className="hover:text-white transition-colors inline-block">Car Loan in Surat</Link></motion.div></li>
                 <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/sell-your-car?mode=exchange" className="hover:text-white transition-colors inline-block">Exchange Car</Link></motion.div></li>
                 <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/catalog" className="hover:text-white transition-colors inline-block">Book a Test Drive</Link></motion.div></li>
+                <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/car-alerts" className="hover:text-white transition-colors inline-block">WhatsApp Car Alerts</Link></motion.div></li>
                 <li><motion.div whileHover={{ x: 3 }} transition={{ duration: 0.15 }}><Link href="/vehicle-service-history-check" className="hover:text-white transition-colors inline-block">Service History Check</Link></motion.div></li>
               </ul>
             </div>
