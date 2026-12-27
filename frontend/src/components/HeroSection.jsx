@@ -182,7 +182,7 @@ export default function HeroSection({ initialLatestCar = null }) {
                         alt={`${latestCar.make} ${latestCar.model}`}
                         fill
                         sizes="176px"
-                        className="object-cover"
+                        className="object-cover object-[center_72%]"
                         unoptimized
                       />
                     </div>
