@@ -52,7 +52,11 @@ const DESC_FIXES=[
  ["2017-mahindra-scorpio-e46666","Price - 10,75,000","2017 Mahindra Scorpio S10\n\n73,000 km running\n\nReg. No. - GJ-01-HV-0440\nMake - Mahindra\nModel - Scorpio\nYear - 2017 (11M)\nVersion - S10\nTransmission - Manual\nFuel - Diesel\nColour - White\nOwner - 1\nInsurance - Expired\nKm - 73,000 running\nPrice - 9,75,000/-\n\nAll tyres good\n\nCall for your best offer"],
  ["2020-tata-altroz-b55349","GJ-05-RM-2020","2020 Tata Altroz XZ(O) (manufactured 2020), in White.\nRegistration: GJ-27-DB-9952. Petrol, manual transmission, 2nd owner, 66,000 km. Full insurance valid until 01/06/2027.\nAll tyres in good condition, service record available.\nPrice: ₹4,75,000. Call for your best offer."],
  ["2021-kia-seltos-b5400c","GJ-05-RT-3007","2021 Kia Seltos 1.5 HTK (June 2021), in White.\nRegistration: GJ-12-FA-3617. Diesel, manual transmission, 1st owner, 64,000 km. Zero-depreciation insurance valid until 12/07/2027.\nAll tyres in good condition, 2 keys available.\nPrice: ₹8,90,000. Call for your best offer."],
- ["2018-hyundai-elantra-7968b3","66,000 km","2018 Hyundai Elantra 1.6 SX(O) (April 2018), in White.\nRegistration: GJ-27-CF-2613. Diesel, automatic transmission, 1st owner, 71,000 km. Insurance expired.\nAll tyres in good condition.\nPrice: ₹8,50,000. Call for your best offer."]
+ ["2018-hyundai-elantra-7968b3","66,000 km","2018 Hyundai Elantra 1.6 SX(O) (April 2018), in White.\nRegistration: GJ-27-CF-2613. Diesel, automatic transmission, 1st owner, 71,000 km. Insurance expired.\nAll tyres in good condition.\nPrice: ₹8,50,000. Call for your best offer."],
+ // Instagram caption sync 2026-12-27 (exact registration matches GJ-27-DB-9952 / GJ-12-FA-3617):
+ // Altroz caption has 2 keys, no service record; Seltos HTK caption is 2021(08M), no keys.
+ ["2020-tata-altroz-b55349","service record available","2020 Tata Altroz XZ(O) (manufactured 2020), in White.\nRegistration: GJ-27-DB-9952. Petrol, manual transmission, 2nd owner, 66,000 km. Full insurance valid until 01/06/2027.\nAll tyres in good condition, 2 keys available.\nPrice: ₹4,75,000. Call for your best offer."],
+ ["2021-kia-seltos-b5400c","June 2021","2021 Kia Seltos 1.5 HTK (August 2021), in White.\nRegistration: GJ-12-FA-3617. Diesel, manual transmission, 1st owner, 64,000 km. Zero-depreciation insurance valid until 12/07/2027.\nAll tyres in good condition.\nPrice: ₹8,90,000. Call for your best offer."]
 ];
 let done=false;
 export async function runListingCleanup(){
