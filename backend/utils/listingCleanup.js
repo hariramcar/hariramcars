@@ -26,6 +26,10 @@ const FIELD_FIXES=[
  ['2020-tata-altroz-b55349',{registration:'GJ-05-RM-2020'},{registration:'GJ-27-DB-9952'}],
  ['2021-kia-seltos-b5400c',{registration:'GJ-05-RT-3007'},{registration:'GJ-12-FA-3617'}],
  ['2018-hyundai-elantra-7968b3',{registration:'GJ-27-CF-2613',kms:66000},{kms:71000}],
+ // Bhaudip 2026-12-27: Instagram registrations are correct.
+ ['2020-hyundai-aura-b53fc4',{registration:'GJ-05-RS-9992'},{registration:'GJ-01-WA-7079'}],
+ ['2021-tata-harrier-b53edc',{registration:'GJ-05-RR-1111'},{registration:'GJ-01-WD-3312'}],
+ ['2014-honda-city-b5316f',{registration:'GJ-06-JF-1115'},{registration:'GJ-01-RG-0225'}],
 ];
 const DESC_FIXES=[
  ["2017-hyundai-creta-1fcab6","Reg.No.*- GJ-27\\n","\ud83d\udd25 *_2017 HYUNDAI CRETA_* \ud83d\udd25\n \n\ud83c\udfb0 *95,000 KM RUNNING* \ud83c\udfb0\n\n\ud83d\udcb3 *Reg.No.* - GJ-27-BL-3209\n\ud83c\udfed *Make         -* HYUNDAI\n\ud83d\ude98 *Model        -* CRETA\n\ud83d\uddd3 *Year            -* 2017(06M)\n\ud83d\ude98 *Version      -* 1.6 E+\n\ud83d\udd79 *Transmission -* MANUAL\n\u26fd *Fuel            -* PETROL\n\ud83c\udfa8 *Colour       -* WHITE\n\ud83d\udc64 *Owner       -* 1\n\ud83d\udcc3 *Insurance -* TP(15-07-27)\n\ud83c\udfb0 *Km             -* 95,000*\n\ud83d\udcb5 *PRICE        -* 5,90,000/-\n\n\ud83d\udede *ALL TYRES GOOD* \ud83d\udede\n\ud83e\udd1d *Call For Your Best Offer* \ud83e\udd1d"],
@@ -56,7 +60,11 @@ const DESC_FIXES=[
  // Instagram caption sync 2026-12-27 (exact registration matches GJ-27-DB-9952 / GJ-12-FA-3617):
  // Altroz caption has 2 keys, no service record; Seltos HTK caption is 2021(08M), no keys.
  ["2020-tata-altroz-b55349","service record available","2020 Tata Altroz XZ(O) (manufactured 2020), in White.\nRegistration: GJ-27-DB-9952. Petrol, manual transmission, 2nd owner, 66,000 km. Full insurance valid until 01/06/2027.\nAll tyres in good condition, 2 keys available.\nPrice: ₹4,75,000. Call for your best offer."],
- ["2021-kia-seltos-b5400c","June 2021","2021 Kia Seltos 1.5 HTK (August 2021), in White.\nRegistration: GJ-12-FA-3617. Diesel, manual transmission, 1st owner, 64,000 km. Zero-depreciation insurance valid until 12/07/2027.\nAll tyres in good condition.\nPrice: ₹8,90,000. Call for your best offer."]
+ ["2021-kia-seltos-b5400c","June 2021","2021 Kia Seltos 1.5 HTK (August 2021), in White.\nRegistration: GJ-12-FA-3617. Diesel, manual transmission, 1st owner, 64,000 km. Zero-depreciation insurance valid until 12/07/2027.\nAll tyres in good condition.\nPrice: ₹8,90,000. Call for your best offer."],
+ // Bhaudip 2026-12-27: Instagram registrations are correct.
+ ["2020-hyundai-aura-b53fc4","GJ-05-RS-9992","2021 Hyundai Aura 1.2 S CNG (manufactured 2020), in White.\nRegistration: GJ-01-WA-7079. Petrol + CNG, manual transmission, 1st owner, 97,000 km. Zero-depreciation insurance valid until 22/03/2027.\nAll tyres in good condition, 2 keys available.\nPrice: ₹5,90,000. Call for your best offer."],
+ ["2021-tata-harrier-b53edc","GJ-05-RR-1111","2021 Tata Harrier XZA Plus (manufactured 2021), in White.\nRegistration: GJ-01-WD-3312. Diesel, automatic transmission, 1st owner, 80,000 km. Zero-depreciation insurance valid until 14/09/2027.\nAll tyres in good condition, 2 keys available, service record available.\nPrice: ₹11,75,000. Call for your best offer."],
+ ["2014-honda-city-b5316f","GJ-06-JF-1115","2014 Honda City VX MT (2014), in Brown.\nRegistration: GJ-01-RG-0225. Diesel, manual transmission, 1st owner, 66,000 km. Full insurance valid until 22/06/2027.\nAll tyres in good condition, service record available.\nPrice: ₹4,75,000. Call for your best offer."]
 ];
 let done=false;
 export async function runListingCleanup(){
