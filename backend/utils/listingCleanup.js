@@ -64,7 +64,12 @@ const DESC_FIXES=[
  // Bhaudip 2026-12-27: Instagram registrations are correct.
  ["2020-hyundai-aura-b53fc4","GJ-05-RS-9992","2021 Hyundai Aura 1.2 S CNG (manufactured 2020), in White.\nRegistration: GJ-01-WA-7079. Petrol + CNG, manual transmission, 1st owner, 97,000 km. Zero-depreciation insurance valid until 22/03/2027.\nAll tyres in good condition, 2 keys available.\nPrice: ₹5,90,000. Call for your best offer."],
  ["2021-tata-harrier-b53edc","GJ-05-RR-1111","2021 Tata Harrier XZA Plus (manufactured 2021), in White.\nRegistration: GJ-01-WD-3312. Diesel, automatic transmission, 1st owner, 80,000 km. Zero-depreciation insurance valid until 14/09/2027.\nAll tyres in good condition, 2 keys available, service record available.\nPrice: ₹11,75,000. Call for your best offer."],
- ["2014-honda-city-b5316f","GJ-06-JF-1115","2014 Honda City VX MT (2014), in Brown.\nRegistration: GJ-01-RG-0225. Diesel, manual transmission, 1st owner, 66,000 km. Full insurance valid until 22/06/2027.\nAll tyres in good condition, service record available.\nPrice: ₹4,75,000. Call for your best offer."]
+ ["2014-honda-city-b5316f","GJ-06-JF-1115","2014 Honda City VX MT (2014), in Brown.\nRegistration: GJ-01-RG-0225. Diesel, manual transmission, 1st owner, 66,000 km. Full insurance valid until 22/06/2027.\nAll tyres in good condition, service record available.\nPrice: ₹4,75,000. Call for your best offer."],
+ // Instagram caption sync 2026-12-28 (exact registration matches GJ-01-WA-7079 / GJ-01-WD-3312 / GJ-01-RG-0225):
+ // Aura caption says 97,000 km genuine; Harrier caption has no keys/service record; City caption has no service record.
+ ["2020-hyundai-aura-b53fc4","97,000 km\\. Zero","2021 Hyundai Aura 1.2 S CNG (manufactured 2020), in White.\nRegistration: GJ-01-WA-7079. Petrol + CNG, manual transmission, 1st owner, 97,000 km (genuine). Zero-depreciation insurance valid until 22/03/2027.\nAll tyres in good condition, 2 keys available.\nPrice: ₹5,90,000. Call for your best offer."],
+ ["2021-tata-harrier-b53edc","2 keys available, service record","2021 Tata Harrier XZA Plus (manufactured 2021), in White.\nRegistration: GJ-01-WD-3312. Diesel, automatic transmission, 1st owner, 80,000 km. Zero-depreciation insurance valid until 14/09/2027.\nAll tyres in good condition.\nPrice: ₹11,75,000. Call for your best offer."],
+ ["2014-honda-city-b5316f","service record available","2014 Honda City VX MT (2014), in Brown.\nRegistration: GJ-01-RG-0225. Diesel, manual transmission, 1st owner, 66,000 km. Full insurance valid until 22/06/2027.\nAll tyres in good condition.\nPrice: ₹4,75,000. Call for your best offer."]
 ];
 let done=false;
 export async function runListingCleanup(){
