@@ -30,6 +30,8 @@ const FIELD_FIXES=[
  ['2020-hyundai-aura-b53fc4',{registration:'GJ-05-RS-9992'},{registration:'GJ-01-WA-7079'}],
  ['2021-tata-harrier-b53edc',{registration:'GJ-05-RR-1111'},{registration:'GJ-01-WD-3312'}],
  ['2014-honda-city-b5316f',{registration:'GJ-06-JF-1115'},{registration:'GJ-01-RG-0225'}],
+ // Instagram caption sync 2026-12-29: Audi A4 SLINE GJ-12-CP-9000 caption Year 2015(07M), mfg year was blank.
+ ['2015-audi-a4-291903',{registration:'GJ-12-CP-9000',registerYear:2015,manufacturingYear:null},{manufacturingYear:2015,year:2015}],
 ];
 const DESC_FIXES=[
  ["2017-hyundai-creta-1fcab6","Reg.No.*- GJ-27\\n","\ud83d\udd25 *_2017 HYUNDAI CRETA_* \ud83d\udd25\n \n\ud83c\udfb0 *95,000 KM RUNNING* \ud83c\udfb0\n\n\ud83d\udcb3 *Reg.No.* - GJ-27-BL-3209\n\ud83c\udfed *Make         -* HYUNDAI\n\ud83d\ude98 *Model        -* CRETA\n\ud83d\uddd3 *Year            -* 2017(06M)\n\ud83d\ude98 *Version      -* 1.6 E+\n\ud83d\udd79 *Transmission -* MANUAL\n\u26fd *Fuel            -* PETROL\n\ud83c\udfa8 *Colour       -* WHITE\n\ud83d\udc64 *Owner       -* 1\n\ud83d\udcc3 *Insurance -* TP(15-07-27)\n\ud83c\udfb0 *Km             -* 95,000*\n\ud83d\udcb5 *PRICE        -* 5,90,000/-\n\n\ud83d\udede *ALL TYRES GOOD* \ud83d\udede\n\ud83e\udd1d *Call For Your Best Offer* \ud83e\udd1d"],
@@ -69,7 +71,9 @@ const DESC_FIXES=[
  // Aura caption says 97,000 km genuine; Harrier caption has no keys/service record; City caption has no service record.
  ["2020-hyundai-aura-b53fc4","97,000 km\\. Zero","2021 Hyundai Aura 1.2 S CNG (manufactured 2020), in White.\nRegistration: GJ-01-WA-7079. Petrol + CNG, manual transmission, 1st owner, 97,000 km (genuine). Zero-depreciation insurance valid until 22/03/2027.\nAll tyres in good condition, 2 keys available.\nPrice: ₹5,90,000. Call for your best offer."],
  ["2021-tata-harrier-b53edc","2 keys available, service record","2021 Tata Harrier XZA Plus (manufactured 2021), in White.\nRegistration: GJ-01-WD-3312. Diesel, automatic transmission, 1st owner, 80,000 km. Zero-depreciation insurance valid until 14/09/2027.\nAll tyres in good condition.\nPrice: ₹11,75,000. Call for your best offer."],
- ["2014-honda-city-b5316f","service record available","2014 Honda City VX MT (2014), in Brown.\nRegistration: GJ-01-RG-0225. Diesel, manual transmission, 1st owner, 66,000 km. Full insurance valid until 22/06/2027.\nAll tyres in good condition.\nPrice: ₹4,75,000. Call for your best offer."]
+ ["2014-honda-city-b5316f","service record available","2014 Honda City VX MT (2014), in Brown.\nRegistration: GJ-01-RG-0225. Diesel, manual transmission, 1st owner, 66,000 km. Full insurance valid until 22/06/2027.\nAll tyres in good condition.\nPrice: ₹4,75,000. Call for your best offer."],
+ // Instagram caption sync 2026-12-29: Audi A4 SLINE GJ-12-CP-9000 caption says ALL TYRES GOOD.
+ ["2015-audi-a4-291903","Price: ₹8,90,000\\n✅ Non-major","🚗 Audi A4 SLINE\n📅 Year: 2015\n🔢 Registration: GJ-12-CP-9000\n🛣️ KM: 74,000 km\n⛽ Fuel: Diesel\n⚙️ Transmission: Automatic\n🎨 Colour: Blue\n👤 Owner: 1st Owner\n🛡️ Insurance: EXPIRED\n💰 Price: ₹8,90,000\n🛞 All tyres good.\n✅ Non-major accidental guarantee."]
 ];
 let done=false;
 export async function runListingCleanup(){
