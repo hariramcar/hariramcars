@@ -4,17 +4,20 @@ import { useEffect, useMemo, useState } from 'react';
 import api from '@/lib/api';
 import toast from 'react-hot-toast';
 
-// Stable identity for a car across sorting/filtering/devices.
+// Stable identity for a car across sorting/filtering/devices (prefers backend key).
 const carKey = (c) => {
+  if (c.key) return c.key;
   const reg = String(c.registration || '').replace(/[^A-Z0-9]/gi, '').toUpperCase();
   if (reg.length >= 8) return `reg:${reg}`;
+  if (c.slug) return `slug:${c.slug}`;
   if (c.permalink) return `link:${c.permalink}`;
   return `spec:${c.year}|${c.make}|${c.model}|${c.variant || ''}|${c.price}|${c.km || ''}`.toLowerCase();
 };
 
 const DAY = 86400000;
 
-function bucketOf(expiry, now) {
+function bucketOf(expiry, now, fallbackBucket) {
+  if (fallbackBucket) return fallbackBucket;
   if (!expiry) return 'nodate';
   const days = Math.ceil((new Date(expiry) - now) / DAY);
   if (days < 0) return 'expired';
@@ -30,7 +33,7 @@ const BUCKETS = [
   { key: 'd60', label: 'Expiring in 60 Days', color: '#a855f7', bg: 'bg-purple-500/10 border-purple-500/30 text-purple-400' },
   { key: 'd90', label: 'Expiring in 90 Days', color: '#6366f1', bg: 'bg-indigo-500/10 border-indigo-500/30 text-indigo-400' },
   { key: 'later', label: 'Later', color: '#22c55e', bg: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400' },
-  { key: 'nodate', label: 'No Date / Expired (no date)', color: '#9ca3af', bg: 'bg-gray-500/10 border-gray-500/30 text-gray-400' },
+  { key: 'nodate', label: 'No Date / Unparsed', color: '#9ca3af', bg: 'bg-gray-500/10 border-gray-500/30 text-gray-400' },
 ];
 
 export default function AdminInsurancePage() {
@@ -40,24 +43,73 @@ export default function AdminInsurancePage() {
   const [called, setCalled] = useState({});
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
-  const [calledError, setCalledError] = useState(false);
+  const [waBusy, setWaBusy] = useState('');
+  const [waMsg, setWaMsg] = useState('');
+  const [confirmKind, setConfirmKind] = useState(null);
 
   const load = () => {
-    setLoading(true); setError(false); setCalledError(false);
-    fetch('/api/admin-insurance',{headers:{Authorization:`Bearer ${localStorage.getItem('admin_token')||''}`}})
-      .then((r) => { if (!r.ok) throw new Error('insurance'); return r.json(); })
-      .then((data) => setCars(Array.isArray(data) ? data : []))
+    setLoading(true); setError(false);
+    api.get('/whatsapp-automation/insurance/live')
+      .then((res) => {
+        const items = Array.isArray(res.data?.items) ? res.data.items : [];
+        setCars(items);
+        const initialCalled = {};
+        items.forEach((c) => {
+          if (c.called) initialCalled[carKey(c)] = true;
+        });
+        setCalled(initialCalled);
+      })
       .catch(() => setError(true))
       .finally(() => setLoading(false));
-    api.get('/admin-tools/insurance-called')
-      .then((r) => setCalled(Object.fromEntries(Object.keys(r.data.called || {}).map(k => [k, true]))))
-      .catch(() => setCalledError(true));
   };
   useEffect(load, []);
 
+  const checkWhatsAppStatus = async () => {
+    setWaBusy('status');
+    setWaMsg('Checking WhatsApp automation status…');
+    try {
+      const { data } = await api.get('/whatsapp-automation/status');
+      const insPdf = data.templates?.insuranceDailyPdf?.status || 'UNKNOWN';
+      const leadsPdf = data.templates?.leadsDailyPdf?.status || 'UNKNOWN';
+      setWaMsg(
+        `Configured: ${data.configured ? 'Yes' : 'No'} · API: ${data.graphVersion} · Cron secret: ${data.cronConfigured ? 'Set' : 'Missing'} · Auto-send: ${data.dailyAutomationEnabled ? `On (${data.dailySendHourIst}:00 IST)` : 'Off'} · Insurance PDF template: ${insPdf} · Leads PDF template: ${leadsPdf} · Team recipients: ${data.recipientCounts?.insuranceTeam || 0}/${data.recipientCounts?.leadsTeam || 0}`
+      );
+    } catch (err) {
+      setWaMsg(`⚠️ Status check failed: ${err.response?.data?.error || err.message}`);
+    } finally {
+      setWaBusy('');
+    }
+  };
+
+  const triggerDailyPdf = async (kind) => {
+    setConfirmKind(null);
+    setWaBusy(kind);
+    const isInsurance = kind === 'insurance';
+    setWaMsg(isInsurance ? 'Generating & sending daily insurance PDF…' : 'Generating & sending daily leads PDF…');
+    try {
+      const endpoint = isInsurance ? '/whatsapp-automation/insurance' : '/whatsapp-automation/leads';
+      const { data } = await api.post(endpoint, { mode: 'daily_pdf_team' });
+      if (data.deduped) {
+        setWaMsg(`ℹ️ ${isInsurance ? 'Insurance' : 'Leads'} daily PDF was already sent today.`);
+      } else {
+        const failed = (data.results || []).filter((r) => !r.sent && !r.deduped);
+        const failNote = failed.length
+          ? ` · ${failed.length} failed (${failed.map((f) => `${f.toMasked || 'recipient'}: ${f.error || 'error'}`).join('; ')})`
+          : '';
+        setWaMsg(
+          `✅ Sent ${data.sentCount || 0} ${isInsurance ? 'insurance' : 'leads'} PDF message(s) for ${data.date}.${failNote}`
+        );
+      }
+    } catch (err) {
+      setWaMsg(`⚠️ Send failed: ${err.response?.data?.error || err.message}`);
+    } finally {
+      setWaBusy('');
+    }
+  };
+
   const now = useMemo(() => new Date(new Date().toDateString()), []);
   const withBucket = useMemo(
-    () => cars.map((c) => ({ ...c, bucket: bucketOf(c.insuranceExpiry, now) })),
+    () => cars.map((c) => ({ ...c, bucket: bucketOf(c.insuranceExpiry, now, c.bucket) })),
     [cars, now]
   );
   const counts = useMemo(() => {
@@ -89,12 +141,81 @@ export default function AdminInsurancePage() {
   return (
     <div className="p-4 sm:p-8 max-w-[1400px] mx-auto">
       <h1 className="text-3xl font-black text-white">🛡️ Insurance Reminders</h1>
-      <p className="text-gray-400 mt-1 mb-8">
-        Daily calling list from Instagram car insurance expiry dates. Call expired &amp; expiring-soon customers first for new policy chances.
+      <p className="text-gray-400 mt-1 mb-6">
+        Live calling list from active website inventory. Call expired &amp; expiring-soon cars first for renewal opportunities.
       </p>
 
-      {error && <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm flex items-center justify-between gap-3"><span>⚠ Could not load insurance cars — counts below are not real zeros.</span><button onClick={load} className="px-3 py-1.5 rounded-lg bg-red-500/20 font-bold shrink-0">Retry</button></div>}
-      {calledError && <p className="mb-6 text-sm text-amber-300">⚠ Called marks could not load from server. <button onClick={load} className="font-bold underline">Retry</button></p>}
+      {/* WhatsApp Daily PDF Automation Panel */}
+      <div className="bg-white/[0.03] border border-emerald-500/20 rounded-3xl p-5 mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 className="font-bold text-white text-base">Daily WhatsApp PDF Automation</h2>
+            <p className="text-xs text-gray-400 mt-0.5">
+              Powered by live database records · isolated from Accounting · env-configured recipients &amp; restart-safe dedupe.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button
+              onClick={checkWhatsAppStatus}
+              disabled={!!waBusy}
+              className="px-3.5 py-2 rounded-full text-xs font-bold border border-white/15 text-gray-200 hover:bg-white/10 disabled:opacity-50"
+            >
+              {waBusy === 'status' ? 'Checking…' : 'Check Status'}
+            </button>
+            {confirmKind === 'insurance' ? (
+              <div className="flex items-center gap-1.5">
+                <button
+                  onClick={() => triggerDailyPdf('insurance')}
+                  disabled={!!waBusy}
+                  className="px-3.5 py-2 rounded-full text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-500"
+                >
+                  Confirm Insurance PDF
+                </button>
+                <button onClick={() => setConfirmKind(null)} className="px-2.5 py-2 rounded-full text-xs text-gray-400 hover:text-white">
+                  Cancel
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={() => setConfirmKind('insurance')}
+                disabled={!!waBusy}
+                className="px-3.5 py-2 rounded-full text-xs font-bold bg-purple-600 text-white hover:bg-purple-500 disabled:opacity-50"
+              >
+                {waBusy === 'insurance' ? 'Sending…' : 'Send Insurance PDF'}
+              </button>
+            )}
+            {confirmKind === 'leads' ? (
+              <div className="flex items-center gap-1.5">
+                <button
+                  onClick={() => triggerDailyPdf('leads')}
+                  disabled={!!waBusy}
+                  className="px-3.5 py-2 rounded-full text-xs font-bold bg-emerald-600 text-white hover:bg-emerald-500"
+                >
+                  Confirm Leads PDF
+                </button>
+                <button onClick={() => setConfirmKind(null)} className="px-2.5 py-2 rounded-full text-xs text-gray-400 hover:text-white">
+                  Cancel
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={() => setConfirmKind('leads')}
+                disabled={!!waBusy}
+                className="px-3.5 py-2 rounded-full text-xs font-bold bg-white/10 text-white hover:bg-white/20 disabled:opacity-50"
+              >
+                {waBusy === 'leads' ? 'Sending…' : 'Send Leads PDF'}
+              </button>
+            )}
+          </div>
+        </div>
+        {waMsg && (
+          <p className="mt-3 text-xs text-gray-200 bg-black/30 border border-white/10 rounded-xl px-3.5 py-2.5 break-words">
+            {waMsg}
+          </p>
+        )}
+      </div>
+
+      {error && <div className="mb-6 p-4 rounded-2xl bg-red-500/10 border border-red-500/30 text-red-300 text-sm flex items-center justify-between gap-3"><span>⚠ Could not load live insurance cars — counts below are not real zeros.</span><button onClick={load} className="px-3 py-1.5 rounded-lg bg-red-500/20 font-bold shrink-0">Retry</button></div>}
       {loading && <div className="h-40 bg-white/5 rounded-3xl animate-pulse mb-8" />}
       {/* Graph */}
       <div className="bg-white/[0.03] border border-purple-500/20 rounded-3xl p-6 mb-8">
@@ -145,13 +266,13 @@ export default function AdminInsurancePage() {
                       <p className="font-bold text-white">{c.year} {c.make} {c.model} {c.variant || ''}</p>
                       <p className="text-gray-500 text-xs">{[c.fuel, c.transmission, c.colour, c.km ? `${Number(c.km).toLocaleString('en-IN')} km` : null].filter(Boolean).join(' • ')}</p>
                     </td>
-                    <td className="p-4">{c.customerName ? (<div><div className="font-bold text-sm">{c.customerName}</div><div className="text-xs text-gray-500">{c.customerMobile || ''}</div>{c.customerMobile && (<div className="flex gap-1.5 mt-1.5"><a href={`tel:+91${c.customerMobile}`} className="px-3 py-1 rounded-full text-xs font-bold bg-purple-600 text-white whitespace-nowrap">📞 Call</a><a href={`https://wa.me/91${c.customerMobile}`} target="_blank" rel="noopener noreferrer" className="px-3 py-1 rounded-full text-xs font-bold bg-[#25D366] text-white whitespace-nowrap">WhatsApp</a></div>)}</div>) : (<span className="text-xs text-gray-400">Not in accounting yet</span>)}</td>
+                    <td className="p-4">{c.customerName ? (<div><div className="font-bold text-sm">{c.customerName}</div><div className="text-xs text-gray-500">{c.customerMobile || ''}</div>{c.customerMobile && (<div className="flex gap-1.5 mt-1.5"><a href={`tel:+91${c.customerMobile}`} className="px-3 py-1 rounded-full text-xs font-bold bg-purple-600 text-white whitespace-nowrap">📞 Call</a><a href={`https://wa.me/91${c.customerMobile}`} target="_blank" rel="noopener noreferrer" className="px-3 py-1 rounded-full text-xs font-bold bg-[#25D366] text-white whitespace-nowrap">WhatsApp</a></div>)}</div>) : (<span className="text-xs text-gray-400">Website stock</span>)}</td>
                     <td className="p-4 text-gray-300">{c.registration || '—'}</td>
                     <td className="p-4 text-gray-300">{c.insuranceRaw || '—'}</td>
                     <td className="p-4 text-white font-semibold">{fmt(c.insuranceExpiry)}</td>
                     <td className="p-4">
                       <span className={`px-3 py-1 rounded-full border text-xs font-bold ${b.bg}`}>
-                        {c.bucket === 'expired' ? `Expired ${Math.abs(d)}d ago` : d !== null ? `${d} days left` : b.label}
+                        {c.statusText || (c.bucket === 'expired' && d !== null ? `Expired ${Math.abs(d)}d ago` : d !== null ? `${d} days left` : b.label)}
                       </span>
                     </td>
                     <td className="p-4">
@@ -178,7 +299,7 @@ export default function AdminInsurancePage() {
           </table>
         </div>
       </div>
-      <p className="text-xs text-gray-500 mt-4">Data collected from @hariram_motors Instagram car carousel captions. New Instagram cars will be added as automation lists them — ask Muse to refresh this data anytime.</p>
+      <p className="text-xs text-gray-500 mt-4">Live data loaded directly from active cars in the website inventory database — updates automatically whenever cars are added, edited, or marked sold.</p>
     </div>
   );
 }

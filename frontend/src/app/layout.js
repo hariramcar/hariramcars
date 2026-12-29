@@ -1,4 +1,4 @@
-import { Inter, Outfit } from 'next/font/google';
+import { Inter, Outfit, Schibsted_Grotesk, Instrument_Serif, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import AppLayoutWrapper from '@/components/AppLayoutWrapper';
 import { ThemeProvider } from '@/components/ThemeProvider';
@@ -20,6 +20,30 @@ const outfit = Outfit({
   display: 'swap',
   preload: true,
   weight: ['400', '500', '600', '700', '800'],
+});
+
+const schibsted = Schibsted_Grotesk({
+  subsets: ['latin'],
+  variable: '--font-sg',
+  display: 'swap',
+  preload: true,
+});
+
+const instrument = Instrument_Serif({
+  subsets: ['latin'],
+  variable: '--font-instrument',
+  display: 'swap',
+  preload: true,
+  weight: ['400'],
+  style: ['normal', 'italic'],
+});
+
+const jetbrains = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-jetbrains',
+  display: 'swap',
+  preload: false,
+  weight: ['400', '500', '600'],
 });
 
 export const viewport = {
@@ -148,7 +172,11 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${inter.variable} ${outfit.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${inter.variable} ${outfit.variable} ${schibsted.variable} ${instrument.variable} ${jetbrains.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <link rel="preconnect" href="https://pub-a9d1044a70e94eda8754293b52dfe920.r2.dev" />
         <link rel="dns-prefetch" href="https://pub-a9d1044a70e94eda8754293b52dfe920.r2.dev" />

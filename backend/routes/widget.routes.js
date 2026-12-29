@@ -6,13 +6,16 @@ import SellRequest from '../models/SellRequest.js';
 import Car from '../models/Car.js';
 import ServiceHistoryOrder from '../models/ServiceHistoryOrder.js';
 const router=express.Router();
-// Only SHA-256 hash stored; raw key lives only in Bhaudip's Scriptable file.
-const KEY_HASH=process.env.WIDGET_KEY_HASH||'8af35a30a10f203e415d14e82c9158184190b2283e274c4c3cd1d89121cd4848';
+// Only SHA-256 hex hash stored in env (WIDGET_KEY_HASH); fails closed if unset.
+const KEY_HASH = String(process.env.WIDGET_KEY_HASH || '').trim().toLowerCase();
+const isValidHashConfig = /^[0-9a-f]{64}$/.test(KEY_HASH);
 function istDay(){const ist=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));return new Date(Date.UTC(ist.getFullYear(),ist.getMonth(),ist.getDate()));}
 router.get('/summary',async(req,res)=>{
+ if(!isValidHashConfig) return res.status(503).json({error:'Widget endpoint not configured'});
  const given=String(req.get('x-widget-key')||'');
- const givenHash=crypto.createHash('sha256').update(given).digest('hex');
- const ok=given.length>0&&crypto.timingSafeEqual(Buffer.from(givenHash),Buffer.from(KEY_HASH));
+ const givenDigest=crypto.createHash('sha256').update(given).digest();
+ const expectedDigest=Buffer.from(KEY_HASH,'hex');
+ const ok=given.length>0&&givenDigest.length===expectedDigest.length&&crypto.timingSafeEqual(givenDigest,expectedDigest);
  if(!ok) return res.status(401).json({error:'Unauthorized'});
  try{
   const [traffic,unreadMessages,newSell,cars,orders]=await Promise.all([

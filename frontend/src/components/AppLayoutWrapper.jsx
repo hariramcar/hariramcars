@@ -10,6 +10,7 @@ import PushNotificationManager from './PushNotificationManager';
 export default function AppLayoutWrapper({ children }) {
   const pathname = usePathname();
   const isAdmin = pathname?.startsWith('/admin');
+  const isHome = pathname === '/';
 
 
   return (
@@ -20,7 +21,7 @@ export default function AppLayoutWrapper({ children }) {
           <Navbar />
         </>
       )}
-      <main className={isAdmin ? "" : "min-h-screen"}>
+      <main className={isAdmin ? "" : isHome ? "min-h-screen" : "min-h-screen pt-[92px] md:pt-[102px]"}>
         <PageTransition>{children}</PageTransition>
       </main>
       {!isAdmin && <Footer />}

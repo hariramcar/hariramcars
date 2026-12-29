@@ -16,32 +16,25 @@ const connectDB = async () => {
       socketTimeoutMS: 45000,
     }).then(async (mongoose) => {
       console.log('✅ MongoDB connected');
-      // Auto-seed admin user
+      // Optional env-only admin seed (existing MongoDB users are untouched)
       try {
-        const User = (await import('../models/User.js')).default;
-        const existingAdmin = await User.findOne({ email: 'admin@hariramcars.com' });
-        if (!existingAdmin) {
-          await User.create({
-            name: 'Admin',
-            email: 'admin@hariramcars.com',
-            password: 'admin123456',
-            role: 'admin',
-          });
-          console.log('✅ Auto-seeded admin user!');
-        }
-
-        const secondAdmin = await User.findOne({ email: 'bhaudip001@gmail.com' });
-        if (!secondAdmin) {
-          await User.create({
-            name: 'Bhaudip Admin',
-            email: 'bhaudip001@gmail.com',
-            password: 'bhaudip12345',
-            role: 'admin',
-          });
-          console.log('✅ Auto-seeded Bhaudip Admin user!');
+        const seedEmail = String(process.env.ADMIN_EMAIL || '').trim().toLowerCase();
+        const seedPassword = String(process.env.ADMIN_PASSWORD || '');
+        if (seedEmail && seedPassword.length >= 12) {
+          const User = (await import('../models/User.js')).default;
+          const existingAdmin = await User.findOne({ email: seedEmail });
+          if (!existingAdmin) {
+            await User.create({
+              name: String(process.env.ADMIN_NAME || 'Admin').trim(),
+              email: seedEmail,
+              password: seedPassword,
+              role: 'admin',
+            });
+            console.log('✅ Seeded admin user from environment config');
+          }
         }
       } catch (err) {
-        console.error('Auto-seed error:', err);
+        console.error('Auto-seed error:', err.message);
       }
       return mongoose;
     }).catch(err => {

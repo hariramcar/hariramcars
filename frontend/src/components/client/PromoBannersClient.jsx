@@ -2,9 +2,11 @@
 
 import React, { useCallback } from 'react';
 import Image from 'next/image';
+import { motion } from 'framer-motion';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react';
+import { EASE_ATELIER } from '@/lib/animations';
 
 export default function PromoBannersClient({ banners }) {
   const [bannerRef, bannerApi] = useEmblaCarousel({ loop: true }, [Autoplay({ delay: 5000, stopOnInteraction: false })]);
@@ -15,11 +17,23 @@ export default function PromoBannersClient({ banners }) {
   if (!banners || banners.length === 0) return null;
 
   return (
-    <div className="container max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-      <p className="text-purple-600 dark:text-purple-400 text-xs font-bold tracking-widest uppercase mb-3 text-center transition-colors">OFFERS & PROMOTIONS</p>
-      <h2 className="text-3xl md:text-[36px] text-black dark:text-white font-bold leading-tight mb-10 text-center transition-colors" style={{ fontFamily: 'var(--font-outfit)' }}>
-        Latest Deals
-      </h2>
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, ease: EASE_ATELIER }}
+      className="container max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-10 relative"
+    >
+      <div className="mb-7 text-center">
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-champagne mb-2.5 inline-flex items-center gap-2.5">
+          <span className="h-px w-6 bg-champagne" aria-hidden="true" />
+          Offers &amp; Promotions
+          <span className="h-px w-6 bg-champagne" aria-hidden="true" />
+        </p>
+        <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-[-0.035em] leading-[1.06] text-ink">
+          Latest <span className="text-champagne-gradient">Deals</span>
+        </h2>
+      </div>
 
       {banners.length === 1 ? (
         <div className="relative rounded-2xl overflow-hidden shadow-2xl w-full group">
@@ -83,6 +97,6 @@ export default function PromoBannersClient({ banners }) {
           </button>
         </div>
       )}
-    </div>
+    </motion.div>
   );
 }

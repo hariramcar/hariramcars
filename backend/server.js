@@ -43,6 +43,7 @@ import serviceHistoryRoutes from './routes/serviceHistory.routes.js';
 import adminRoutes from './routes/admin.routes.js';
 import widgetRoutes from './routes/widget.routes.js';
 import carAlertRoutes from './routes/carAlert.routes.js';
+import whatsappAutomationRoutes, { runDailyWhatsAppAutomation } from './routes/whatsappAutomation.routes.js';
 
 // ── Initialize Express ──
 const app = express();
@@ -50,20 +51,35 @@ app.set('trust proxy', 1);
 
 
 // ── Global CORS Middleware (Must be first) ──
+const extraOrigins = String(process.env.ALLOWED_ORIGINS || '')
+  .split(',')
+  .map((o) => o.trim().replace(/\/+$/, ''))
+  .filter(Boolean);
+
 const allowedOrigins = [
-  process.env.FRONTEND_URL,
+  process.env.FRONTEND_URL?.replace(/\/+$/, ''),
   'https://www.hariramcars.com',
   'https://hariramcars.com',
   'http://localhost:3000',
   'http://localhost:3001',
+  ...extraOrigins,
 ].filter(Boolean);
+
+const vercelPreviewPrefix = String(process.env.VERCEL_PROJECT_PREFIX || '').trim().toLowerCase();
 
 app.use(
   cors({
     origin: (origin, callback) => {
       if (!origin) return callback(null, true);
-      if (allowedOrigins.includes(origin)) return callback(null, true);
-      if (origin.endsWith('.vercel.app')) return callback(null, true);
+      const normalized = origin.replace(/\/+$/, '');
+      if (allowedOrigins.includes(normalized)) return callback(null, true);
+      if (
+        vercelPreviewPrefix &&
+        normalized.startsWith(`https://${vercelPreviewPrefix}-`) &&
+        normalized.endsWith('.vercel.app')
+      ) {
+        return callback(null, true);
+      }
       console.warn(`CORS blocked request from: ${origin}`);
       const error = new Error(`CORS blocked: ${origin} not allowed`);
       error.statusCode = 403;
@@ -263,7 +279,9 @@ app.use('/api/service-history', serviceHistoryRoutes);
 app.use('/api/admin-tools', adminRoutes);
 app.use('/api/widget', widgetRoutes);
 app.use('/api/car-alerts', carAlertRoutes);
+app.use('/api/whatsapp-automation', whatsappAutomationRoutes);
 setInterval(dailyPushCheck,30*60*1000); setTimeout(dailyPushCheck,60000);
+setInterval(runDailyWhatsAppAutomation,30*60*1000); setTimeout(runDailyWhatsAppAutomation,90000);
 
 // ── 404 Handler ──
 app.use((_req, res) => {

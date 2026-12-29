@@ -76,7 +76,7 @@ export default function StockAgeing({ stock }) {
               ))}
             </svg>
             <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
-              <span className="text-4xl font-extrabold text-white leading-none">{total}</span>
+              <span className="text-4xl font-bold text-white leading-none">{total}</span>
               <span className="text-[11px] text-gray-400 mt-1">cars in stock</span>
               <span className="text-sm font-bold text-purple-400">{money(stock?.value)}</span>
             </div>
@@ -101,10 +101,10 @@ export default function StockAgeing({ stock }) {
               className={`relative overflow-hidden text-left bg-white/[0.03] border rounded-2xl p-3 sm:p-4 transition ${active === b.key ? 'border-white/50 ring-2 ring-white/20' : 'border-white/5 hover:border-white/20'}`}>
               <span className="absolute top-0 left-0 right-0 h-1.5" style={{ background: b.color }} />
               <span className="flex items-baseline justify-between gap-2 mt-1">
-                <span className={`text-[11px] sm:text-xs font-extrabold tracking-wider uppercase ${b.text}`}>{b.label}</span>
+                <span className={`text-[11px] sm:text-xs font-bold tracking-wider uppercase ${b.text}`}>{b.label}</span>
                 <span className="text-[10px] sm:text-xs text-gray-400">{b.range}</span>
               </span>
-              <span className="block mt-1 text-white"><span className="text-3xl sm:text-5xl font-extrabold leading-none">{b.count}</span><span className="text-xs text-gray-400 ml-1">cars</span></span>
+              <span className="block mt-1 text-white"><span className="text-3xl sm:text-5xl font-bold leading-none">{b.count}</span><span className="text-xs text-gray-400 ml-1">cars</span></span>
               <span className="block mt-1 text-sm sm:text-lg font-bold text-white">{money(b.value)} locked</span>
               <span className="flex items-center gap-2 mt-2">
                 <span className="flex-1 bg-white/10 rounded-full h-2 overflow-hidden">

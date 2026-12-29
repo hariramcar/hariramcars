@@ -3,13 +3,14 @@ export const revalidate = 300;
 import dynamicNext from 'next/dynamic';
 
 import HeroSection from '@/components/HeroSection';
+import VelocityMarquee from '@/components/kinetic/VelocityMarquee';
+import FleetGridSection from '@/components/FleetGridSection';
+import EmiStudioSection from '@/components/EmiStudioSection';
 // import DealershipServices from '@/components/static/DealershipServices';
 import WhyChooseUs from '@/components/static/WhyChooseUs';
-import FeaturedCarsServer from '@/components/server/FeaturedCarsServer';
 import PromoBannersServer from '@/components/server/PromoBannersServer';
 import TestimonialsServer from '@/components/server/TestimonialsServer';
 
-import CarGridSkeleton from '@/components/skeletons/CarGridSkeleton';
 import BannerSkeleton from '@/components/skeletons/BannerSkeleton';
 import TestimonialSkeleton from '@/components/skeletons/TestimonialSkeleton';
 import GoogleReviewsSkeleton from '@/components/skeletons/GoogleReviewsSkeleton';
@@ -29,64 +30,41 @@ export const metadata = {
   },
 };
 
-async function getLatestCar(){try{const base=process.env.NEXT_PUBLIC_API_URL||'https://haririamcars.onrender.com/api';const r=await fetch(`${base}/cars?limit=1&fields=card`,{next:{revalidate:300},signal:AbortSignal.timeout(5000)});if(!r.ok)return null;const d=await r.json();return d?.cars?.[0]||null;}catch{return null;}}
-export default async function HomePage() { const latestCar = await getLatestCar();
+async function getShowroomCars() {
+  const base = process.env.NEXT_PUBLIC_API_URL || 'https://haririamcars.onrender.com/api';
+  try {
+    const r = await fetch(`${base}/cars?limit=24&status=available`, {
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!r.ok) return [];
+    const d = await r.json();
+    if (Array.isArray(d)) return d;
+    return d?.cars || d?.data || [];
+  } catch {
+    return [];
+  }
+}
+export default async function HomePage() {
+  const cars = await getShowroomCars();
   return (
     <>
             <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({'@context':'https://schema.org','@type':'FAQPage',mainEntity:[{'@type':'Question',name:'Where can I buy used cars in Surat?',acceptedAnswer:{'@type':'Answer',text:'Hariram Motors in Varachha, Surat offers 100-point inspected pre-owned cars. Browse live stock at hariramcars.com/catalog or WhatsApp +91 98985 58222.'}},{'@type':'Question',name:'Does Hariram Motors offer used car loans?',acceptedAnswer:{'@type':'Answer',text:'Yes, finance and EMI assistance is available for used cars, subject to bank or NBFC approval.'}},{'@type':'Question',name:'Can I sell my car to Hariram Motors?',acceptedAnswer:{'@type':'Answer',text:'Yes, Hariram Motors buys and exchanges used cars in Surat with transparent valuation and documentation support.'}},{'@type':'Question',name:'What are Hariram Motors showroom hours?',acceptedAnswer:{'@type':'Answer',text:'Open 9:30 AM to 8:00 PM, closed on 2nd and 4th Saturday.'}}]})}} />
-      <HeroSection initialLatestCar={latestCar} />
+      <HeroSection cars={cars} />
 
+      {/* KINETIC ROYAL PURPLE TRUST RIBBON */}
+      <VelocityMarquee variant="ribbon" />
 
       {/* SHOWROOM VIDEO SECTION */}
       <ShowroomVideo />
 
+      {/* 01 · CURATED STOCK · SURAT */}
+      <FleetGridSection cars={cars} />
 
-      {/* ════ UNIFIED SHOWROOM BACKGROUND (SECTIONS 3 & 4) ════ */}
-      <div className="relative w-full overflow-hidden bg-[#f4f4f8] dark:bg-transparent transition-colors duration-500">
-        <div className="absolute inset-0 dark:hidden pointer-events-none z-0">
-          <div className="absolute inset-0 bg-gradient-to-b from-[#f4f4f8] via-white to-[#f4f4f8] opacity-80"></div>
-          <div className="absolute inset-0 opacity-[0.03] blueprint-grid"></div>
-          <div className="absolute -top-[20%] -left-[20%] w-[140%] h-[400px] bg-gradient-to-r from-transparent via-white/80 to-transparent rotate-[35deg] transform-gpu opacity-90 z-0"></div>
-          <div className="absolute top-[40%] -right-[30%] w-[160%] h-[300px] bg-gradient-to-r from-transparent via-white/60 to-transparent -rotate-[15deg] transform-gpu opacity-70 z-0"></div>
-          <div className="absolute top-[5%] left-1/2 -translate-x-1/2 w-[800px] h-[500px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(233,213,255,0.3) 0%, transparent 70%)' }}></div>
-          <div className="absolute bottom-[10%] right-[-10%] w-[700px] h-[700px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(252,231,243,0.4) 0%, transparent 70%)' }}></div>
-        </div>
-        <div className="hidden dark:block absolute inset-0 pointer-events-none z-0">
-          <div className="absolute inset-0 bg-[#0a0a12]"></div>
-          <div className="absolute inset-0 opacity-[0.05] blueprint-grid"></div>
-          <div className="absolute -top-[20%] -left-[20%] w-[140%] h-[400px] bg-gradient-to-r from-transparent via-purple-900/10 to-transparent rotate-[35deg] transform-gpu z-0"></div>
-          <div className="absolute top-[40%] -right-[30%] w-[160%] h-[300px] bg-gradient-to-r from-transparent via-blue-900/10 to-transparent -rotate-[15deg] transform-gpu z-0"></div>
-          <div className="absolute top-[5%] left-1/2 -translate-x-1/2 w-[800px] h-[500px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(147,51,234,0.1) 0%, transparent 70%)' }}></div>
-          <div className="absolute bottom-[10%] right-[-10%] w-[700px] h-[700px] rounded-full" style={{ background: 'radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 70%)' }}></div>
-        </div>
+      {/* 02 · FINANCE STUDIO */}
+      <EmiStudioSection cars={cars} />
 
-        {/* <DealershipServices /> */}
-
-        <section className="pt-10 md:pt-12 pb-10 md:pb-14 lg:pb-20 relative z-10 transition-colors duration-500 dark:bg-transparent">
-          <div className="container max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="flex flex-col sm:flex-row justify-between items-start sm:items-end mb-8 md:mb-12 gap-4">
-              <div>
-                <p className="text-purple-600 dark:text-purple-400 text-xs font-bold tracking-widest uppercase mb-3 transition-colors">OUR INVENTORY</p>
-                <h2 className="text-3xl md:text-[40px] text-black dark:text-white font-bold leading-[1.2] pb-1 transition-colors" style={{ fontFamily: 'var(--font-outfit)' }}>
-                  Featured Cars
-                </h2>
-                <p className="text-gray-600 dark:text-gray-400 mt-2 transition-colors">Handpicked vehicles at unbeatable prices</p>
-              </div>
-              <div>
-                <a href="/catalog" className="text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300 text-sm font-medium flex items-center gap-1 group transition-colors">
-                  View All Cars
-                </a>
-              </div>
-            </div>
-
-            <Suspense fallback={<CarGridSkeleton />}>
-              <FeaturedCarsServer />
-            </Suspense>
-          </div>
-        </section>
-      </div>
-
-
+      {/* 03 · THE HARIRAM STANDARD */}
       <WhyChooseUs />
 
       {/* ════ UNIFIED SHOWROOM BACKGROUND (SECTIONS 6, 7 & 8) ════ */}

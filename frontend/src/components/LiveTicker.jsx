@@ -145,7 +145,7 @@ export default function LiveTicker() {
                   <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z" />
                 </svg>
                 <span className="w-4 h-[1px] bg-gradient-to-r from-transparent to-purple-400"></span>
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-white to-purple-200 font-extrabold text-[10.5px] tracking-[0.25em] uppercase drop-shadow-[0_0_6px_rgba(168,85,247,0.5)]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-200 via-white to-purple-200 font-bold text-[10.5px] tracking-[0.25em] uppercase drop-shadow-[0_0_6px_rgba(168,85,247,0.5)]">
                   Just Arrived
                 </span>
                 <span className="w-4 h-[1px] bg-gradient-to-l from-transparent to-purple-400"></span>

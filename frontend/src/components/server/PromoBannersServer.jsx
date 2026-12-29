@@ -2,12 +2,12 @@ import React from 'react';
 import PromoBannersClient from '@/components/client/PromoBannersClient';
 
 async function getBanners() {
-  let baseUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL || 'https://haririamcars.onrender.com/api';
 
-  
   try {
     const res = await fetch(`${baseUrl}/promo-banners?active=true`, {
-      next: { revalidate: 15 }
+      next: { revalidate: 60 },
+      signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return [];
     return await res.json();
