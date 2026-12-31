@@ -296,7 +296,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Copyright & Legal Bar */}
-        <div className="pt-5 border-t border-line pb-20 sm:pb-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink-subtle font-mono">
+        <div className="pt-5 border-t border-line pb-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ink-subtle font-mono">
           <p>© {new Date().getFullYear()} Hariram Motors. All rights reserved.</p>
           <div className="flex items-center gap-4">
             <Link href="/privacy" className="hover:text-ink transition-colors">
@@ -308,6 +308,31 @@ export default function Footer() {
             </Link>
           </div>
           <p className="tracking-[0.14em] uppercase">Varachha · Surat · Gujarat</p>
+        </div>
+
+        {/* Agency Branding — Webiox Digital Solutions */}
+        <div className="pt-4 pb-20 sm:pb-4 border-t border-line/60 flex items-center justify-center">
+          <a
+            href="https://wa.me/919664736245?text=Hi%20Webiox!%20I%20visited%20Hariram%20Motors%20website%20and%20would%20like%20to%20build%20a%20website."
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Website crafted by Webiox Digital Solutions"
+            className="group inline-flex items-center gap-2.5 rounded-full border border-line bg-surface-elevated/70 hover:border-[#377a9b]/60 px-3.5 py-1.5 transition-all duration-300 hover:shadow-[0_6px_20px_-8px_rgba(14,94,100,0.35)]"
+          >
+            <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-subtle group-hover:text-ink transition-colors">
+              Designed &amp; Built by
+            </span>
+            <span className="inline-flex items-center rounded-full bg-white px-2.5 py-1 ring-1 ring-black/5 dark:ring-white/15 shadow-xs transition-transform duration-300 group-hover:scale-[1.03]">
+              <Image
+                src="/webiox-logo.png"
+                alt="Webiox Digital Solutions"
+                width={90}
+                height={24}
+                className="h-[18px] w-auto object-contain"
+              />
+            </span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-ink-subtle group-hover:text-[#377a9b] dark:group-hover:text-[#ffc312] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </a>
         </div>
       </div>
     </footer>
