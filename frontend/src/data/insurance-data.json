@@ -1088,5 +1088,39 @@
   "insuranceExpiry": null,
   "permalink": "https://www.instagram.com/p/Dhe3sikAKrp/",
   "postDate": "2026-12-27"
+ },
+ {
+  "make": "Honda",
+  "model": "Civic",
+  "year": 2019,
+  "variant": "1.6 ZX",
+  "fuel": "Diesel",
+  "transmission": "Manual",
+  "colour": "Brown",
+  "km": 91000,
+  "price": 1350000,
+  "owner": "1",
+  "registration": "GJ-06-PB-5184",
+  "insuranceRaw": "ZD(10-02-27)",
+  "insuranceExpiry": "2027-02-10",
+  "permalink": "https://www.instagram.com/p/DhkLnBygOUu/",
+  "postDate": "2026-12-30"
+ },
+ {
+  "make": "Volkswagen",
+  "model": "Vento",
+  "year": 2018,
+  "variant": "1.5 HIGHLINE+",
+  "fuel": "Diesel",
+  "transmission": "Auto",
+  "colour": "Red",
+  "km": 70000,
+  "price": 575000,
+  "owner": "2",
+  "registration": "GJ-03-PD-2708",
+  "insuranceRaw": "TP(28-06-27)",
+  "insuranceExpiry": "2027-06-28",
+  "permalink": "https://www.instagram.com/p/DhkJoj8APnV/",
+  "postDate": "2026-12-29"
  }
 ]
