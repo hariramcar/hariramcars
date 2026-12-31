@@ -322,15 +322,13 @@ export default function Footer() {
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-ink-subtle group-hover:text-ink transition-colors">
               Designed &amp; Built by
             </span>
-            <span className="inline-flex items-center rounded-full bg-white px-2.5 py-1 ring-1 ring-black/5 dark:ring-white/15 shadow-xs transition-transform duration-300 group-hover:scale-[1.03]">
-              <Image
-                src="/webiox-logo.png"
-                alt="Webiox Digital Solutions"
-                width={90}
-                height={24}
-                className="h-[18px] w-auto object-contain"
-              />
-            </span>
+            <Image
+              src="/webiox-logo.png"
+              alt="Webiox Digital Solutions"
+              width={104}
+              height={28}
+              className="h-[24px] w-auto object-contain transition-transform duration-300 group-hover:scale-[1.03] dark:brightness-[1.45] dark:saturate-[1.15]"
+            />
             <ArrowUpRight className="h-3.5 w-3.5 text-ink-subtle group-hover:text-[#377a9b] dark:group-hover:text-[#ffc312] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </a>
         </div>
