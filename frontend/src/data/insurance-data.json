@@ -1122,5 +1122,22 @@
   "insuranceExpiry": "2027-06-28",
   "permalink": "https://www.instagram.com/p/DhkJoj8APnV/",
   "postDate": "2026-12-29"
+ },
+ {
+  "make": "Toyota",
+  "model": "Fortuner",
+  "year": 2024,
+  "variant": "4x2",
+  "fuel": "Diesel",
+  "transmission": "Auto",
+  "colour": "Black",
+  "km": 52000,
+  "price": 3750000,
+  "owner": "1",
+  "registration": "GJ-1524",
+  "insuranceRaw": "ZD (11-03-27)",
+  "insuranceExpiry": "2027-03-11",
+  "permalink": "https://www.instagram.com/p/Dhm-XQJAOvP/",
+  "postDate": "2026-12-31"
  }
 ]
