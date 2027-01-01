@@ -213,19 +213,41 @@ function buildInsurancePdfBuffer(data) {
 async function loadLiveLeadsData(dateIso = getIstTodayIso()) {
   const { start, end } = getIstDayBoundsUtc(dateIso);
   const now = new Date();
+  const thirtyDaysAgo = new Date(now.getTime() - 30 * 86_400_000);
 
-  const [todayMessages, todaySellRequests, overdueMessages, overdueSellRequests] = await Promise.all([
-    Message.find({ createdAt: { $gte: start, $lt: end } }).sort({ createdAt: -1 }).lean(),
-    SellRequest.find({ createdAt: { $gte: start, $lt: end } }).sort({ createdAt: -1 }).lean(),
-    Message.find({ followUpDate: { $lt: now }, leadStatus: { $nin: ['Sold', 'Lost'] } })
-      .sort({ followUpDate: 1 })
-      .limit(100)
-      .lean(),
-    SellRequest.find({ followUpDate: { $lt: now }, leadStatus: { $nin: ['Sold', 'Lost'] } })
-      .sort({ followUpDate: 1 })
-      .limit(100)
-      .lean(),
-  ]);
+  const [todayMessages, todaySellRequests, overdueMessages, overdueSellRequests, recentOpenMessages, recentOpenSellRequests] =
+    await Promise.all([
+      Message.find({ createdAt: { $gte: start, $lt: end } }).sort({ createdAt: -1 }).lean(),
+      SellRequest.find({ createdAt: { $gte: start, $lt: end } }).sort({ createdAt: -1 }).lean(),
+      Message.find({ followUpDate: { $lt: now }, leadStatus: { $nin: ['Sold', 'Lost'] } })
+        .sort({ followUpDate: 1 })
+        .limit(100)
+        .lean(),
+      SellRequest.find({ followUpDate: { $lt: now }, leadStatus: { $nin: ['Sold', 'Lost'] } })
+        .sort({ followUpDate: 1 })
+        .limit(100)
+        .lean(),
+      Message.find({
+        createdAt: { $gte: thirtyDaysAgo, $lt: start },
+        leadStatus: { $nin: ['Sold', 'Lost'] },
+      })
+        .sort({ createdAt: -1 })
+        .limit(40)
+        .lean(),
+      SellRequest.find({
+        createdAt: { $gte: thirtyDaysAgo, $lt: start },
+        leadStatus: { $nin: ['Sold', 'Lost'] },
+      })
+        .sort({ createdAt: -1 })
+        .limit(40)
+        .lean(),
+    ]);
+
+  // Deduplicate: exclude items already listed under Overdue Follow-Ups
+  const overdueMsgIds = new Set(overdueMessages.map((m) => String(m._id)));
+  const overdueSellIds = new Set(overdueSellRequests.map((s) => String(s._id)));
+  const openMessages = recentOpenMessages.filter((m) => !overdueMsgIds.has(String(m._id)));
+  const openSellRequests = recentOpenSellRequests.filter((s) => !overdueSellIds.has(String(s._id)));
 
   return {
     dateIso,
@@ -233,16 +255,30 @@ async function loadLiveLeadsData(dateIso = getIstTodayIso()) {
     todaySellRequests,
     overdueMessages,
     overdueSellRequests,
+    openMessages,
+    openSellRequests,
     counts: {
       todayMessages: todayMessages.length,
       todaySellRequests: todaySellRequests.length,
       overdueTotal: overdueMessages.length + overdueSellRequests.length,
+      openMessages: openMessages.length,
+      openSellRequests: openSellRequests.length,
+      openTotal: openMessages.length + openSellRequests.length,
     },
   };
 }
 
 function buildLeadsPdfBuffer(data) {
-  const { dateIso, todayMessages, todaySellRequests, overdueMessages, overdueSellRequests, counts } = data;
+  const {
+    dateIso,
+    todayMessages,
+    todaySellRequests,
+    overdueMessages,
+    overdueSellRequests,
+    openMessages = [],
+    openSellRequests = [],
+    counts,
+  } = data;
   const fmtIso = (d) => (d ? new Date(d).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }) : '-');
 
   const overdueRows = [
@@ -268,23 +304,44 @@ function buildLeadsPdfBuffer(data) {
     `${s.year || ''} ${s.carBrand || ''} ${s.carModel || ''}${s.expectedPrice ? ` | Rs. ${Number(s.expectedPrice).toLocaleString('en-IN')}` : ''}`.trim(),
   ]);
 
+  const openRows = [
+    ...openMessages.map((m) => ['Enquiry', m.name || '-', m.phone || '-', m.leadStatus || 'New', fmtIso(m.createdAt), String(m.message || '').replace(/\s+/g, ' ').slice(0, 80)]),
+    ...openSellRequests.map((s) => [
+      'Sell Car',
+      s.ownerName || '-',
+      s.phone || '-',
+      s.leadStatus || 'New',
+      fmtIso(s.createdAt),
+      `${s.year || ''} ${s.carBrand || ''} ${s.carModel || ''}${s.expectedPrice ? ` | Rs. ${Number(s.expectedPrice).toLocaleString('en-IN')}` : ''}`.trim(),
+    ]),
+  ];
+
+  const sections = [
+    { title: 'OVERDUE FOLLOW-UPS - CALL FIRST', rows: overdueRows, color: [0.78, 0.16, 0.18] },
+    { title: "TODAY'S WEBSITE ENQUIRIES", rows: messageRows, color: [0.38, 0.22, 0.68] },
+    { title: "TODAY'S SELL-CAR REQUESTS", rows: sellRows, color: [0.06, 0.45, 0.36] },
+  ];
+  if (openRows.length > 0) {
+    sections.push({
+      title: 'OPEN WEBSITE LEADS (LAST 30 DAYS - PENDING FOLLOW-UP)',
+      rows: openRows,
+      color: [0.16, 0.36, 0.62],
+    });
+  }
+
   return buildTabularReportPdf({
     title: `${process.env.SHOWROOM_NAME || 'HARIRAM MOTORS'} - DAILY LEADS REPORT`,
-    subtitle: `Live Website Enquiries & Follow-Ups | ${formatDisplayDate(dateIso)}`,
-    summaryLine: `Overdue Follow-Ups: ${counts.overdueTotal}   |   Today Enquiries: ${counts.todayMessages}   |   Today Sell Requests: ${counts.todaySellRequests}`,
+    subtitle: `Live Website Enquiries, Sell Requests & Follow-Ups | ${formatDisplayDate(dateIso)}`,
+    summaryLine: `Overdue: ${counts.overdueTotal}   |   Today Enquiries: ${counts.todayMessages}   |   Today Sell: ${counts.todaySellRequests}   |   Open (30d): ${counts.openTotal || 0}`,
     columns: [
       { label: '# / Type', width: 58 },
       { label: 'Customer', width: 132 },
       { label: 'Mobile', width: 92 },
       { label: 'Status', width: 82 },
-      { label: 'Due / Mode', width: 88 },
+      { label: 'Due / Date', width: 88 },
       { label: 'Vehicle / Details', width: 326 },
     ],
-    sections: [
-      { title: 'OVERDUE FOLLOW-UPS - CALL FIRST', rows: overdueRows, color: [0.78, 0.16, 0.18] },
-      { title: "TODAY'S WEBSITE ENQUIRIES", rows: messageRows, color: [0.38, 0.22, 0.68] },
-      { title: "TODAY'S SELL-CAR REQUESTS", rows: sellRows, color: [0.06, 0.45, 0.36] },
-    ],
+    sections,
     footerText: getFooterText(),
     accentColor: [0.27, 0.14, 0.52],
   });
@@ -393,12 +450,36 @@ export async function executeDailyInsurancePdf({ force = false, req = null } = {
 export async function executeDailyLeadsPdf({ force = false, req = null } = {}) {
   const dateIso = getIstTodayIso();
   const data = await loadLiveLeadsData(dateIso);
+  const totalActionable =
+    data.counts.overdueTotal +
+    data.counts.todayMessages +
+    data.counts.todaySellRequests +
+    (data.counts.openTotal || 0);
+
+  // Never spam an empty 0/0/0 PDF on quiet mornings (manual force=true still sends)
+  if (!force && totalActionable === 0) {
+    return {
+      statusCode: 200,
+      body: {
+        date: dateIso,
+        sentCount: 0,
+        skipped: true,
+        reason: 'No overdue follow-ups, today leads, or open 30-day website leads to send.',
+        counts: data.counts,
+      },
+    };
+  }
+
   const pdfBuffer = buildLeadsPdfBuffer(data);
   const filename = `Hariram-Motors-Leads-Daily-${dateIso}.pdf`;
   return sendDailyPdfToRecipients({
     kind: 'leads',
     templateName: TEMPLATES.leadsDailyPdf(),
-    params: [formatDisplayDate(dateIso), data.counts.todayMessages, data.counts.todaySellRequests],
+    params: [
+      formatDisplayDate(dateIso),
+      data.counts.todayMessages || data.counts.openMessages || 0,
+      data.counts.todaySellRequests || data.counts.openSellRequests || 0,
+    ],
     pdfBuffer,
     filename,
     recipients: getLeadsRecipients(),
