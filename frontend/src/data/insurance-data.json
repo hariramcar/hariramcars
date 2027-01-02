@@ -1139,5 +1139,22 @@
   "insuranceExpiry": "2027-03-11",
   "permalink": "https://www.instagram.com/p/Dhm-XQJAOvP/",
   "postDate": "2026-12-31"
+ },
+ {
+  "make": "Toyota",
+  "model": "Fortuner",
+  "year": 2024,
+  "variant": "4x2",
+  "fuel": "Diesel",
+  "transmission": "Auto",
+  "colour": "White",
+  "km": 66000,
+  "price": 3690000,
+  "owner": "1",
+  "registration": "GJ-18-EC-8034",
+  "insuranceRaw": "TP (07-05-27)",
+  "insuranceExpiry": "2027-05-07",
+  "permalink": "https://www.instagram.com/p/DhpJaO5gMOC/",
+  "postDate": "2026-12-31"
  }
 ]
