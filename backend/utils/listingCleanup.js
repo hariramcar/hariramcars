@@ -32,6 +32,11 @@ const FIELD_FIXES=[
  ['2014-honda-city-b5316f',{registration:'GJ-06-JF-1115'},{registration:'GJ-01-RG-0225'}],
  // Instagram caption sync 2026-12-29: Audi A4 SLINE GJ-12-CP-9000 caption Year 2015(07M), mfg year was blank.
  ['2015-audi-a4-291903',{registration:'GJ-12-CP-9000',registerYear:2015,manufacturingYear:null},{manufacturingYear:2015,year:2015}],
+ // Instagram caption sync 2027-01-02: captions edited to SOLD (exact registrations
+ // GJ-11-AS-1868 / GJ-06-LK-9315); Instagram is correct, mark sold on website.
+ // OLX removal stays pending for the OLX automation; Instagram already shows SOLD.
+ ['2014-maruti-suzuki-alto-800-e22792',{registration:'GJ-11-AS-1868',status:'available'},{status:'sold',soldAt:'2027-01-02T12:00:00+05:30',isFeatured:false,removalTasks:{olx:'pending',instagram:'done',note:'Instagram caption marked SOLD 2027-01-02; remove Alto GJ-11-AS-1868 from OLX.'}}],
+ ['2018-honda-wr-v-d8ea72',{registration:'GJ-06-LK-9315',status:'available'},{status:'sold',soldAt:'2027-01-02T12:00:00+05:30',isFeatured:false,removalTasks:{olx:'pending',instagram:'done',note:'Instagram caption marked SOLD 2027-01-02; remove WR-V GJ-06-LK-9315 from OLX.'}}],
 ];
 const DESC_FIXES=[
  ["2017-hyundai-creta-1fcab6","Reg.No.*- GJ-27\\n","\ud83d\udd25 *_2017 HYUNDAI CRETA_* \ud83d\udd25\n \n\ud83c\udfb0 *95,000 KM RUNNING* \ud83c\udfb0\n\n\ud83d\udcb3 *Reg.No.* - GJ-27-BL-3209\n\ud83c\udfed *Make         -* HYUNDAI\n\ud83d\ude98 *Model        -* CRETA\n\ud83d\uddd3 *Year            -* 2017(06M)\n\ud83d\ude98 *Version      -* 1.6 E+\n\ud83d\udd79 *Transmission -* MANUAL\n\u26fd *Fuel            -* PETROL\n\ud83c\udfa8 *Colour       -* WHITE\n\ud83d\udc64 *Owner       -* 1\n\ud83d\udcc3 *Insurance -* TP(15-07-27)\n\ud83c\udfb0 *Km             -* 95,000*\n\ud83d\udcb5 *PRICE        -* 5,90,000/-\n\n\ud83d\udede *ALL TYRES GOOD* \ud83d\udede\n\ud83e\udd1d *Call For Your Best Offer* \ud83e\udd1d"],
@@ -73,7 +78,10 @@ const DESC_FIXES=[
  ["2021-tata-harrier-b53edc","2 keys available, service record","2021 Tata Harrier XZA Plus (manufactured 2021), in White.\nRegistration: GJ-01-WD-3312. Diesel, automatic transmission, 1st owner, 80,000 km. Zero-depreciation insurance valid until 14/09/2027.\nAll tyres in good condition.\nPrice: ₹11,75,000. Call for your best offer."],
  ["2014-honda-city-b5316f","service record available","2014 Honda City VX MT (2014), in Brown.\nRegistration: GJ-01-RG-0225. Diesel, manual transmission, 1st owner, 66,000 km. Full insurance valid until 22/06/2027.\nAll tyres in good condition.\nPrice: ₹4,75,000. Call for your best offer."],
  // Instagram caption sync 2026-12-29: Audi A4 SLINE GJ-12-CP-9000 caption says ALL TYRES GOOD.
- ["2015-audi-a4-291903","Price: ₹8,90,000\\n✅ Non-major","🚗 Audi A4 SLINE\n📅 Year: 2015\n🔢 Registration: GJ-12-CP-9000\n🛣️ KM: 74,000 km\n⛽ Fuel: Diesel\n⚙️ Transmission: Automatic\n🎨 Colour: Blue\n👤 Owner: 1st Owner\n🛡️ Insurance: EXPIRED\n💰 Price: ₹8,90,000\n🛞 All tyres good.\n✅ Non-major accidental guarantee."]
+ ["2015-audi-a4-291903","Price: ₹8,90,000\\n✅ Non-major","🚗 Audi A4 SLINE\n📅 Year: 2015\n🔢 Registration: GJ-12-CP-9000\n🛣️ KM: 74,000 km\n⛽ Fuel: Diesel\n⚙️ Transmission: Automatic\n🎨 Colour: Blue\n👤 Owner: 1st Owner\n🛡️ Insurance: EXPIRED\n💰 Price: ₹8,90,000\n🛞 All tyres good.\n✅ Non-major accidental guarantee."],
+ // Instagram caption sync 2027-01-02: white Fortuner caption (partial reg GJ-8034,
+ // website GJ-18-8034 kept) adds Toyota company warranty + non-major guarantee lines.
+ ["2024-toyota-fortuner-30c9ca","Tyre: Good\\nKeys: 2 Available$","2024 TOYOTA FORTUNER 4x2 AUTO\nReg.No. GJ-18-8034\nYear :- 2024(05M)\nOwner :- 1st\nInsurance:- TP(07-05-27)\nFuel:- DIESEL\nColour:-WHITE\nKM:- 66,000 GENUINE\nPRICE:- 36,90,000/-\nTyre: Good\nKeys: 2 Available\nToyota company warranty running: 3 years / 1,00,000 km\nNon-major accidental guarantee."]
 ];
 let done=false;
 export async function runListingCleanup(){
@@ -83,6 +91,12 @@ export async function runListingCleanup(){
   for(const [slug,old,set] of FIELD_FIXES) await Car.updateOne({slug,...old},{$set:set});
   await Car.updateOne({slug:'2019-hyundai-verna-372cc2',registration:'GJ-05-RJ-7777'},{$set:{registration:'GJ-07-DC-3898'}});
   for(const [slug,old,description] of DESC_FIXES) await Car.updateOne({slug,description:{$regex:old}},{$set:{description}});
+  // White Fortuner features to match its Instagram caption (guarded: only while
+  // the original 2 features are present, so later admin edits win).
+  await Car.updateOne({slug:'2024-toyota-fortuner-30c9ca',registration:'GJ-18-8034',features:{$size:2}},
+   {$set:{features:[{key:'Tyres',value:'Good'},{key:'Keys',value:'2 Available'},
+    {key:'Toyota Company Warranty',value:'Running — 3 years / 1,00,000 km'},
+    {key:'Accidental Guarantee',value:'Non-major accidental guarantee'}]}});
   const cars=await Car.find({}).select('slug registration description isKmGenuine').lean();
   for(const c of cars){
    // Genuine-km rule (2026-12-26): keep 'genuine' only where isKmGenuine is true.
